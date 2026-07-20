@@ -1,0 +1,836 @@
+{
+  "certificationId": "az-204",
+  "questions": [
+    {
+      "id": "az204-001",
+      "question": "You are developing an Azure Function that must be triggered when a new message arrives on an Azure Service Bus queue. Which trigger binding should you use?",
+      "type": "single-choice",
+      "options": [
+        "HTTP trigger",
+        "Service Bus trigger",
+        "Queue Storage trigger",
+        "Event Grid trigger"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The Service Bus trigger binding in Azure Functions fires the function whenever a new message is placed on an Azure Service Bus queue or topic subscription. Queue Storage trigger works for Azure Storage Queues, which is a different service.",
+      "topic": "Azure Functions",
+      "source": "static"
+    },
+    {
+      "id": "az204-002",
+      "question": "Which Azure App Service plan is required to use VNet Integration and deploy to a private virtual network?",
+      "type": "single-choice",
+      "options": [
+        "Free (F1) plan",
+        "Shared (D1) plan",
+        "Standard (S1) or higher plan",
+        "Consumption plan"
+      ],
+      "correctAnswer": 2,
+      "explanation": "VNet Integration for Azure App Service is available on Standard, Premium, and Isolated plans. Free and Shared plans do not support VNet Integration. The Consumption plan is for Azure Functions, not App Service.",
+      "topic": "Azure App Service",
+      "source": "static"
+    },
+    {
+      "id": "az204-003",
+      "question": "You need to store application configuration values and feature flags that can be updated centrally without redeploying your application. Which Azure service should you use?",
+      "type": "single-choice",
+      "options": [
+        "Azure Key Vault",
+        "Azure App Configuration",
+        "Azure Blob Storage",
+        "Azure Table Storage"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Azure App Configuration is a managed service for centralizing application settings and feature flags. It integrates with .NET, Java, Python, and other SDKs. Azure Key Vault is for secrets and certificates — it doesn't support feature flags or non-sensitive configuration management.",
+      "topic": "App Configuration",
+      "source": "static"
+    },
+    {
+      "id": "az204-004",
+      "question": "You are building a solution that uses Azure Blob Storage. You want blobs that have not been accessed in 30 days to automatically move to the Cool tier, and blobs not accessed in 90 days to be deleted. What should you configure?",
+      "type": "single-choice",
+      "options": [
+        "Azure Storage lifecycle management policy",
+        "Azure Backup retention policy",
+        "Azure Policy with deny effect",
+        "SAS token with expiry"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Azure Blob Storage lifecycle management policies allow you to define rules that automatically transition blobs between tiers (Hot → Cool → Cold → Archive) or delete them based on age or last-access time, reducing storage costs.",
+      "topic": "Azure Storage",
+      "source": "static"
+    },
+    {
+      "id": "az204-005",
+      "question": "Which Azure Cosmos DB consistency level provides the strongest consistency guarantee?",
+      "type": "single-choice",
+      "options": [
+        "Eventual",
+        "Consistent Prefix",
+        "Strong",
+        "Session"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Strong consistency in Cosmos DB guarantees linearizability — reads always return the most recent committed write. It has the highest latency cost and is not available for multi-region write configurations. Eventual is the weakest, with the lowest latency.",
+      "topic": "Azure Cosmos DB",
+      "source": "static"
+    },
+    {
+      "id": "az204-006",
+      "question": "You need to implement authentication in a web application using Microsoft identity platform. Which OAuth 2.0 flow is recommended for a single-page application (SPA) that cannot securely store a client secret?",
+      "type": "single-choice",
+      "options": [
+        "Authorization Code Flow with client secret",
+        "Client Credentials Flow",
+        "Authorization Code Flow with PKCE (Proof Key for Code Exchange)",
+        "Resource Owner Password Credentials Flow"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The Authorization Code Flow with PKCE is the recommended flow for public clients like SPAs and mobile apps that cannot securely store a client secret. PKCE replaces the client secret with a dynamically generated code verifier/challenge pair.",
+      "topic": "Authentication & Authorization",
+      "source": "static"
+    },
+    {
+      "id": "az204-007",
+      "question": "You are developing a containerized application and need to store the Docker image in Azure. Which service should you use?",
+      "type": "single-choice",
+      "options": [
+        "Azure Blob Storage",
+        "Azure Container Registry (ACR)",
+        "Azure Kubernetes Service (AKS)",
+        "Azure Artifact"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Azure Container Registry (ACR) is a managed, private Docker registry service. It stores and manages Docker container images and OCI artifacts. AKS is for orchestrating containers, not storing images.",
+      "topic": "Containers",
+      "source": "static"
+    },
+    {
+      "id": "az204-008",
+      "question": "You need to process thousands of messages reliably between decoupled services, ensuring each message is processed at least once and can be up to 256 KB in size. Which Azure messaging service should you use?",
+      "type": "single-choice",
+      "options": [
+        "Azure Storage Queue",
+        "Azure Service Bus Queue",
+        "Azure Event Hub",
+        "Azure Event Grid"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Azure Service Bus Queues support messages up to 256 KB (or 100 MB with Premium tier), FIFO ordering, duplicate detection, dead-letter queues, and at-least-once delivery — ideal for reliable enterprise messaging between services.",
+      "topic": "Messaging",
+      "source": "static"
+    },
+    {
+      "id": "az204-009",
+      "question": "What is the purpose of an Azure API Management policy?",
+      "type": "single-choice",
+      "options": [
+        "To define the data schema of APIs",
+        "To transform, restrict, or augment API requests and responses (e.g. rate limiting, caching, JWT validation)",
+        "To deploy API backends to Azure App Service",
+        "To monitor API response times with Application Insights"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Azure API Management policies are XML-based configuration statements that execute on API requests and responses. They can transform message formats, enforce rate limits, validate JWT tokens, add/remove headers, enable caching, and much more.",
+      "topic": "API Management",
+      "source": "static"
+    },
+    {
+      "id": "az204-010",
+      "question": "You are using Azure Cache for Redis. Which Redis data type is best suited for storing and retrieving a user's session data as a set of key-value pairs?",
+      "type": "single-choice",
+      "options": [
+        "List",
+        "Set",
+        "Hash",
+        "Sorted Set"
+      ],
+      "correctAnswer": 2,
+      "explanation": "A Redis Hash is a map of field-value pairs — perfect for storing session data or object properties (e.g. user:1001 with fields name, email, role). Lists are ordered sequences, Sets are unordered unique values, and Sorted Sets support score-based ranking.",
+      "topic": "Caching",
+      "source": "static"
+    },
+    {
+      "id": "az204-011",
+      "question": "You are implementing a long-running background process in Azure. The process must survive application restarts and resume from where it left off. Which Azure Functions durability feature should you use?",
+      "type": "single-choice",
+      "options": [
+        "Standard HTTP-triggered Azure Function",
+        "Durable Functions with an Orchestrator function",
+        "Azure WebJobs with continuous mode",
+        "Azure Logic Apps"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Durable Functions is an extension of Azure Functions that lets you write stateful orchestrations in a serverless environment. The Orchestrator function checkpoints state automatically, allowing workflows to survive restarts and resume at the correct point.",
+      "topic": "Azure Functions",
+      "source": "static"
+    },
+    {
+      "id": "az204-012",
+      "question": "Which HTTP status code should a RESTful API return when a resource is successfully created in response to a POST request?",
+      "type": "single-choice",
+      "options": [
+        "200 OK",
+        "201 Created",
+        "204 No Content",
+        "202 Accepted"
+      ],
+      "correctAnswer": 1,
+      "explanation": "201 Created is the correct HTTP status code when a POST request successfully creates a new resource. The response should include a Location header pointing to the newly created resource. 200 OK is for successful GET/PUT. 204 is for DELETE or PUT with no response body.",
+      "topic": "API Design",
+      "source": "static"
+    },
+    {
+      "id": "az204-013",
+      "question": "You need to implement a content delivery network to cache static assets of your web application globally. Which Azure service should you use?",
+      "type": "single-choice",
+      "options": [
+        "Azure Traffic Manager",
+        "Azure Front Door",
+        "Azure CDN",
+        "Azure Application Gateway"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Azure CDN (Content Delivery Network) caches static content (images, CSS, JS) at edge PoP locations worldwide, reducing latency for end users. Azure Front Door is a more advanced option combining CDN, WAF, and global load balancing. For basic static asset caching, Azure CDN is the direct answer.",
+      "topic": "Content Delivery",
+      "source": "static"
+    },
+    {
+      "id": "az204-014",
+      "question": "You need to securely access Azure Key Vault from an Azure Function without any credentials in code or configuration. What is the recommended approach?",
+      "type": "single-choice",
+      "options": [
+        "Store the Key Vault client secret in Application Settings",
+        "Use a Managed Identity assigned to the Azure Function",
+        "Use a SAS token to authenticate to Key Vault",
+        "Embed the Key Vault access key in the application code"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Managed Identities allow Azure services like Functions to authenticate to Key Vault (and other Azure services) without any credentials. Azure handles the identity lifecycle. You grant the managed identity the necessary Key Vault access policies or RBAC role.",
+      "topic": "Authentication & Authorization",
+      "source": "static"
+    },
+    {
+      "id": "az204-015",
+      "question": "You are using Azure Event Grid to build an event-driven architecture. A subscriber endpoint is temporarily unavailable. How does Event Grid handle undelivered events?",
+      "type": "single-choice",
+      "options": [
+        "Events are dropped immediately if delivery fails",
+        "Event Grid retries delivery using an exponential backoff policy and can dead-letter events to a storage account",
+        "Event Grid buffers all events indefinitely",
+        "Event Grid sends a notification email to the subscription owner"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Azure Event Grid uses an exponential backoff retry policy for failed event deliveries. After exhausting retries, events can be dead-lettered to an Azure Blob Storage container for analysis. This ensures no events are silently lost.",
+      "topic": "Messaging",
+      "source": "static"
+    },
+    {
+      "id": "az204-016",
+      "question": "Which Azure SQL Database feature allows you to automatically scale compute resources up and down based on workload demand to save costs on unpredictable workloads?",
+      "type": "single-choice",
+      "options": [
+        "Elastic Pool",
+        "Read Scale-out",
+        "Serverless tier",
+        "Active Geo-Replication"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The Serverless compute tier for Azure SQL Database automatically scales compute resources based on workload demand and bills per second only when the database is active. It can auto-pause during inactivity, making it cost-effective for intermittent workloads.",
+      "topic": "Azure SQL",
+      "source": "static"
+    },
+    {
+      "id": "az204-017",
+      "question": "You need to monitor your application for exceptions, request rates, and dependencies in real time. Which Azure service provides this application-level telemetry?",
+      "type": "single-choice",
+      "options": [
+        "Azure Monitor Metrics",
+        "Azure Activity Log",
+        "Azure Application Insights",
+        "Azure Log Analytics workspace"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Azure Application Insights is an APM (Application Performance Monitoring) feature of Azure Monitor. It tracks request rates, response times, exceptions, dependency calls, user sessions, and more — providing deep insight into application behavior.",
+      "topic": "Monitoring",
+      "source": "static"
+    },
+    {
+      "id": "az204-018",
+      "question": "You are building a multi-tenant SaaS application and need to isolate each tenant's data in Azure Cosmos DB. What is the most common approach?",
+      "type": "single-choice",
+      "options": [
+        "Use separate Cosmos DB accounts for each tenant",
+        "Use the tenant ID as the partition key to logically isolate tenant data within a shared container",
+        "Use separate databases within one Cosmos DB account per tenant",
+        "Use Row-Level Security (RLS)"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Using the tenant ID as the partition key in a shared container is the most scalable and cost-effective multi-tenancy pattern in Cosmos DB. Data is logically separated, and all operations within a tenant's partition key value are co-located. RLS is an Azure SQL concept, not Cosmos DB.",
+      "topic": "Azure Cosmos DB",
+      "source": "static"
+    },
+    {
+      "id": "az204-019",
+      "question": "What is the purpose of deployment slots in Azure App Service?",
+      "type": "single-choice",
+      "options": [
+        "To store backup copies of the application",
+        "To run multiple apps within one App Service plan",
+        "To host staging environments and enable zero-downtime deployments by swapping slots",
+        "To run background jobs alongside the main application"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Deployment slots in Azure App Service allow you to deploy a new version of your app to a staging slot and then swap it with production with zero downtime. If issues occur, the swap can be reversed instantly.",
+      "topic": "Azure App Service",
+      "source": "static"
+    },
+    {
+      "id": "az204-020",
+      "question": "You need to implement a message queue that allows multiple consumers to independently read all messages (fan-out pattern). Which Azure messaging feature supports this?",
+      "type": "single-choice",
+      "options": [
+        "Azure Storage Queue",
+        "Azure Service Bus Queue",
+        "Azure Service Bus Topic with Subscriptions",
+        "Azure Event Hub consumer groups"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Azure Service Bus Topics with Subscriptions implement the publish-subscribe (fan-out) pattern. Each subscription receives an independent copy of every message sent to the topic, so multiple consumers can process the same message independently.",
+      "topic": "Messaging",
+      "source": "static"
+    },
+    {
+      "id": "az204-021",
+      "question": "You need to run a containerized job that processes a batch of images and then terminates. There is no need for a persistent service. Which Azure compute option is most appropriate?",
+      "type": "single-choice",
+      "options": [
+        "Azure Kubernetes Service (AKS)",
+        "Azure Container Apps",
+        "Azure Container Instances (ACI)",
+        "Azure App Service with Docker"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Azure Container Instances (ACI) is ideal for short-lived, on-demand container workloads. It starts in seconds, requires no cluster management, and you pay only for the duration the container runs — perfect for batch jobs.",
+      "topic": "Containers",
+      "source": "dump"
+    },
+    {
+      "id": "az204-022",
+      "question": "You are writing an Azure Function using the .NET SDK. Which method on the ServiceBusClient object do you call to send a single message to a queue?",
+      "type": "single-choice",
+      "options": [
+        "SendMessageAsync on a ServiceBusSender",
+        "PublishAsync on a ServiceBusPublisher",
+        "EnqueueAsync on the ServiceBusClient",
+        "PostAsync on ServiceBusQueue"
+      ],
+      "correctAnswer": 0,
+      "explanation": "In the Azure.Messaging.ServiceBus SDK, you create a ServiceBusSender from the ServiceBusClient (using CreateSender(queueName)) and then call SendMessageAsync(new ServiceBusMessage(...)) to send a message to the queue.",
+      "topic": "Messaging",
+      "source": "dump"
+    },
+    {
+      "id": "az204-023",
+      "question": "Which Durable Functions pattern is used when you need to run multiple independent tasks in parallel and then aggregate their results?",
+      "type": "single-choice",
+      "options": [
+        "Function Chaining",
+        "Fan-out / Fan-in",
+        "Async HTTP API",
+        "Monitor"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The Fan-out / Fan-in pattern starts multiple activity functions in parallel (fan-out) and then uses Task.WhenAll to wait for all of them to complete before aggregating results (fan-in). This dramatically reduces total execution time for parallelizable workloads.",
+      "topic": "Azure Functions",
+      "source": "dump"
+    },
+    {
+      "id": "az204-024",
+      "question": "You need to store a connection string securely so that your App Service can read it at runtime without it being hardcoded. You configure a Key Vault Reference in App Settings. What is the correct syntax?",
+      "type": "single-choice",
+      "options": [
+        "@Microsoft.KeyVault(SecretUri=https://myvault.vault.azure.net/secrets/MySecret/)",
+        "$(KeyVault:myvault:MySecret)",
+        "{{KeyVault.myvault.MySecret}}",
+        "keyvault://myvault/secrets/MySecret"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Key Vault References in Azure App Service use the syntax @Microsoft.KeyVault(SecretUri=<uri>) or @Microsoft.KeyVault(VaultName=<vault>;SecretName=<name>) as the App Setting value. The App Service's managed identity must have Get secret permission on the vault.",
+      "topic": "Authentication & Authorization",
+      "source": "dump"
+    },
+    {
+      "id": "az204-025",
+      "question": "What is the Request Unit (RU) cost in Azure Cosmos DB for reading a 1 KB item?",
+      "type": "single-choice",
+      "options": [
+        "0.1 RU",
+        "1 RU",
+        "5 RUs",
+        "10 RUs"
+      ],
+      "correctAnswer": 1,
+      "explanation": "By definition, 1 RU is the cost of a point read (read by ID and partition key) of a 1 KB item in Cosmos DB. Write operations cost approximately 5 RUs for the same item. Understanding RU pricing is essential for capacity planning.",
+      "topic": "Azure Cosmos DB",
+      "source": "dump"
+    },
+    {
+      "id": "az204-026",
+      "question": "You need to scale your Azure App Service automatically based on HTTP queue length. Which autoscale trigger should you configure?",
+      "type": "single-choice",
+      "options": [
+        "CPU percentage metric rule",
+        "Custom metric rule pointing to the HTTP queue length metric",
+        "Schedule-based rule",
+        "Memory percentage metric rule"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Azure App Service autoscale supports custom metrics in addition to built-in metrics. You can configure a metric rule that scales out when the HTTP queue length (requests waiting to be processed) exceeds a threshold, providing more responsive scaling for request-heavy apps.",
+      "topic": "Azure App Service",
+      "source": "dump"
+    },
+    {
+      "id": "az204-027",
+      "question": "Which Azure Cache for Redis pattern reads data from the cache first, and only queries the database on a cache miss, updating the cache afterwards?",
+      "type": "single-choice",
+      "options": [
+        "Write-Through",
+        "Write-Behind",
+        "Cache-Aside (Lazy Loading)",
+        "Read-Through"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The Cache-Aside (Lazy Loading) pattern: on a cache miss, the application fetches data from the database, stores it in Redis with a TTL, and returns it. Subsequent reads hit the cache. This avoids loading data into the cache that is never read.",
+      "topic": "Caching",
+      "source": "dump"
+    },
+    {
+      "id": "az204-028",
+      "question": "You are implementing APIM policies. Where in the policy XML structure do you place a policy that should execute when the backend API returns an error response?",
+      "type": "single-choice",
+      "options": [
+        "<inbound>",
+        "<outbound>",
+        "<backend>",
+        "<on-error>"
+      ],
+      "correctAnswer": 3,
+      "explanation": "The <on-error> policy section in Azure API Management executes when an unhandled exception or error occurs during request processing. You can use it to return custom error responses, log errors, or route to fallback backends.",
+      "topic": "API Management",
+      "source": "dump"
+    },
+    {
+      "id": "az204-029",
+      "question": "Which feature of Azure Event Hub allows multiple consumer applications to independently read the same stream of events at their own pace?",
+      "type": "single-choice",
+      "options": [
+        "Dead-letter queue",
+        "Consumer groups",
+        "Partitions",
+        "Event Hub namespaces"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Consumer groups in Azure Event Hub provide an independent view of the event stream for each consuming application. Each consumer group maintains its own offset, allowing different applications (e.g. analytics, archiving, alerting) to process the same events independently.",
+      "topic": "Messaging",
+      "source": "dump"
+    },
+    {
+      "id": "az204-030",
+      "question": "You need to generate a time-limited URL that allows an unauthenticated user to upload a file directly to a specific Azure Blob container. Which approach should you use?",
+      "type": "single-choice",
+      "options": [
+        "Share the storage account access key with the user",
+        "Create a User Delegation SAS token with write permission on the container",
+        "Make the container public",
+        "Create a Managed Identity for the user"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A User Delegation SAS token is signed with Azure AD credentials and grants time-limited, scoped permissions (write, in this case) to a specific container without sharing the account key. It is the most secure SAS type for delegating upload access.",
+      "topic": "Azure Storage",
+      "source": "dump"
+    },
+    {
+      "id": "az204-031",
+      "question": "Which Azure Application Insights SDK method should you use to track a custom business event (e.g. 'OrderPlaced') with properties and measurements?",
+      "type": "single-choice",
+      "options": [
+        "TrackMetric()",
+        "TrackException()",
+        "TrackEvent()",
+        "TrackDependency()"
+      ],
+      "correctAnswer": 2,
+      "explanation": "TrackEvent() is used to log named business events (e.g. 'OrderPlaced') along with custom properties (string key-value pairs) and measurements (numeric values) to Application Insights. These appear in the Events table and can be queried with KQL.",
+      "topic": "Monitoring",
+      "source": "dump"
+    },
+    {
+      "id": "az204-032",
+      "question": "You are building a microservices application and need a container orchestration platform that supports Kubernetes-based scaling and Dapr integration without requiring you to manage the Kubernetes control plane. Which service should you use?",
+      "type": "single-choice",
+      "options": [
+        "Azure Kubernetes Service (AKS)",
+        "Azure Container Apps",
+        "Azure Container Instances",
+        "Azure Service Fabric"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Azure Container Apps is a serverless container platform built on Kubernetes and KEDA. It handles cluster management, provides built-in autoscaling (including scale-to-zero), and natively integrates with Dapr for microservices communication patterns.",
+      "topic": "Containers",
+      "source": "dump"
+    },
+    {
+      "id": "az204-033",
+      "question": "What is the difference between Azure Event Grid and Azure Service Bus for event-driven architectures?",
+      "type": "single-choice",
+      "options": [
+        "Event Grid supports FIFO ordering; Service Bus does not",
+        "Event Grid is push-based reactive event routing with near-real-time delivery; Service Bus is pull-based enterprise messaging with ordering, sessions, and dead-lettering",
+        "Service Bus is for IoT telemetry; Event Grid is for enterprise transactions",
+        "They are functionally identical with different pricing"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Event Grid delivers discrete events reactively to subscribers (webhooks, Functions, Logic Apps) with retries. Service Bus is an enterprise message broker supporting ordered delivery, sessions, duplicate detection, and dead-letter queues for transactional messaging between services.",
+      "topic": "Messaging",
+      "source": "dump"
+    },
+    {
+      "id": "az204-034",
+      "question": "Which Azure Cosmos DB feature provides a sorted, persistent, ordered log of all inserts and updates to a container, enabling real-time data processing and materialized views?",
+      "type": "single-choice",
+      "options": [
+        "Cosmos DB Triggers",
+        "Change Feed",
+        "Cosmos DB Analytical Store",
+        "Time to Live (TTL)"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The Cosmos DB Change Feed is an ordered log of all inserts and updates to items in a container. It is commonly used to trigger Azure Functions, build event-sourcing pipelines, update materialized views, and feed downstream analytics systems.",
+      "topic": "Azure Cosmos DB",
+      "source": "dump"
+    },
+    {
+      "id": "az204-035",
+      "question": "You need to ensure your Azure Function does not scale out beyond 5 instances to avoid overwhelming a downstream API. How do you configure this?",
+      "type": "single-choice",
+      "options": [
+        "Set the functionAppScaleLimit in host.json to 5",
+        "Deploy the Function on a Basic App Service plan",
+        "Set maximumInstanceCount to 5 in the Consumption plan settings",
+        "Configure an NSG to block additional inbound connections"
+      ],
+      "correctAnswer": 0,
+      "explanation": "In host.json, the functionAppScaleLimit property caps the maximum number of instances the function app can scale to in the Consumption and Elastic Premium plans. Setting it to 5 prevents scale-out beyond 5 concurrent instances.",
+      "topic": "Azure Functions",
+      "source": "dump"
+    },
+    {
+      "id": "az204-036",
+      "question": "Which APIM policy would you use to limit a subscriber to 100 API calls per minute?",
+      "type": "single-choice",
+      "options": [
+        "<validate-jwt>",
+        "<rate-limit-by-key>",
+        "<quota>",
+        "<check-header>"
+      ],
+      "correctAnswer": 1,
+      "explanation": "<rate-limit-by-key> in Azure API Management enforces a rolling-window call rate limit per subscription key, IP, or custom counter key. A <rate-limit> policy applies across all callers. <quota> sets a total usage limit over a longer period (e.g. 10,000 calls/month).",
+      "topic": "API Management",
+      "source": "dump"
+    },
+    {
+      "id": "az204-037",
+      "question": "You need to register an application in Azure AD that will call the Microsoft Graph API on behalf of a signed-in user. What must you configure in the app registration?",
+      "type": "single-choice",
+      "options": [
+        "A client certificate for the app's managed identity",
+        "Delegated API permissions for Microsoft Graph scopes",
+        "Application permissions for all Graph endpoints",
+        "A SAS token for Graph API authentication"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Delegated permissions allow the application to call Microsoft Graph on behalf of the signed-in user, inheriting the user's permission level. Application permissions grant the app access independent of a user, suitable for daemons — not for user-delegated scenarios.",
+      "topic": "Authentication & Authorization",
+      "source": "dump"
+    },
+    {
+      "id": "az204-038",
+      "question": "Which Azure SQL Database feature allows read queries to be offloaded to a secondary replica to improve performance of a read-heavy application?",
+      "type": "single-choice",
+      "options": [
+        "Elastic Pool",
+        "Serverless tier",
+        "Read Scale-out",
+        "Active Geo-Replication"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Read Scale-out in Azure SQL Database (Business Critical and Premium tiers) routes read-only connections to a secondary replica using ApplicationIntent=ReadOnly in the connection string. This offloads reporting and analytics queries from the primary replica.",
+      "topic": "Azure SQL",
+      "source": "dump"
+    },
+    {
+      "id": "az204-039",
+      "question": "You are using Azure Blob Storage. Which blob type is optimized for append operations and is suitable for logging scenarios?",
+      "type": "single-choice",
+      "options": [
+        "Block blob",
+        "Page blob",
+        "Append blob",
+        "Delta blob"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Append blobs are optimized for append operations. Blocks can only be added to the end of the blob — you cannot update or delete existing blocks. This makes them ideal for logging, audit trails, and streaming data scenarios.",
+      "topic": "Azure Storage",
+      "source": "dump"
+    },
+    {
+      "id": "az204-040",
+      "question": "You need to implement token-based access control in your APIM instance so that only callers with a valid Azure AD-issued JWT can invoke the API. Which APIM policy should you use?",
+      "type": "single-choice",
+      "options": [
+        "<ip-filter>",
+        "<validate-jwt>",
+        "<check-header>",
+        "<rate-limit>"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The <validate-jwt> policy in Azure API Management validates a JSON Web Token (JWT) in the Authorization header (or another location). It checks the issuer, audience, and signature against the Azure AD OIDC configuration, blocking unauthenticated requests before they reach the backend.",
+      "topic": "API Management",
+      "source": "dump"
+    },
+    {
+      "id": "az204-041",
+      "question": "Which Azure storage account feature helps prevent accidental deletion of a storage account itself by requiring a step to remove the lock before deletion is possible?",
+      "type": "single-choice",
+      "options": [
+        "Blob soft delete",
+        "Container soft delete",
+        "Resource lock (CanNotDelete) on the storage account",
+        "Storage account firewall rules"
+      ],
+      "correctAnswer": 2,
+      "explanation": "A CanNotDelete resource lock on the storage account resource prevents it from being deleted, even by an Owner-role user, without first removing the lock. This guards against accidental or unauthorized deletion of critical storage accounts.",
+      "topic": "Azure Storage",
+      "source": "dump"
+    },
+    {
+      "id": "az204-042",
+      "question": "You want to implement distributed tracing in your microservices architecture so that a single user request is traceable across multiple Azure services. Which Application Insights concept enables this?",
+      "type": "single-choice",
+      "options": [
+        "Live Metrics Stream",
+        "Snapshot Debugger",
+        "Distributed Tracing with Operation ID correlation",
+        "Smart Detection"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Application Insights Distributed Tracing propagates an Operation ID across service boundaries via the W3C Trace Context standard. The Application Map shows the dependency chain, and you can query all telemetry for a single user request across multiple services using the shared Operation ID.",
+      "topic": "Monitoring",
+      "source": "dump"
+    },
+    {
+      "id": "az204-043",
+      "question": "Which Azure Function host.json setting controls the maximum number of concurrent executions per Function host for a queue-triggered function?",
+      "type": "single-choice",
+      "options": [
+        "maxConcurrentCalls under queues.extensions",
+        "batchSize under queues in host.json",
+        "maxDegreeOfParallelism in function.json",
+        "concurrencyThrottleEnabled in host.json"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The batchSize setting under the queues extension in host.json controls how many queue messages the host processes simultaneously (default 16, max 32). Combined with maxDequeueCount, it governs throughput and concurrency for queue-triggered functions.",
+      "topic": "Azure Functions",
+      "source": "dump"
+    },
+    {
+      "id": "az204-044",
+      "question": "You need to implement a retry policy in your .NET application when calling Azure Blob Storage to handle transient failures. Which SDK feature should you use?",
+      "type": "single-choice",
+      "options": [
+        "Azure Policy retry definitions",
+        "BlobClientOptions.Retry configured on the BlobServiceClient",
+        "A custom try-catch block with Thread.Sleep",
+        "Azure Monitor alerts with auto-remediation"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The Azure.Storage.Blobs SDK exposes retry configuration through BlobClientOptions.Retry (a RetryOptions object). You set MaxRetries, Delay, MaxDelay, and Mode (Exponential or Fixed) — the SDK handles transient errors transparently with no manual retry loop.",
+      "topic": "Azure Storage",
+      "source": "dump"
+    },
+    {
+      "id": "az204-045",
+      "question": "Which Azure Cosmos DB consistency level guarantees that reads within a single session always see the writes performed in that same session (monotonic reads, consistent prefix, read-your-own-writes)?",
+      "type": "single-choice",
+      "options": [
+        "Strong",
+        "Bounded Staleness",
+        "Session",
+        "Eventual"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Session consistency is the default and most widely used level. Within a single client session it provides read-your-own-writes, monotonic reads, and consistent prefix. It balances performance and consistency for most application scenarios.",
+      "topic": "Azure Cosmos DB",
+      "source": "dump"
+    },
+    {
+      "id": "az204-046",
+      "question": "You are configuring an Azure App Service deployment slot swap. Which types of settings are automatically swapped with the slot and which are 'sticky' (slot-specific)?",
+      "type": "single-choice",
+      "options": [
+        "All app settings and connection strings are always swapped; nothing is slot-specific",
+        "App settings and connection strings marked as 'slot setting' remain with the slot; unmarked settings are swapped with the slot content",
+        "Only environment variables are swapped; connection strings are always sticky",
+        "Deployment slots share all settings with the production slot at all times"
+      ],
+      "correctAnswer": 1,
+      "explanation": "During a slot swap, App Settings and Connection Strings that are NOT marked as 'slot setting' move with the app code to the target slot. Settings marked as 'slot setting' (sticky) stay with their slot, allowing environment-specific values like connection strings to remain after a swap.",
+      "topic": "Azure App Service",
+      "source": "dump"
+    },
+    {
+      "id": "az204-047",
+      "question": "Which Azure ACR feature automatically builds and pushes a new container image to the registry whenever source code is committed to a connected repository?",
+      "type": "single-choice",
+      "options": [
+        "ACR Geo-replication",
+        "ACR Tasks",
+        "ACR Content Trust",
+        "ACR Webhooks"
+      ],
+      "correctAnswer": 1,
+      "explanation": "ACR Tasks is a cloud-based container image build service. Quick tasks and triggered tasks (e.g. on Git commit) allow you to automate image builds, push to the registry, and optionally run tests without local Docker infrastructure.",
+      "topic": "Containers",
+      "source": "dump"
+    },
+    {
+      "id": "az204-048",
+      "question": "You need to purge all cached content from Azure CDN immediately after deploying a new version of your web application. Which operation should you perform?",
+      "type": "single-choice",
+      "options": [
+        "Delete and recreate the CDN endpoint",
+        "Purge the CDN endpoint content (wildcard path /*)",
+        "Reduce the CDN cache TTL to 1 second",
+        "Restart the origin App Service"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Purging the CDN endpoint forces edge nodes to discard cached content and fetch fresh content from the origin on the next request. Using the wildcard path /* purges all cached assets in a single operation, ensuring users receive the latest version immediately.",
+      "topic": "Content Delivery",
+      "source": "dump"
+    },
+    {
+      "id": "az204-049",
+      "question": "Which MSAL API method initiates an interactive sign-in flow in a browser for a public client (desktop or mobile) application?",
+      "type": "single-choice",
+      "options": [
+        "AcquireTokenSilent()",
+        "AcquireTokenInteractive()",
+        "AcquireTokenForClient()",
+        "AcquireTokenOnBehalfOf()"
+      ],
+      "correctAnswer": 1,
+      "explanation": "AcquireTokenInteractive() opens a browser window (or system browser) for the user to sign in interactively. It should be used as a fallback when AcquireTokenSilent() fails (e.g. token not in cache or user consent required). AcquireTokenForClient() is for daemon apps (Client Credentials).",
+      "topic": "Authentication & Authorization",
+      "source": "dump"
+    },
+    {
+      "id": "az204-050",
+      "question": "You need to store and retrieve structured data (rows) from Azure Table Storage for a high-volume IoT solution that requires fast key-based lookups. What is the correct primary key structure?",
+      "type": "single-choice",
+      "options": [
+        "Only a RowKey is required; PartitionKey is optional",
+        "PartitionKey + RowKey together form the unique composite primary key; PartitionKey determines the storage partition",
+        "A GUID auto-generated by Azure serves as the only required key",
+        "An integer-based clustered index key identical to SQL Server"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Azure Table Storage uses a composite primary key: PartitionKey (determines which storage partition the entity lives in — key for scalability and colocation) + RowKey (unique within a partition). Together they uniquely identify every entity and are required for all CRUD operations.",
+      "topic": "Azure Storage",
+      "source": "dump"
+    },
+    {
+      "id": "az204-051",
+      "question": "Which TWO Azure Function trigger types support batch processing — i.e., receiving multiple messages per invocation — natively in the host?",
+      "type": "multiple-choice",
+      "options": [
+        "Azure Queue Storage trigger (batchSize setting)",
+        "Azure Service Bus trigger (maxMessageCount setting)",
+        "HTTP trigger",
+        "Timer trigger"
+      ],
+      "correctAnswer": 0,
+      "correctAnswers": [0, 1],
+      "explanation": "The Queue Storage trigger (batchSize, max 32) and the Service Bus trigger (maxMessageCount) both support batched invocations where the function receives an array of messages per execution. HTTP and Timer triggers are single-invocation and don't batch messages.",
+      "topic": "Azure Functions",
+      "source": "dump"
+    },
+    {
+      "id": "az204-052",
+      "question": "When implementing the Durable Functions fan-out/fan-in pattern, which THREE Durable Function types are typically involved?",
+      "type": "multiple-choice",
+      "options": [
+        "Orchestrator function",
+        "Activity function",
+        "Entity function",
+        "Client (starter) function"
+      ],
+      "correctAnswer": 0,
+      "correctAnswers": [0, 1, 3],
+      "explanation": "Fan-out/fan-in uses: a Client function to start the orchestration, an Orchestrator function to fan-out by calling multiple Activity functions in parallel and then fan-in using Task.WhenAll(), and Activity functions to do the parallel work. Entity functions are for stateful objects, not needed for basic fan-out.",
+      "topic": "Azure Functions",
+      "source": "dump"
+    },
+    {
+      "id": "az204-053",
+      "scenario": "Tailwind Traders has an Azure App Service web app that communicates with an Azure SQL Database and Azure Key Vault. The connection string and Key Vault URI are currently stored in application settings as plain text. The security team mandates that no secrets be stored in the app configuration.",
+      "question": "Which approach eliminates the need to store any secrets in the app configuration?",
+      "type": "single-choice",
+      "options": [
+        "Encrypt the connection string using a Base64 encoding in app settings",
+        "Enable a system-assigned Managed Identity on the App Service, grant it access to Key Vault and SQL, and use Azure AD authentication",
+        "Store the secrets in Azure Blob Storage and read them at startup",
+        "Use a shared access signature (SAS) token stored in app settings"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A system-assigned Managed Identity gives the App Service an Azure AD identity with no stored credentials. You grant the identity Key Vault Secrets User role (to read secrets) and Azure AD authentication on SQL (no password). The app uses DefaultAzureCredential/ChainedCredential — no secrets ever stored in configuration.",
+      "topic": "Authentication & Authorization",
+      "source": "dump"
+    },
+    {
+      "id": "az204-054",
+      "scenario": "A development team is building a multi-region e-commerce platform using Azure Cosmos DB. The app writes orders from the West US region and must be able to read the latest order status globally with strong consistency. However, the team notices that enabling Strong consistency significantly increases RU consumption and latency for cross-region reads.",
+      "question": "Which Cosmos DB consistency level provides the best balance of read-your-own-writes guarantee within a session while allowing lower latency global reads?",
+      "type": "single-choice",
+      "options": [
+        "Strong",
+        "Bounded Staleness",
+        "Session",
+        "Consistent Prefix"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Session consistency guarantees read-your-own-writes, monotonic reads, and consistent prefix within a client session — the most common requirement for e-commerce (the user who placed an order always sees it). Cross-region reads are served locally with lower latency than Strong or Bounded Staleness, which incur cross-region coordination.",
+      "topic": "Azure Cosmos DB",
+      "source": "dump"
+    },
+    {
+      "id": "az204-055",
+      "scenario": "A SaaS company uses Azure API Management to expose internal microservices. They need to: (1) rate-limit individual subscribers to 100 calls per minute, (2) cache GET responses for 60 seconds to reduce backend load, and (3) transform the response to remove internal server headers before returning to clients.",
+      "question": "Which THREE APIM policy types address these three requirements?",
+      "type": "multiple-choice",
+      "options": [
+        "rate-limit-by-key policy",
+        "cache-lookup and cache-store policies",
+        "set-header policy (remove outbound headers)",
+        "validate-jwt policy"
+      ],
+      "correctAnswer": 0,
+      "correctAnswers": [0, 1, 2],
+      "explanation": "rate-limit-by-key throttles calls per subscription key. cache-lookup/cache-store implement response caching with a defined TTL. set-header in the outbound policy section can remove or overwrite headers before the response reaches the client. validate-jwt is for authentication, not needed here.",
+      "topic": "API Management",
+      "source": "dump"
+    }
+  ]
+}

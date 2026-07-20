@@ -1,0 +1,836 @@
+{
+  "certificationId": "ab-900",
+  "questions": [
+    {
+      "id": "ab900-001",
+      "question": "What is Microsoft Power Platform?",
+      "type": "single-choice",
+      "options": [
+        "A suite of low-code tools including Power BI, Power Apps, Power Automate, and Power Virtual Agents",
+        "A cloud infrastructure service for hosting virtual machines",
+        "A software development framework for building enterprise applications",
+        "A security and compliance management solution"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Microsoft Power Platform is a suite of low-code/no-code tools that includes Power BI (analytics), Power Apps (app development), Power Automate (workflow automation), and Power Virtual Agents (chatbots).",
+      "topic": "Power Platform Overview",
+      "source": "static"
+    },
+    {
+      "id": "ab900-002",
+      "question": "Which component of Microsoft Power Platform is primarily used for creating business intelligence reports and dashboards?",
+      "type": "single-choice",
+      "options": [
+        "Power Apps",
+        "Power Automate",
+        "Power BI",
+        "Power Virtual Agents"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Power BI is the analytics and business intelligence component of Power Platform, used for creating interactive reports, dashboards, and data visualizations.",
+      "topic": "Power BI",
+      "source": "static"
+    },
+    {
+      "id": "ab900-003",
+      "question": "What is Microsoft Dataverse?",
+      "type": "single-choice",
+      "options": [
+        "A version control system for Power Platform solutions",
+        "A scalable cloud database service for securely storing and managing data used by business applications",
+        "A machine learning service for AI model deployment",
+        "A DevOps pipeline tool for Power Platform"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Microsoft Dataverse is a scalable cloud database service that securely stores and manages data used by business applications. It provides a standardized data schema and built-in security.",
+      "topic": "Dataverse",
+      "source": "static"
+    },
+    {
+      "id": "ab900-004",
+      "question": "Which Power Platform component allows users to automate repetitive tasks and business workflows without writing code?",
+      "type": "single-choice",
+      "options": [
+        "Power BI",
+        "Power Apps",
+        "Power Virtual Agents",
+        "Power Automate"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Power Automate (formerly Microsoft Flow) enables users to automate repetitive tasks and workflows across applications and services, without requiring coding skills.",
+      "topic": "Power Automate",
+      "source": "static"
+    },
+    {
+      "id": "ab900-005",
+      "question": "What is a Canvas App in Power Apps?",
+      "type": "single-choice",
+      "options": [
+        "An app that uses AI to generate user interfaces automatically",
+        "An app built from a blank canvas where you design the UI by dragging and dropping controls",
+        "An app generated directly from a Dataverse table with minimal customization",
+        "An app that runs only on desktop browsers"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A Canvas App in Power Apps is built from a blank canvas where makers drag and drop UI controls and connect to data sources, giving full control over layout and user experience.",
+      "topic": "Power Apps",
+      "source": "static"
+    },
+    {
+      "id": "ab900-006",
+      "question": "What is a Model-Driven App in Power Apps?",
+      "type": "single-choice",
+      "options": [
+        "An app that uses machine learning models to predict outcomes",
+        "An app driven by the underlying data model in Dataverse, with a consistent layout generated automatically",
+        "An app designed exclusively for mobile devices",
+        "An app that requires custom coding in C#"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A Model-Driven App in Power Apps is driven by the underlying data model in Dataverse. The layout and navigation are largely generated automatically based on data structure, making it ideal for complex data-centric applications.",
+      "topic": "Power Apps",
+      "source": "static"
+    },
+    {
+      "id": "ab900-007",
+      "question": "What are Connectors in Power Platform?",
+      "type": "single-choice",
+      "options": [
+        "Physical cables used to link on-premises servers",
+        "Wrappers around APIs that allow Power Platform apps and flows to communicate with external services",
+        "Security policies that restrict data access",
+        "Database migration utilities"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Connectors are wrappers around APIs that allow Power Platform apps and flows to interact with external services such as SharePoint, Salesforce, Twitter, SQL, and hundreds of others.",
+      "topic": "Connectors",
+      "source": "static"
+    },
+    {
+      "id": "ab900-008",
+      "question": "What is a Power Virtual Agent?",
+      "type": "single-choice",
+      "options": [
+        "An AI tool for generating Power Apps automatically",
+        "A no-code chatbot builder that allows teams to create intelligent bots without developer involvement",
+        "A virtual machine for running Power Platform workloads",
+        "An agent that monitors Power Automate flows for errors"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Power Virtual Agents is a no-code chatbot builder that empowers teams to create intelligent bots using a guided graphical interface, without requiring data scientists or developers.",
+      "topic": "Power Virtual Agents",
+      "source": "static"
+    },
+    {
+      "id": "ab900-009",
+      "question": "Which of the following best describes AI Builder in Power Platform?",
+      "type": "single-choice",
+      "options": [
+        "A tool for building Azure AI services from scratch",
+        "A Power Platform feature that enables makers to add AI capabilities to apps and flows without writing code",
+        "A governance tool for managing AI models in production",
+        "A feature for deploying machine learning models to IoT devices"
+      ],
+      "correctAnswer": 1,
+      "explanation": "AI Builder is a Power Platform capability that enables makers to add AI to their apps and flows without requiring data science expertise. It includes pre-built and custom AI models for scenarios like form processing and prediction.",
+      "topic": "AI Builder",
+      "source": "static"
+    },
+    {
+      "id": "ab900-010",
+      "question": "What does the concept of 'environments' mean in Power Platform?",
+      "type": "single-choice",
+      "options": [
+        "Physical server environments where Power Platform runs",
+        "Containers that store apps, flows, data, and other resources, used to separate development, test, and production",
+        "User interface themes applied to Power Apps",
+        "Azure regions where Power Platform is deployed"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Environments in Power Platform are containers used to store, manage, and share apps, flows, and data. They allow organizations to separate development, test, and production workloads and apply different security policies.",
+      "topic": "Administration",
+      "source": "static"
+    },
+    {
+      "id": "ab900-011",
+      "question": "What is a DLP (Data Loss Prevention) policy in Power Platform?",
+      "type": "single-choice",
+      "options": [
+        "A backup strategy for Dataverse data",
+        "A policy that governs which connectors can interact with each other, preventing data exfiltration",
+        "A licensing policy for Power Platform users",
+        "A firewall rule for blocking external API calls"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Data Loss Prevention (DLP) policies in Power Platform allow administrators to define rules about which connectors can be used together, preventing sensitive data from being inadvertently exposed to unauthorized services.",
+      "topic": "Administration",
+      "source": "static"
+    },
+    {
+      "id": "ab900-012",
+      "question": "Which Power BI concept refers to a collection of related dashboards, reports, and datasets grouped together for sharing?",
+      "type": "single-choice",
+      "options": [
+        "Workspace",
+        "Gateway",
+        "Dataflow",
+        "Template App"
+      ],
+      "correctAnswer": 0,
+      "explanation": "A Workspace in Power BI is a collaborative environment where teams store, manage, and share related dashboards, reports, datasets, and dataflows.",
+      "topic": "Power BI",
+      "source": "static"
+    },
+    {
+      "id": "ab900-013",
+      "question": "What is the role of the Power Platform Admin Center?",
+      "type": "single-choice",
+      "options": [
+        "A place to write and debug Power Apps formulas",
+        "A centralized portal for managing environments, capacity, policies, and users across Power Platform",
+        "A portal for building Power BI reports",
+        "A tool for monitoring Power Automate flow performance metrics"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The Power Platform Admin Center is a centralized management portal where administrators manage environments, apply DLP policies, monitor capacity and usage, and manage user licenses across Power Platform.",
+      "topic": "Administration",
+      "source": "static"
+    },
+    {
+      "id": "ab900-014",
+      "question": "What is Microsoft Copilot Studio (formerly Power Virtual Agents)?",
+      "type": "single-choice",
+      "options": [
+        "A GitHub Copilot extension for Power Platform",
+        "A tool for building and managing AI-powered chatbots and copilots using a low-code interface",
+        "An AI service for automatically generating Dataverse schemas",
+        "A security tool for auditing Power Platform access"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Microsoft Copilot Studio (formerly Power Virtual Agents) is a low-code tool for building and managing intelligent chatbots and copilots that can be deployed across various channels.",
+      "topic": "Copilot Studio",
+      "source": "static"
+    },
+    {
+      "id": "ab900-015",
+      "question": "Which of the following is TRUE about Power Automate Cloud Flows?",
+      "type": "single-choice",
+      "options": [
+        "They can only be triggered manually by a user",
+        "They run on-premises and require a local server",
+        "They are automated workflows that run in the cloud and can be triggered by events, schedules, or user actions",
+        "They require writing JavaScript code to function"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Power Automate Cloud Flows are automated workflows that run in the cloud. They can be triggered by events (like a new email), scheduled recurrences, or manual user actions, and integrate with hundreds of services via connectors.",
+      "topic": "Power Automate",
+      "source": "static"
+    },
+    {
+      "id": "ab900-016",
+      "question": "What is the purpose of the Microsoft Power Platform Center of Excellence (CoE) Starter Kit?",
+      "type": "single-choice",
+      "options": [
+        "A set of pre-built Power Apps templates for common HR scenarios",
+        "A collection of components and tools that help organizations adopt and manage Power Platform at scale",
+        "A training curriculum for Power Platform developers",
+        "A licensing bundle that provides discounted access to all Power Platform components"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The CoE Starter Kit is a collection of components (apps, flows, dashboards) that help organizations establish governance, gain visibility into Power Platform usage, and nurture their maker community.",
+      "topic": "Administration",
+      "source": "static"
+    },
+    {
+      "id": "ab900-017",
+      "question": "In Power BI, what is a 'measure'?",
+      "type": "single-choice",
+      "options": [
+        "A unit of measurement for dataset file size",
+        "A calculated value defined using DAX that is computed dynamically based on filter context",
+        "A static column added to a Power BI table",
+        "A bookmark that saves a specific report view"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A measure in Power BI is a dynamic calculation created using DAX (Data Analysis Expressions) that computes values based on the current filter context in a report, such as Total Sales or Average Revenue.",
+      "topic": "Power BI",
+      "source": "static"
+    },
+    {
+      "id": "ab900-018",
+      "question": "What is a Power Pages site?",
+      "type": "single-choice",
+      "options": [
+        "An internal SharePoint page enhanced with Power Apps",
+        "A low-code platform for building secure, data-driven external-facing websites connected to Dataverse",
+        "A Power BI report published as a public webpage",
+        "A template library for Power Automate flows"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Power Pages (formerly Power Apps Portals) is a low-code platform that enables users to create secure, data-driven external-facing websites connected to Microsoft Dataverse, accessible to external users.",
+      "topic": "Power Pages",
+      "source": "static"
+    },
+    {
+      "id": "ab900-019",
+      "question": "Which licensing tier provides the broadest access to Power Platform capabilities including Dataverse and premium connectors?",
+      "type": "single-choice",
+      "options": [
+        "Microsoft 365 License only",
+        "Power Apps Developer Plan",
+        "Power Apps Per User or Per App Plan",
+        "Power BI Free"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Power Apps Per User or Per App Plans provide access to premium features including Dataverse storage and premium connectors. The Microsoft 365 license gives limited access, and the Developer Plan is for non-production development only.",
+      "topic": "Licensing",
+      "source": "static"
+    },
+    {
+      "id": "ab900-020",
+      "question": "What is the primary purpose of Microsoft Dataverse tables?",
+      "type": "single-choice",
+      "options": [
+        "To store HTML templates for Power Pages websites",
+        "To define the data schema and store records used by Power Platform applications",
+        "To configure network routing rules for Power Platform",
+        "To manage user authentication and identity"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Dataverse tables (formerly called entities) define the data schema and store structured records used by Power Platform applications. They provide built-in features like auditing, security roles, and relationship management.",
+      "topic": "Dataverse",
+      "source": "static"
+    },
+    {
+      "id": "ab900-021",
+      "question": "What type of Power Automate flow is used to automate UI-based tasks on a desktop or legacy application?",
+      "type": "single-choice",
+      "options": [
+        "Cloud Flow",
+        "Business Process Flow",
+        "Desktop Flow",
+        "Scheduled Flow"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Desktop Flows (Robotic Process Automation/RPA) automate repetitive tasks in legacy apps or desktop UIs by recording and replaying mouse clicks and keystrokes, requiring Power Automate Desktop.",
+      "topic": "Power Automate",
+      "source": "static"
+    },
+    {
+      "id": "ab900-022",
+      "question": "Which Power BI component is used to transform and clean data before loading it into a data model?",
+      "type": "single-choice",
+      "options": [
+        "DAX",
+        "Power Query (M Language)",
+        "Report Builder",
+        "KQL"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Power Query (using the M language) is the data transformation tool in Power BI Desktop. It allows users to clean, reshape, and combine data from multiple sources before loading it into the data model.",
+      "topic": "Power BI",
+      "source": "static"
+    },
+    {
+      "id": "ab900-023",
+      "question": "What is the difference between a Power BI Report and a Power BI Dashboard?",
+      "type": "single-choice",
+      "options": [
+        "Reports are for external users; dashboards are for internal use only",
+        "Reports can have multiple pages with interactive visuals; dashboards are a single page of pinned tiles with no cross-filtering",
+        "Dashboards support slicers and filters; reports do not",
+        "Reports are only available on mobile devices; dashboards are desktop-only"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Power BI Reports can span multiple pages and support interactive visuals, cross-filtering, and slicers. Dashboards are a single canvas of pinned tiles from various reports and datasets, providing an at-a-glance KPI overview without cross-filtering.",
+      "topic": "Power BI",
+      "source": "static"
+    },
+    {
+      "id": "ab900-024",
+      "question": "Which formula language is used to write formulas in Canvas Apps?",
+      "type": "single-choice",
+      "options": [
+        "JavaScript",
+        "Python",
+        "Power Fx",
+        "M Language"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Canvas Apps use Power Fx, an open-source, low-code formula language based on Excel formula syntax. It allows makers to define app logic, data connections, and behavior using familiar Excel-like expressions.",
+      "topic": "Power Apps",
+      "source": "static"
+    },
+    {
+      "id": "ab900-025",
+      "question": "What is a 'Business Process Flow' in Power Automate?",
+      "type": "single-choice",
+      "options": [
+        "An automated flow that runs when a business KPI drops below a threshold",
+        "A guided, stage-based process that standardizes how users work through records in Dataverse",
+        "A flow that processes financial transactions automatically",
+        "A scheduled flow that generates business reports"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A Business Process Flow provides a guided, stage-based experience that standardizes how users navigate through Dataverse records (e.g. a sales opportunity pipeline with stages: Qualify → Develop → Propose → Close).",
+      "topic": "Power Automate",
+      "source": "static"
+    },
+    {
+      "id": "ab900-026",
+      "question": "In Dataverse, what is the function of a 'Business Rule'?",
+      "type": "single-choice",
+      "options": [
+        "A rule that defines pricing algorithms for products",
+        "A no-code logic configuration applied at the table or form level to enforce validations and field updates",
+        "A policy that restricts which users can create new tables",
+        "A trigger that starts a Power Automate flow when a record changes"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Business Rules in Dataverse are no-code configurations that enforce field validation, set field values, show/hide columns, or lock fields based on record data — applied at the table level or form level without writing code.",
+      "topic": "Dataverse",
+      "source": "static"
+    },
+    {
+      "id": "ab900-027",
+      "question": "What is the key difference between Standard connectors and Premium connectors in Power Platform?",
+      "type": "single-choice",
+      "options": [
+        "Standard connectors are faster; premium connectors are more reliable",
+        "Standard connectors are included with Microsoft 365; premium connectors require a standalone Power Apps or Power Automate license",
+        "Standard connectors support only read operations; premium connectors support read and write",
+        "Standard connectors work offline; premium connectors require an internet connection"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Standard connectors (e.g. SharePoint, Outlook, Teams) are available with a Microsoft 365 license. Premium connectors (e.g. Dataverse, SQL Server, Salesforce, HTTP) require a standalone Power Apps Per User, Power Apps Per App, or Power Automate Premium license.",
+      "topic": "Connectors",
+      "source": "static"
+    },
+    {
+      "id": "ab900-028",
+      "question": "What does 'Row-Level Security (RLS)' in Power BI allow administrators to do?",
+      "type": "single-choice",
+      "options": [
+        "Encrypt rows in a Dataverse table",
+        "Restrict which rows of data a specific user can see within a Power BI report",
+        "Limit the number of rows a report can display",
+        "Control which rows can be exported to Excel"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Row-Level Security (RLS) in Power BI allows administrators to define DAX filter rules that control which data rows a specific user or role can see when viewing a report, without creating separate reports per user.",
+      "topic": "Power BI",
+      "source": "static"
+    },
+    {
+      "id": "ab900-029",
+      "question": "Which feature of Copilot Studio allows a bot to call an external service or perform a backend operation?",
+      "type": "single-choice",
+      "options": [
+        "Entities",
+        "Topics",
+        "Actions (Power Automate Flows)",
+        "Channels"
+      ],
+      "correctAnswer": 2,
+      "explanation": "In Copilot Studio, Actions allow a bot topic to invoke a Power Automate flow, enabling the bot to perform backend operations such as looking up records in Dataverse, sending emails, or calling external APIs.",
+      "topic": "Copilot Studio",
+      "source": "static"
+    },
+    {
+      "id": "ab900-030",
+      "question": "What is an 'Approval Flow' in Power Automate?",
+      "type": "single-choice",
+      "options": [
+        "A flow that approves user license requests automatically",
+        "A workflow pattern that sends approval requests to one or more approvers and waits for their response before continuing",
+        "A flow that validates data before it is written to Dataverse",
+        "An automated flow for approving Azure resource deployments"
+      ],
+      "correctAnswer": 1,
+      "explanation": "An Approval Flow in Power Automate is a workflow pattern that sends approval requests to designated approvers via email or Teams, pauses execution, waits for the approve/reject response, and then continues with the appropriate branch.",
+      "topic": "Power Automate",
+      "source": "static"
+    },
+    {
+      "id": "ab900-031",
+      "question": "In Power BI, what is the purpose of a Data Gateway?",
+      "type": "single-choice",
+      "options": [
+        "A network firewall between Power BI Service and external APIs",
+        "A bridge that allows Power BI Service to connect to on-premises data sources for scheduled refresh or DirectQuery",
+        "A load balancer for distributing Power BI report requests",
+        "A cache layer that speeds up Power BI dashboard loading"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A Data Gateway is installed on-premises and acts as a bridge between the cloud-based Power BI Service and local data sources (SQL Server, Analysis Services, files). It enables scheduled refresh and DirectQuery connectivity to on-premises data.",
+      "topic": "Power BI",
+      "source": "static"
+    },
+    {
+      "id": "ab900-032",
+      "question": "Which AI Builder model type is used to extract key-value pairs and table data from scanned documents and forms?",
+      "type": "single-choice",
+      "options": [
+        "Object Detection",
+        "Text Classification",
+        "Document Processing (Form Processing)",
+        "Prediction"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The Document Processing (Form Processing) model in AI Builder uses Azure Form Recognizer to extract structured key-value pairs, line items, and table data from scanned documents, invoices, and forms.",
+      "topic": "AI Builder",
+      "source": "static"
+    },
+    {
+      "id": "ab900-033",
+      "question": "What is the 'Default Environment' in Power Platform and how should it be used?",
+      "type": "single-choice",
+      "options": [
+        "The production environment created by Microsoft; all apps should be deployed here",
+        "An environment automatically created for each tenant where every user can build apps, but it should not be used for production workloads",
+        "A sandbox environment that Microsoft resets weekly",
+        "The environment used exclusively by Power BI Premium"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The Default Environment is automatically created for every tenant and is accessible to all users. However, it should not be used for production workloads because all users have the Maker role and DLP policies are harder to restrict. Production should use dedicated environments.",
+      "topic": "Administration",
+      "source": "static"
+    },
+    {
+      "id": "ab900-034",
+      "question": "What does 'Delegation' mean in the context of Canvas Apps?",
+      "type": "single-choice",
+      "options": [
+        "Assigning app permissions to another user",
+        "Processing data queries server-side at the data source rather than loading all records into the app locally",
+        "Sharing an app with external users outside your organization",
+        "Delegating flow execution to a background service"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Delegation in Canvas Apps means the data query is processed by the data source (server-side) rather than locally in the app. This is required for large datasets because Canvas Apps have a local record limit of 500–2000 rows without delegation.",
+      "topic": "Power Apps",
+      "source": "static"
+    },
+    {
+      "id": "ab900-035",
+      "question": "Which of the following correctly describes how Power BI DirectQuery mode differs from Import mode?",
+      "type": "single-choice",
+      "options": [
+        "Import copies data into the Power BI model; DirectQuery queries the data source live with each interaction",
+        "DirectQuery stores a local copy of data; Import always queries the source in real-time",
+        "Import mode supports only SQL databases; DirectQuery supports all data sources",
+        "DirectQuery requires a Power BI Premium license; Import does not"
+      ],
+      "correctAnswer": 0,
+      "explanation": "In Import mode, data is copied into the Power BI model and refreshed on a schedule. In DirectQuery mode, every visual interaction sends a live query to the underlying data source — there is no local copy, but this means latency depends on the source's query performance.",
+      "topic": "Power BI",
+      "source": "static"
+    },
+    {
+      "id": "ab900-036",
+      "question": "What is a 'Solution' in the context of Power Platform?",
+      "type": "single-choice",
+      "options": [
+        "A help document for resolving Power Platform errors",
+        "A container for packaging and transporting Power Platform components (apps, flows, tables, connectors) between environments",
+        "A collection of Power BI reports distributed to an organization",
+        "A configuration set for Power Platform licensing"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A Solution is a container for Power Platform components (apps, flows, tables, custom connectors, environment variables, etc.) used for Application Lifecycle Management (ALM) — packaging and transporting from dev to test to production environments.",
+      "topic": "Administration",
+      "source": "static"
+    },
+    {
+      "id": "ab900-037",
+      "question": "In Copilot Studio, what is a 'Topic'?",
+      "type": "single-choice",
+      "options": [
+        "A subject area in Power BI reports",
+        "A building block of a bot that defines how it responds to a specific user intent via trigger phrases and a conversation path",
+        "A data classification tag applied to Dataverse tables",
+        "A Microsoft Teams channel used for bot deployment"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A Topic in Copilot Studio is the fundamental building block of a bot. Each topic has trigger phrases (what a user might say) and a conversation node editor that defines the bot's response path, questions, conditions, and actions.",
+      "topic": "Copilot Studio",
+      "source": "static"
+    },
+    {
+      "id": "ab900-038",
+      "question": "Which Power Platform feature provides enhanced governance capabilities such as usage insights, sharing limits, and solution checker enforcement?",
+      "type": "single-choice",
+      "options": [
+        "CoE Starter Kit",
+        "Managed Environments",
+        "Default Environment policies",
+        "Power Platform Admin Center reports"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Managed Environments is a premium Power Platform admin feature that provides enhanced governance: detailed usage analytics, maker welcome content, sharing limits (restrict who can share apps), pipeline integration, and solution checker enforcement during deployment.",
+      "topic": "Administration",
+      "source": "static"
+    },
+    {
+      "id": "ab900-039",
+      "question": "What is 'DAX' in the context of Power BI?",
+      "type": "single-choice",
+      "options": [
+        "Data Access Exchange — a protocol for connecting to cloud data sources",
+        "Data Analysis Expressions — a formula language for creating calculated columns, measures, and calculated tables",
+        "Dashboard Automation eXtension — a tool for automated report distribution",
+        "Dynamic Aggregation eXecution — a query optimization engine"
+      ],
+      "correctAnswer": 1,
+      "explanation": "DAX (Data Analysis Expressions) is the formula language used in Power BI, Power Pivot, and Analysis Services to create calculated columns, measures, and calculated tables within the data model.",
+      "topic": "Power BI",
+      "source": "static"
+    },
+    {
+      "id": "ab900-040",
+      "question": "A company wants to allow external customers to view and submit data through a website connected to their Dataverse tables. Which Power Platform component should they use?",
+      "type": "single-choice",
+      "options": [
+        "A Canvas App shared publicly",
+        "Power Pages (Power Apps Portals)",
+        "A Power BI Embedded report",
+        "A Model-Driven App with guest access"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Power Pages (formerly Power Apps Portals) is specifically designed for building secure, external-facing websites that allow customers, partners, or other external users to interact with Dataverse data through a web browser without a Power Platform license.",
+      "topic": "Power Pages",
+      "source": "static"
+    },
+    {
+      "id": "ab900-041",
+      "question": "Which Power Automate trigger fires immediately when a new item is created in a SharePoint list?",
+      "type": "single-choice",
+      "options": [
+        "Recurrence trigger",
+        "When an item is created",
+        "When an item is modified",
+        "HTTP request trigger"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The 'When an item is created' trigger in the SharePoint connector fires in near real-time whenever a new list item is added, allowing flows to react immediately to new data without polling on a schedule.",
+      "topic": "Power Automate",
+      "source": "dump"
+    },
+    {
+      "id": "ab900-042",
+      "question": "In Power BI, which storage mode allows reports to combine Import and DirectQuery tables in the same model?",
+      "type": "single-choice",
+      "options": [
+        "Live Connection",
+        "Dual mode",
+        "Composite model",
+        "Push dataset"
+      ],
+      "correctAnswer": 2,
+      "explanation": "A Composite model in Power BI lets you combine tables that use Import storage with tables that use DirectQuery in the same semantic model, giving you flexibility to choose the right storage mode per table.",
+      "topic": "Power BI",
+      "source": "dump"
+    },
+    {
+      "id": "ab900-043",
+      "question": "Which Dataverse security concept controls access at the individual record level based on who owns the record or which team it belongs to?",
+      "type": "single-choice",
+      "options": [
+        "Column-level security",
+        "Role-based access control",
+        "Record-level (row-level) security via ownership",
+        "Environment-level access policy"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Dataverse record-level security works through an ownership model: each record is owned by a user or team. Security roles define the depth of access (user, business unit, organization) meaning a user may only see or edit records they own or that their business unit owns.",
+      "topic": "Dataverse",
+      "source": "dump"
+    },
+    {
+      "id": "ab900-044",
+      "question": "What is the primary purpose of environment variables in a Power Platform solution?",
+      "type": "single-choice",
+      "options": [
+        "To store encrypted passwords for premium connectors",
+        "To externalize configurable values (like URLs or keys) so a solution can be deployed to different environments without editing the solution components",
+        "To define OS-level system variables for Power Automate Desktop",
+        "To set the default language for a Canvas App"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Environment variables store configuration values (connection strings, SharePoint site URLs, API endpoints) separately from the solution logic. When a solution is promoted from dev to test to production, only the environment variable values change — no code edits are needed.",
+      "topic": "Administration",
+      "source": "dump"
+    },
+    {
+      "id": "ab900-045",
+      "question": "A maker wants to display a live count of open support cases to every user the moment they open a Canvas App, without setting a refresh interval. Which data source approach best achieves this?",
+      "type": "single-choice",
+      "options": [
+        "Import a CSV snapshot into the app at build time",
+        "Use a Dataverse table with a delegable CountIf formula so the count is computed server-side on load",
+        "Store the count in a Power BI dataset and embed the visual",
+        "Use the Timer control to re-query every 30 seconds"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Using a Dataverse table with a delegable formula (CountRows/CountIf) causes the query to execute server-side each time the formula is evaluated, returning a live count on every app load without needing a refresh timer.",
+      "topic": "Power Apps",
+      "source": "dump"
+    },
+    {
+      "id": "ab900-046",
+      "question": "Which Power BI feature allows a report author to pre-define Q&A synonyms so end users can use business terminology (e.g. 'revenue') instead of the raw column name (e.g. 'SalesAmount')?",
+      "type": "single-choice",
+      "options": [
+        "Field parameters",
+        "Linguistic schema / Q&A setup",
+        "Calculation groups",
+        "Display folder"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The Q&A setup (linguistic schema) in Power BI lets model authors add synonyms, phrasings, and term corrections so the natural language Q&A feature understands business vocabulary, mapping 'revenue' to the 'SalesAmount' column automatically.",
+      "topic": "Power BI",
+      "source": "dump"
+    },
+    {
+      "id": "ab900-047",
+      "question": "Which connector category in Power Platform DLP policies must connectors be placed in to allow them to share data with each other inside the same flow?",
+      "type": "single-choice",
+      "options": [
+        "Non-business",
+        "Business",
+        "Blocked",
+        "Connectors in the same DLP group as each other"
+      ],
+      "correctAnswer": 3,
+      "explanation": "DLP policies classify connectors into groups (Business, Non-business, Blocked). Two connectors can share data within a single flow only if they are in the same group. A connector classified as Blocked cannot be used in any flow at all.",
+      "topic": "Administration",
+      "source": "dump"
+    },
+    {
+      "id": "ab900-048",
+      "question": "In Copilot Studio, what is the purpose of 'Entities'?",
+      "type": "single-choice",
+      "options": [
+        "Pre-built Power Automate flows that the bot can call",
+        "Named pieces of information the bot extracts from a user's message (e.g. date, city, product name)",
+        "The channels through which a bot is published (Teams, web, etc.)",
+        "Security roles that control who can edit the bot"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Entities in Copilot Studio are named information types (like 'City', 'Date', 'Order Number') that the bot identifies and extracts from what the user types. Microsoft provides prebuilt entities (e.g. email, number, date) and makers can add custom entities.",
+      "topic": "Copilot Studio",
+      "source": "dump"
+    },
+    {
+      "id": "ab900-049",
+      "question": "What is the AI Builder 'Prediction' model type designed to do?",
+      "type": "single-choice",
+      "options": [
+        "Translate text between languages",
+        "Detect objects in images",
+        "Predict a binary yes/no outcome from historical Dataverse data",
+        "Summarise long documents into short paragraphs"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The AI Builder Prediction model trains on historical Dataverse records to predict a binary outcome (e.g. will this lead convert? will this invoice be paid late?). It can then score new records automatically via Power Automate.",
+      "topic": "AI Builder",
+      "source": "dump"
+    },
+    {
+      "id": "ab900-050",
+      "question": "Which Power Platform licensing option is most appropriate for an organization that wants to give a single named user unlimited access to all Power Apps, Power Automate, and Dataverse within all environments?",
+      "type": "single-choice",
+      "options": [
+        "Power Apps Per App Plan",
+        "Power Apps Per User Plan",
+        "Microsoft 365 E3",
+        "Power Automate per-flow plan"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The Power Apps Per User Plan grants a single named user the right to run unlimited Power Apps applications (canvas and model-driven) and use Dataverse across all environments within the tenant, making it the right choice for high-volume makers or users.",
+      "topic": "Licensing",
+      "source": "dump"
+    },
+    {
+      "id": "ab900-051",
+      "question": "Which TWO Power Platform components can be used to build a chatbot that answers customer queries without writing code?",
+      "type": "multiple-choice",
+      "options": [
+        "Copilot Studio (Power Virtual Agents)",
+        "Power Automate Desktop",
+        "AI Builder (pre-built Text Recognition model)",
+        "Power Pages"
+      ],
+      "correctAnswer": 0,
+      "correctAnswers": [0, 2],
+      "explanation": "Copilot Studio (formerly Power Virtual Agents) is the dedicated no-code chatbot builder. AI Builder's pre-built models (including language understanding) can be embedded in chatbot flows. Power Automate Desktop is for RPA on desktops, and Power Pages is for external websites.",
+      "topic": "Copilot Studio",
+      "source": "dump"
+    },
+    {
+      "id": "ab900-052",
+      "question": "Which THREE of the following Power Automate flow types can be triggered without any human interaction?",
+      "type": "multiple-choice",
+      "options": [
+        "Scheduled Cloud Flow (Recurrence trigger)",
+        "Automated Cloud Flow (event-based trigger)",
+        "Desktop Flow (RPA) launched by a Cloud Flow",
+        "Instant Cloud Flow (manual button trigger)"
+      ],
+      "correctAnswer": 0,
+      "correctAnswers": [0, 1, 2],
+      "explanation": "Scheduled Cloud Flows run on a time-based recurrence. Automated Cloud Flows fire when an event occurs (e.g. new SharePoint item). Desktop Flows can be invoked automatically by a parent Cloud Flow. Instant Cloud Flows require a human to click a button to start them.",
+      "topic": "Power Automate",
+      "source": "dump"
+    },
+    {
+      "id": "ab900-053",
+      "scenario": "Contoso uses Power Apps. A department head has built a Canvas App that connects to sensitive HR data in Dataverse. They shared the app with all company employees. The IT admin is concerned that any user can now read all HR records regardless of their role.",
+      "question": "Which Dataverse security feature should the admin configure to ensure users can only see HR records relevant to their own business unit?",
+      "type": "single-choice",
+      "options": [
+        "DLP policy restricting the Dataverse connector",
+        "Dataverse security roles with Business Unit-level read access on the HR table",
+        "Removing the app from all users and re-sharing only with the HR team",
+        "Enabling column-level security on all HR table columns"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Dataverse security roles control what records a user can read/write based on ownership scope (User, Business Unit, Parent Business Unit, Organization). Assigning a role with Business Unit-level read access on the HR table ensures users only see records within their business unit, without restricting app access entirely.",
+      "topic": "Dataverse",
+      "source": "dump"
+    },
+    {
+      "id": "ab900-054",
+      "scenario": "A Power BI report author has published a report to the Power BI Service. Business users in the Sales team report that the data is always one day behind. The underlying data source is an on-premises SQL Server database. The report uses Import mode.",
+      "question": "Which TWO actions are required to enable the Power BI report to refresh data automatically from the on-premises SQL Server?",
+      "type": "multiple-choice",
+      "options": [
+        "Install and configure an On-premises Data Gateway on a machine with network access to SQL Server",
+        "Configure a scheduled refresh in the Power BI Service dataset settings pointing to the gateway",
+        "Switch the dataset to DirectQuery mode",
+        "Publish the report to a Premium capacity workspace"
+      ],
+      "correctAnswer": 0,
+      "correctAnswers": [0, 1],
+      "explanation": "To refresh an Import-mode dataset from an on-premises SQL Server, you need: (1) an On-premises Data Gateway installed on a machine that can reach SQL Server, and (2) a scheduled refresh configured in the dataset settings in Power BI Service that uses that gateway. Premium capacity and DirectQuery are not required.",
+      "topic": "Power BI",
+      "source": "dump"
+    },
+    {
+      "id": "ab900-055",
+      "scenario": "A Power Platform maker at Woodgrove Bank created a Flow that sends employee salary data from Dataverse to a public survey tool via the Survey connector. The IT Security team wants to prevent any sensitive business data from being sent to non-business connectors.",
+      "question": "Which Power Platform governance feature should the admin configure to prevent mixing business and non-business connectors in the same flow?",
+      "type": "single-choice",
+      "options": [
+        "Managed Environments sharing limits",
+        "Data Loss Prevention (DLP) policy separating Dataverse into the Business group and the Survey connector into Non-business",
+        "Remove the Survey connector from the tenant connector list",
+        "Set the environment to Sandbox mode"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A DLP policy classifies connectors into Business and Non-business groups. Flows cannot mix connectors from both groups in the same flow. Placing Dataverse in Business and the Survey connector in Non-business blocks the flow from combining both, preventing data from leaking to the external survey tool.",
+      "topic": "Administration",
+      "source": "dump"
+    }
+  ]
+}
