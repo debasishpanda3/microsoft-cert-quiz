@@ -1,0 +1,305 @@
+{
+  "certificationId": "gh-600",
+  "questions": [
+    {
+      "id": "gh600-001",
+      "question": "Which GitHub Advanced Security feature scans code for hardcoded secrets like API keys and tokens?",
+      "type": "single-choice",
+      "options": [
+        "Code scanning",
+        "Secret scanning",
+        "Dependency review",
+        "Copilot Autofix"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Secret scanning automatically detects hardcoded credentials, API keys, tokens, and other secrets in repository code and history. Code scanning uses CodeQL or third-party tools to find code vulnerabilities. Dependency review identifies vulnerable dependencies in pull requests.",
+      "topic": "GitHub Advanced Security",
+      "source": "static"
+    },
+    {
+      "id": "gh600-002",
+      "question": "What query language does GitHub code scanning use to define security vulnerability patterns?",
+      "type": "single-choice",
+      "options": [
+        "YAML",
+        "Rego",
+        "CodeQL",
+        "SARIF"
+      ],
+      "correctAnswer": 2,
+      "explanation": "CodeQL is GitHub's semantic code analysis engine and query language. Developers write CodeQL queries that treat code as data and find vulnerabilities by querying the code structure. SARIF (Static Analysis Results Interchange Format) is the output format for results, not the query language.",
+      "topic": "GitHub Advanced Security",
+      "source": "static"
+    },
+    {
+      "id": "gh600-003",
+      "question": "A repository maintainer wants to enforce that every pull request passes required status checks before merging. Which feature enables this?",
+      "type": "single-choice",
+      "options": [
+        "CODEOWNERS file",
+        "Branch protection rules with required status checks",
+        "Merge queues only",
+        "Dependabot alerts"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Branch protection rules allow maintainers to require specific status checks (CI builds, security scans, etc.) to pass before a PR can be merged. CODEOWNERS designates reviewers. Merge queues batch PRs but require protection rules to be configured first.",
+      "topic": "Repository Security & Policies",
+      "source": "static"
+    },
+    {
+      "id": "gh600-004",
+      "question": "What is the purpose of a CODEOWNERS file in a GitHub repository?",
+      "type": "single-choice",
+      "options": [
+        "To list all contributors and their contact details",
+        "To automatically request reviews from designated owners when files they own are changed in a pull request",
+        "To restrict repository access to a specific list of users",
+        "To define which branches are protected"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A CODEOWNERS file maps file paths or patterns to GitHub users or teams. When a pull request modifies files matching a pattern, the designated owners are automatically added as required reviewers, enforcing code review ownership.",
+      "topic": "Repository Security & Policies",
+      "source": "static"
+    },
+    {
+      "id": "gh600-005",
+      "question": "Which Dependabot feature automatically creates pull requests to update vulnerable dependencies to a safe version?",
+      "type": "single-choice",
+      "options": [
+        "Dependabot alerts",
+        "Dependabot security updates",
+        "Dependabot version updates",
+        "Secret scanning push protection"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Dependabot security updates automatically opens PRs to update dependencies with known vulnerabilities to the minimum safe version. Dependabot alerts notify you of vulnerabilities without auto-creating PRs. Version updates keep dependencies current regardless of CVEs.",
+      "topic": "Dependency Management & Dependabot",
+      "source": "static"
+    },
+    {
+      "id": "gh600-006",
+      "question": "An organisation wants to enforce two-factor authentication for all members. Where is this setting configured?",
+      "type": "single-choice",
+      "options": [
+        "In each individual repository's settings",
+        "In the organisation's Security settings under '2FA requirement'",
+        "In GitHub Actions workflow permissions",
+        "In the enterprise billing settings"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Organisation owners can require all members, outside collaborators, and billing managers to enable two-factor authentication from the organisation's Security settings. Members who have not enabled 2FA will be removed from the organisation.",
+      "topic": "Organisation Security & Access",
+      "source": "static"
+    },
+    {
+      "id": "gh600-007",
+      "question": "What does 'push protection' in GitHub Secret Scanning do?",
+      "type": "single-choice",
+      "options": [
+        "Prevents force-pushes to protected branches",
+        "Blocks a `git push` that contains a detected secret before it reaches the remote",
+        "Encrypts all commits in transit",
+        "Restricts who can push to a repository"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Push protection analyses commits before they are uploaded and blocks the push if a supported secret pattern is detected, preventing secrets from ever being committed to the repository history. This is different from branch protection, which restricts who can push.",
+      "topic": "GitHub Advanced Security",
+      "source": "static"
+    },
+    {
+      "id": "gh600-008",
+      "question": "Which file format is used by GitHub code scanning to import results from third-party static analysis tools?",
+      "type": "single-choice",
+      "options": [
+        "JSON",
+        "XML",
+        "SARIF (Static Analysis Results Interchange Format)",
+        "CSV"
+      ],
+      "correctAnswer": 2,
+      "explanation": "SARIF is the open standard used by GitHub code scanning to ingest results from any static analysis tool. Tools that produce SARIF output can be integrated into the GitHub code scanning UI by uploading the SARIF file via the upload-sarif action.",
+      "topic": "GitHub Advanced Security",
+      "source": "static"
+    },
+    {
+      "id": "gh600-009",
+      "question": "A company's security policy requires that all GitHub Actions workflows only use actions from verified creators or internal sources. Which feature enforces this?",
+      "type": "single-choice",
+      "options": [
+        "Requiring pull request reviews",
+        "Restricting allowed actions in organisation or repository Actions settings",
+        "Enabling Dependabot for Actions",
+        "Setting branch protection on the main branch"
+      ],
+      "correctAnswer": 1,
+      "explanation": "In GitHub Actions settings (organisation or repository level), admins can restrict which actions are allowed: all actions, local actions only, actions from GitHub-created or verified-creator marketplaces, or a custom allow-list. This prevents use of unvetted third-party actions.",
+      "topic": "GitHub Actions Security",
+      "source": "static"
+    },
+    {
+      "id": "gh600-010",
+      "question": "What is the recommended way to pass a secret into a GitHub Actions workflow step?",
+      "type": "single-choice",
+      "options": [
+        "Hard-code the secret value directly in the workflow YAML",
+        "Store the secret in GitHub Secrets and reference it as `${{ secrets.SECRET_NAME }}`",
+        "Commit a .env file containing the secret to the repository",
+        "Pass the secret as a URL query parameter to the workflow trigger"
+      ],
+      "correctAnswer": 1,
+      "explanation": "GitHub Secrets are encrypted at rest and injected into workflows as environment variables. They are referenced with the expression `${{ secrets.SECRET_NAME }}` and are masked in logs. Hard-coding or committing secrets is a major security risk.",
+      "topic": "GitHub Actions Security",
+      "source": "static"
+    },
+    {
+      "id": "gh600-011",
+      "question": "Which GitHub feature provides a software bill of materials (SBOM) and visualises the open-source dependencies of a repository?",
+      "type": "single-choice",
+      "options": [
+        "Code scanning",
+        "Dependency graph",
+        "Secret scanning",
+        "GitHub Packages"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The dependency graph parses manifest and lock files (package.json, requirements.txt, etc.) to map all direct and transitive dependencies. It powers Dependabot alerts and allows exporting an SBOM in SPDX or CycloneDX format.",
+      "topic": "Dependency Management & Dependabot",
+      "source": "static"
+    },
+    {
+      "id": "gh600-012",
+      "question": "A security team wants to prevent a leaked GitHub personal access token from being re-used. Which action should they take first?",
+      "type": "single-choice",
+      "options": [
+        "Delete the repository that contained the token",
+        "Immediately revoke the token in GitHub Settings → Developer Settings → Personal access tokens",
+        "Rotate the token within 30 days",
+        "Open a GitHub support ticket and wait for guidance"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A leaked token must be revoked immediately in GitHub Settings → Developer Settings → Personal access tokens (or Fine-grained tokens). Deleting the repository does not invalidate the token. Waiting is dangerous because the token remains valid until revoked.",
+      "topic": "Repository Security & Policies",
+      "source": "static"
+    },
+    {
+      "id": "gh600-013",
+      "question": "What is a 'security advisory' in GitHub?",
+      "type": "single-choice",
+      "options": [
+        "An automated email sent when a dependency is outdated",
+        "A private workspace for repository maintainers to discuss, fix, and disclose a security vulnerability before it is public",
+        "A mandatory GitHub Actions scan run on every push",
+        "A Dependabot PR that upgrades a vulnerable package"
+      ],
+      "correctAnswer": 1,
+      "explanation": "GitHub Security Advisories provide a private space where maintainers and reporters can collaborate on fixing a vulnerability under coordinated disclosure. A CVE ID can be requested, a private fork can be created, and the advisory is published once a fix is ready.",
+      "topic": "Repository Security & Policies",
+      "source": "static"
+    },
+    {
+      "id": "gh600-014",
+      "question": "Which permission scope is required for a GitHub App or PAT to read repository code scanning alerts?",
+      "type": "single-choice",
+      "options": [
+        "repo (full control of private repositories)",
+        "security_events read",
+        "workflow",
+        "admin:org"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The `security_events` permission (read) grants access to code scanning and secret scanning alerts via the GitHub REST API. The broader `repo` scope works but grants more access than necessary — least-privilege is the recommended approach.",
+      "topic": "GitHub Advanced Security",
+      "source": "static"
+    },
+    {
+      "id": "gh600-015",
+      "question": "A developer accidentally commits AWS access keys to a public repository. GitHub Secret Scanning detects this and notifies AWS directly. What happens next?",
+      "type": "single-choice",
+      "options": [
+        "GitHub deletes the commit from the repository automatically",
+        "AWS may automatically revoke the detected credentials as part of the secret scanning partner program",
+        "GitHub sends the developer a warning email only",
+        "Nothing — only private repositories benefit from the partner program"
+      ],
+      "correctAnswer": 1,
+      "explanation": "GitHub partners with cloud providers (AWS, Azure, GCP, and many others) through the secret scanning partner program. When a partner's secret pattern is detected in a public repository, GitHub notifies the partner, who may automatically revoke or invalidate the credential.",
+      "topic": "GitHub Advanced Security",
+      "source": "static"
+    },
+    {
+      "id": "gh600-016",
+      "question": "What does 'dependency review' in GitHub pull requests show?",
+      "type": "single-choice",
+      "options": [
+        "A diff of all changed source files",
+        "A rich diff of dependency changes including added/removed packages and known vulnerabilities introduced",
+        "A list of all contributors to the dependencies",
+        "The CI/CD pipeline status for each dependency"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Dependency review appears in PR diffs and highlights changes to manifest files. It shows which packages are being added, removed, or updated and flags any packages with known CVEs being introduced, enabling reviewers to catch vulnerable dependencies before merge.",
+      "topic": "Dependency Management & Dependabot",
+      "source": "static"
+    },
+    {
+      "id": "gh600-017",
+      "question": "Which GitHub feature allows an organisation to define reusable workflow templates that enforce security and compliance standards across all repositories?",
+      "type": "single-choice",
+      "options": [
+        "Repository rulesets",
+        "Starter workflows in the .github repository",
+        "GitHub Marketplace actions",
+        "Dependabot configuration files"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Organisations can create a `.github` repository containing workflow templates (starter workflows) that appear in the 'Actions' tab of all repositories in the organisation. These can include mandatory security scans, SAST, and compliance checks to standardise CI/CD practices.",
+      "topic": "Organisation Security & Access",
+      "source": "static"
+    },
+    {
+      "id": "gh600-018",
+      "question": "A GitHub Actions workflow needs to authenticate to a cloud provider without storing long-lived credentials as secrets. Which approach should be used?",
+      "type": "single-choice",
+      "options": [
+        "Hardcode credentials in the workflow YAML file",
+        "Use OpenID Connect (OIDC) federation to obtain short-lived tokens from the cloud provider",
+        "Use a GitHub Deploy Key for all cloud authentication",
+        "Pass credentials through environment variables set at the runner OS level"
+      ],
+      "correctAnswer": 1,
+      "explanation": "GitHub Actions supports OIDC federation with cloud providers (AWS, Azure, GCP). The workflow requests a short-lived OIDC token, which the cloud provider validates and exchanges for a short-lived access credential. No long-lived secrets need to be stored in GitHub Secrets.",
+      "topic": "GitHub Actions Security",
+      "source": "static"
+    },
+    {
+      "id": "gh600-019",
+      "question": "Which GitHub Advanced Security metric helps teams understand the mean time it takes to remediate a security alert?",
+      "type": "single-choice",
+      "options": [
+        "Dependabot update frequency",
+        "Alert age / mean time to remediation (MTTR) in the security overview dashboard",
+        "Number of open pull requests",
+        "Code coverage percentage"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The GitHub Advanced Security overview dashboard (at organisation or enterprise level) provides metrics including alert age and mean time to remediation (MTTR) for code scanning, secret scanning, and Dependabot alerts, helping security teams track and improve their posture.",
+      "topic": "GitHub Advanced Security",
+      "source": "static"
+    },
+    {
+      "id": "gh600-020",
+      "question": "What is the purpose of `permissions` key in a GitHub Actions workflow YAML?",
+      "type": "single-choice",
+      "options": [
+        "It sets the Linux file permissions for the runner's working directory",
+        "It restricts or grants the GITHUB_TOKEN specific permissions needed by the workflow, following least-privilege",
+        "It controls who can trigger the workflow",
+        "It defines which GitHub repositories the workflow can access"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The `permissions` key at the workflow or job level scopes the automatically-generated GITHUB_TOKEN. By default the token has broad permissions; specifying only required permissions (e.g. `contents: read`, `security-events: write`) follows the principle of least privilege.",
+      "topic": "GitHub Actions Security",
+      "source": "static"
+    }
+  ]
+}

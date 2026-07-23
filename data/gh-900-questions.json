@@ -1,0 +1,305 @@
+{
+  "certificationId": "gh-900",
+  "questions": [
+    {
+      "id": "gh900-001",
+      "question": "Which type of GitHub Actions runner is hosted and maintained by GitHub on Microsoft Azure infrastructure?",
+      "type": "single-choice",
+      "options": [
+        "Self-hosted runner",
+        "GitHub-hosted runner",
+        "Ephemeral runner",
+        "Matrix runner"
+      ],
+      "correctAnswer": 1,
+      "explanation": "GitHub-hosted runners are virtual machines provisioned and managed by GitHub on Azure. They come pre-installed with common tools and are provisioned fresh for each job. Self-hosted runners are machines you manage. Ephemeral refers to a lifecycle mode for self-hosted runners.",
+      "topic": "GitHub Actions Fundamentals",
+      "source": "static"
+    },
+    {
+      "id": "gh900-002",
+      "question": "In a GitHub Actions workflow, what is the correct YAML structure to run a job only when a pull request is opened or synchronised?",
+      "type": "single-choice",
+      "options": [
+        "on: push: branches: [main]",
+        "on: pull_request: types: [opened, synchronize]",
+        "on: workflow_dispatch: inputs: pr: true",
+        "on: schedule: cron: '0 * * * *'"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The `on: pull_request: types: [opened, synchronize]` trigger fires the workflow when a PR is created (opened) or when new commits are pushed to its branch (synchronize). `on: push` targets direct pushes, not PRs.",
+      "topic": "GitHub Actions Fundamentals",
+      "source": "static"
+    },
+    {
+      "id": "gh900-003",
+      "question": "What is the maximum number of jobs that a single GitHub Actions workflow can fan out to in a matrix strategy by default?",
+      "type": "single-choice",
+      "options": [
+        "10",
+        "50",
+        "256",
+        "1000"
+      ],
+      "correctAnswer": 2,
+      "explanation": "A matrix strategy in GitHub Actions can generate up to 256 jobs. If the matrix would produce more than 256 combinations, the workflow fails. You can use `max-parallel` to limit concurrency without reducing the total number of matrix jobs.",
+      "topic": "GitHub Actions Advanced",
+      "source": "static"
+    },
+    {
+      "id": "gh900-004",
+      "question": "Which GitHub feature enables developers to work in a cloud-based development environment directly from a browser without any local setup?",
+      "type": "single-choice",
+      "options": [
+        "GitHub Pages",
+        "GitHub Codespaces",
+        "GitHub Actions",
+        "GitHub Packages"
+      ],
+      "correctAnswer": 1,
+      "explanation": "GitHub Codespaces provisions a complete cloud-hosted development environment (VS Code in the browser or connected via local VS Code) backed by a Dev Container configuration. It requires no local tooling and spins up in seconds.",
+      "topic": "GitHub Codespaces",
+      "source": "static"
+    },
+    {
+      "id": "gh900-005",
+      "question": "What file in a repository configures the development container used by GitHub Codespaces?",
+      "type": "single-choice",
+      "options": [
+        ".github/codespaces.yml",
+        ".devcontainer/devcontainer.json",
+        "Dockerfile at repository root",
+        "package.json devDependencies"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A Dev Container is configured using `.devcontainer/devcontainer.json` (and an optional Dockerfile). This file specifies the base image, installed tools, VS Code extensions, port forwarding, and post-create commands that configure the Codespace environment.",
+      "topic": "GitHub Codespaces",
+      "source": "static"
+    },
+    {
+      "id": "gh900-006",
+      "question": "An organisation wants to store and version-control Docker images built by GitHub Actions. Which GitHub service should they use?",
+      "type": "single-choice",
+      "options": [
+        "GitHub Releases",
+        "GitHub Packages (Container Registry ghcr.io)",
+        "GitHub Actions Artifacts",
+        "GitHub Pages"
+      ],
+      "correctAnswer": 1,
+      "explanation": "GitHub Packages includes the GitHub Container Registry (ghcr.io), a Docker-compatible OCI registry where images can be pushed, versioned, and pulled. Actions Artifacts store build outputs temporarily (up to 90 days). Releases are for distributable binaries with changelogs.",
+      "topic": "GitHub Packages & Releases",
+      "source": "static"
+    },
+    {
+      "id": "gh900-007",
+      "question": "Which GitHub Actions expression function returns `true` if the previous step failed?",
+      "type": "single-choice",
+      "options": [
+        "success()",
+        "always()",
+        "failure()",
+        "cancelled()"
+      ],
+      "correctAnswer": 2,
+      "explanation": "`failure()` evaluates to `true` if any previous step in the job failed. It is commonly used in `if:` conditions to run cleanup or notification steps only on failure. `always()` runs regardless of outcome, `success()` only on success, `cancelled()` only if cancelled.",
+      "topic": "GitHub Actions Fundamentals",
+      "source": "static"
+    },
+    {
+      "id": "gh900-008",
+      "question": "What mechanism allows one GitHub Actions workflow to call another reusable workflow defined in the same or different repository?",
+      "type": "single-choice",
+      "options": [
+        "on: workflow_run",
+        "uses: owner/repo/.github/workflows/workflow.yml@ref",
+        "needs: [other-workflow]",
+        "include: path/to/workflow.yml"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Reusable workflows are called from another workflow's job using `uses: owner/repo/.github/workflows/workflow.yml@ref`. The called workflow must define `on: workflow_call`. `workflow_run` triggers a workflow when another workflow completes, which is different from a direct call.",
+      "topic": "GitHub Actions Advanced",
+      "source": "static"
+    },
+    {
+      "id": "gh900-009",
+      "question": "Which GitHub feature automatically publishes static site content from a repository to a public URL?",
+      "type": "single-choice",
+      "options": [
+        "GitHub Codespaces",
+        "GitHub Packages",
+        "GitHub Pages",
+        "GitHub Releases"
+      ],
+      "correctAnswer": 2,
+      "explanation": "GitHub Pages hosts static websites directly from a repository branch (typically `gh-pages` or `/docs`) or from a GitHub Actions workflow at `<username>.github.io/<repo>`. It supports custom domains and HTTPS.",
+      "topic": "GitHub Pages & Releases",
+      "source": "static"
+    },
+    {
+      "id": "gh900-010",
+      "question": "In GitHub Projects (Projects v2), what is the primary advantage of using custom fields?",
+      "type": "single-choice",
+      "options": [
+        "They allow running CI/CD jobs directly from the project board",
+        "They let teams add structured metadata (priority, sprint, size, status) to issues and PRs for richer planning and filtering",
+        "They replace repository labels entirely",
+        "They enable automatic code review assignment"
+      ],
+      "correctAnswer": 1,
+      "explanation": "GitHub Projects v2 supports custom fields (single select, text, number, date, iteration) that can be added to any issue or PR in the project. This enables teams to track priority, effort, sprint assignment, and custom statuses beyond the default open/closed state.",
+      "topic": "GitHub Projects & Planning",
+      "source": "static"
+    },
+    {
+      "id": "gh900-011",
+      "question": "What is the purpose of the `needs` keyword in a GitHub Actions workflow job?",
+      "type": "single-choice",
+      "options": [
+        "To specify required system packages to install before the job runs",
+        "To define job dependencies, ensuring a job only runs after the listed jobs succeed",
+        "To declare required repository secrets",
+        "To specify which runner image the job should use"
+      ],
+      "correctAnswer": 1,
+      "explanation": "`needs: [job1, job2]` makes a job wait for the listed jobs to complete successfully before it starts. If any listed job fails, the dependent job is skipped by default. This builds directed-acyclic-graph (DAG) job pipelines.",
+      "topic": "GitHub Actions Fundamentals",
+      "source": "static"
+    },
+    {
+      "id": "gh900-012",
+      "question": "A team wants to prevent accidental force-pushes and deletions of their `main` branch. Which feature should they configure?",
+      "type": "single-choice",
+      "options": [
+        "Issue templates",
+        "Branch protection rules with 'Require linear history' and 'Restrict deletions'",
+        "Auto-merge policies",
+        "GitHub Codespaces prebuild configurations"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Branch protection rules can block force pushes (`Allow force pushes` disabled), restrict deletions, require pull request reviews, require status checks, and require signed commits on protected branches like `main`.",
+      "topic": "Repository Management",
+      "source": "static"
+    },
+    {
+      "id": "gh900-013",
+      "question": "Which GitHub Actions feature enables you to pass data between jobs within the same workflow run?",
+      "type": "single-choice",
+      "options": [
+        "Environment variables (env:)",
+        "Job outputs combined with `needs.<job>.outputs`",
+        "GitHub Secrets",
+        "Workflow dispatch inputs"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A job can define outputs using `outputs:` which reference `steps.<id>.outputs.<name>`. Downstream jobs reference these via `${{ needs.<job-id>.outputs.<output-name> }}`. Environment variables (`env:`) are scoped within a single job and do not cross job boundaries.",
+      "topic": "GitHub Actions Advanced",
+      "source": "static"
+    },
+    {
+      "id": "gh900-014",
+      "question": "What is a GitHub Release, and what distinguishes it from a Git tag?",
+      "type": "single-choice",
+      "options": [
+        "They are identical — a release is just another name for a tag",
+        "A release is a GitHub-layer construct built on top of a Git tag that adds release notes, downloadable assets, and marks a pre-release or latest state",
+        "A release triggers a GitHub Actions workflow; a tag does not",
+        "Releases are stored in GitHub Packages; tags are stored in the repository"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A GitHub Release wraps a Git tag with additional metadata: a title, markdown release notes, binary assets (e.g. compiled binaries), and a `latest`/`pre-release` designation. The underlying Git tag is still created, but the release layer adds discoverability and changelogs.",
+      "topic": "GitHub Packages & Releases",
+      "source": "static"
+    },
+    {
+      "id": "gh900-015",
+      "question": "A workflow must run every day at midnight UTC. Which trigger configuration is correct?",
+      "type": "single-choice",
+      "options": [
+        "on: cron: '0 0 * * *'",
+        "on: schedule: - cron: '0 0 * * *'",
+        "on: timer: daily: true",
+        "on: push: schedule: midnight"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Scheduled workflows use `on: schedule:` with a list of `cron:` expressions in UTC. `'0 0 * * *'` means 'at minute 0, hour 0, every day'. The incorrect options either miss the `schedule:` key or use non-existent syntax.",
+      "topic": "GitHub Actions Fundamentals",
+      "source": "static"
+    },
+    {
+      "id": "gh900-016",
+      "question": "Which GitHub Actions step property runs a step even if previous steps have failed?",
+      "type": "single-choice",
+      "options": [
+        "continue-on-error: true",
+        "if: always()",
+        "timeout-minutes: 0",
+        "retry-on-failure: true"
+      ],
+      "correctAnswer": 1,
+      "explanation": "`if: always()` evaluates to `true` regardless of the status of previous steps, ensuring the step runs even after failures. `continue-on-error: true` allows subsequent steps to continue if the decorated step itself fails — it is different from guaranteeing a step runs after failures.",
+      "topic": "GitHub Actions Fundamentals",
+      "source": "static"
+    },
+    {
+      "id": "gh900-017",
+      "question": "What is the purpose of GitHub Environments in Actions workflows?",
+      "type": "single-choice",
+      "options": [
+        "To isolate runner virtual machines from each other",
+        "To enforce deployment protection rules (required reviewers, wait timers) and scope secrets to specific deployment targets",
+        "To configure which programming language runtime is available on the runner",
+        "To restrict the workflow to run only on GitHub-hosted runners"
+      ],
+      "correctAnswer": 1,
+      "explanation": "GitHub Environments (e.g. staging, production) allow configuring protection rules such as required reviewers, wait timers, and branch restrictions before a job deploys. Environment-scoped secrets are only available to jobs targeting that environment.",
+      "topic": "GitHub Actions Advanced",
+      "source": "static"
+    },
+    {
+      "id": "gh900-018",
+      "question": "A repository's build produces log files that should be kept for 7 days. Which GitHub Actions feature should be used?",
+      "type": "single-choice",
+      "options": [
+        "GitHub Releases",
+        "GitHub Packages",
+        "GitHub Actions Artifacts with a custom `retention-days` setting",
+        "GitHub Pages"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The `actions/upload-artifact` action stores files produced by a workflow. By default artifacts are retained for 90 days (configurable at repo/org level or per-artifact via `retention-days`). Releases are for distributable files tied to a version tag, not transient build outputs.",
+      "topic": "GitHub Actions Advanced",
+      "source": "static"
+    },
+    {
+      "id": "gh900-019",
+      "question": "Which command is used in a GitHub Actions step to set an output variable that can be read by subsequent steps in the same job?",
+      "type": "single-choice",
+      "options": [
+        "echo \"name=value\" >> $GITHUB_ENV",
+        "echo \"name=value\" >> $GITHUB_OUTPUT",
+        "export GITHUB_OUTPUT=name=value",
+        "set-output name=value"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Since the deprecation of `::set-output::`, step outputs are written by appending `name=value` to the `$GITHUB_OUTPUT` file. They are then read by subsequent steps as `${{ steps.<step-id>.outputs.name }}`. `$GITHUB_ENV` sets environment variables for subsequent steps, not outputs.",
+      "topic": "GitHub Actions Fundamentals",
+      "source": "static"
+    },
+    {
+      "id": "gh900-020",
+      "question": "What is the key benefit of Codespaces 'prebuilds'?",
+      "type": "single-choice",
+      "options": [
+        "They permanently save a developer's unsaved code changes",
+        "They pre-build the Dev Container image on a schedule so that new Codespaces start in seconds instead of minutes",
+        "They allow running Codespaces without any Dev Container configuration",
+        "They automatically merge all open pull requests on a schedule"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Codespaces prebuilds run on a schedule (or on push) to pre-execute the Dev Container build steps and cache the result. When a developer creates a new Codespace, it restores from the cached prebuild rather than rebuilding from scratch, dramatically reducing startup time.",
+      "topic": "GitHub Codespaces",
+      "source": "static"
+    }
+  ]
+}

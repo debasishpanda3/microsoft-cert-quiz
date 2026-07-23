@@ -74,6 +74,23 @@ export const CERT_CONFIG: Record<string, CertConfig> = {
     certLabel: 'AZ-204',
     quizHref: '/az-204-quiz',
   },
+  'gh-300': {
+    products: 'github',
+    roles: 'developer',
+    certLabel: 'GH-300',
+    quizHref: '/gh-300-quiz',
+  },
+  'gh-600': {
+    products: 'github',
+    certLabel: 'GH-600',
+    quizHref: '/gh-600-quiz',
+  },
+  'gh-900': {
+    products: 'github',
+    roles: 'administrator',
+    certLabel: 'GH-900',
+    quizHref: '/gh-900-quiz',
+  },
 };
 
 // ─── Raw API shape (partial) ──────────────────────────────────────────────────

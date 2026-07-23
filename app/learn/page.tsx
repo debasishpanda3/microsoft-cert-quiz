@@ -5,10 +5,11 @@ import {
   BookOpen, Zap, Database, Globe, Shield, Cloud, BarChart3,
   Bot, Layers, Settings, ExternalLink, Network, Eye, Lock,
   DollarSign, Server, Cpu, ChevronLeft, ChevronRight,
+  GitBranch, Code2, Terminal, GitMerge, Package,
 } from 'lucide-react';
 import type { MSLearnModule } from '@/lib/ms-learn-client';
 
-type Tab = 'az-900' | 'ab-900' | 'az-102' | 'az-204';
+type Tab = 'az-900' | 'ab-900' | 'az-102' | 'az-204' | 'gh-300' | 'gh-600' | 'gh-900';
 
 interface CheatsheetItem {
   term: string;
@@ -631,6 +632,215 @@ const az204Sections: CheatsheetSection[] = [
   },
 ];
 
+// ─── GH-300 ───────────────────────────────────────────────────────────────────
+
+const gh300Meta: ExamMeta = {
+  code: 'GH-300',
+  title: 'GitHub Copilot Fundamentals',
+  passingScore: 700,
+  questionCount: '40–60',
+  duration: '90 minutes',
+  learnPath: 'https://learn.microsoft.com/en-us/training/paths/copilot/',
+  domains: [
+    { name: 'Describe GitHub Copilot features and use cases', weight: '20–25%' },
+    { name: 'Plan and manage GitHub Copilot for organisations', weight: '20–25%' },
+    { name: 'Use GitHub Copilot with IDEs', weight: '25–30%' },
+    { name: 'Prompt engineering and context', weight: '15–20%' },
+    { name: 'Responsible AI, privacy, and limitations', weight: '10–15%' },
+  ],
+};
+
+const gh300Sections: CheatsheetSection[] = [
+  {
+    icon: <GitBranch className="h-5 w-5" />,
+    title: 'Core Features & IDE Integration',
+    learnUrl: 'https://learn.microsoft.com/en-us/training/modules/introduction-to-github-copilot/',
+    items: [
+      { term: 'Inline Suggestions (ghost text)', definition: 'Copilot displays greyed-out completions at the cursor. Press Tab to accept, Esc to dismiss, Alt+] / Alt+[ to cycle through suggestions.' },
+      { term: 'Copilot Completions Panel', definition: 'Alt+Enter (Option+Enter on Mac) opens a panel with up to 10 alternative suggestions for the current cursor position.' },
+      { term: 'Copilot Chat', definition: 'Conversational AI panel inside the IDE for explanations, refactors, test generation, and multi-turn coding discussions.' },
+      { term: 'Slash Commands', definition: '/explain — explain code; /fix — suggest a fix; /test — generate unit tests; /doc — generate documentation; /new — scaffold a project.' },
+      { term: 'Copilot CLI (gh copilot)', definition: '`gh copilot suggest` for command suggestions; `gh copilot explain` for explanations. Requires the GitHub CLI (`gh`).' },
+      { term: 'Supported IDEs', definition: 'VS Code, Visual Studio, JetBrains IDEs (IntelliJ, PyCharm, WebStorm, etc.), Vim/Neovim, Azure Data Studio, and GitHub.com.' },
+      { term: 'Copilot for Pull Requests', definition: 'Auto-generates PR descriptions and review summaries. Available on GitHub.com with Copilot Enterprise.' },
+    ],
+  },
+  {
+    icon: <Code2 className="h-5 w-5" />,
+    title: 'Prompt Engineering',
+    learnUrl: 'https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/',
+    items: [
+      { term: 'Context window', definition: 'Copilot reads the current file, open editor tabs, comments, and cursor position as context. More relevant context → better suggestions.' },
+      { term: 'Zero-shot prompting', definition: 'Describing the task in a comment with no examples. Works for simple, well-known patterns.' },
+      { term: 'Few-shot prompting', definition: 'Providing one or more input/output examples inside a comment gives Copilot a concrete pattern to follow for more accurate completions.' },
+      { term: 'Comment-driven prompts', definition: 'Writing a detailed comment before a function (describing inputs, outputs, edge cases, and constraints) is the most effective prompt pattern in editors.' },
+      { term: 'Specificity', definition: 'Precise, specific prompts (naming types, constraints, and libraries) outperform vague, open-ended descriptions every time.' },
+      { term: 'Iterative refinement', definition: 'If the first suggestion is wrong, add more context, rephrase the comment, or use Copilot Chat for a back-and-forth correction.' },
+    ],
+  },
+  {
+    icon: <Shield className="h-5 w-5" />,
+    title: 'Plans, Licensing & Responsible AI',
+    learnUrl: 'https://learn.microsoft.com/en-us/training/modules/responsible-ai-with-github-copilot/',
+    items: [
+      { term: 'Copilot Individual', definition: 'Personal subscription ($10/month or $100/year). Free for verified students and popular OSS maintainers. Code may be used for model improvement (opt-out available).' },
+      { term: 'Copilot Business', definition: '$19/user/month. Code is never retained for training. Org-level policy management, duplication detection, and audit logs.' },
+      { term: 'Copilot Enterprise', definition: '$39/user/month. All Business features plus Copilot knowledge bases, Copilot Chat on GitHub.com, PR summaries, and custom fine-tuning.' },
+      { term: 'Duplication detection', definition: 'Org admins can block suggestions that match publicly available code to reduce licensing risk (Copilot Business/Enterprise).' },
+      { term: 'Responsible AI principles', definition: 'Fairness, Reliability & Safety, Privacy & Security, Inclusiveness, Transparency, Accountability — Microsoft\'s six principles applied to all AI products.' },
+      { term: 'Developer responsibility', definition: 'Copilot is an assistant, not an authority. Developers must review, test, and take ownership of all accepted suggestions.' },
+    ],
+  },
+];
+
+// ─── GH-600 ───────────────────────────────────────────────────────────────────
+
+const gh600Meta: ExamMeta = {
+  code: 'GH-600',
+  title: 'GitHub Advanced Security',
+  passingScore: 700,
+  questionCount: '40–60',
+  duration: '120 minutes',
+  learnPath: 'https://learn.microsoft.com/en-us/credentials/certifications/github-advanced-security/',
+  domains: [
+    { name: 'Describe GitHub Advanced Security features', weight: '20–25%' },
+    { name: 'Configure and use code scanning', weight: '20–25%' },
+    { name: 'Configure and use secret scanning', weight: '15–20%' },
+    { name: 'Configure and use Dependabot', weight: '15–20%' },
+    { name: 'Security policies and best practices', weight: '20–25%' },
+  ],
+};
+
+const gh600Sections: CheatsheetSection[] = [
+  {
+    icon: <Shield className="h-5 w-5" />,
+    title: 'Code Scanning & CodeQL',
+    learnUrl: 'https://learn.microsoft.com/en-us/training/modules/configure-code-scanning/',
+    items: [
+      { term: 'Code scanning', definition: 'Automated SAST using CodeQL or third-party tools. Results appear as annotations on PRs and in the Security tab.' },
+      { term: 'CodeQL', definition: 'GitHub\'s semantic analysis engine. Treats code as data; developers write queries to find vulnerability patterns (SQL injection, XSS, etc.).' },
+      { term: 'SARIF', definition: 'Static Analysis Results Interchange Format — the open standard used to import results from any SAST tool into GitHub code scanning.' },
+      { term: 'Default setup vs Advanced setup', definition: 'Default setup auto-configures CodeQL with no YAML needed. Advanced setup uses a workflow YAML for full control over languages, queries, and schedules.' },
+      { term: 'Copilot Autofix', definition: 'AI-generated fix suggestions that appear alongside code scanning alerts, helping developers resolve vulnerabilities faster.' },
+      { term: 'Alert dismissal', definition: 'Alerts can be dismissed as "Won\'t fix", "False positive", or "Used in tests" with a mandatory reason — creating an audit trail.' },
+    ],
+  },
+  {
+    icon: <Lock className="h-5 w-5" />,
+    title: 'Secret Scanning & Push Protection',
+    learnUrl: 'https://learn.microsoft.com/en-us/training/modules/configure-secret-scanning/',
+    items: [
+      { term: 'Secret scanning', definition: 'Scans repo content and history for supported secret patterns (API keys, tokens, certificates). Alerts repo admins on detection.' },
+      { term: 'Push protection', definition: 'Blocks a `git push` before upload if a supported secret is detected — prevents secrets ever reaching the remote history.' },
+      { term: 'Partner program', definition: 'GitHub notifies partner providers (AWS, Azure, GCP, Stripe, etc.) when their secrets are detected in public repos; partners may auto-revoke.' },
+      { term: 'Custom patterns', definition: 'Org/enterprise admins can define custom regex patterns to detect organisation-specific secrets not covered by default patterns.' },
+      { term: 'Validity checks', definition: 'For select providers, GitHub can check whether a detected secret is still active/valid, prioritising truly dangerous leaks.' },
+    ],
+  },
+  {
+    icon: <Database className="h-5 w-5" />,
+    title: 'Dependabot & Dependency Management',
+    learnUrl: 'https://learn.microsoft.com/en-us/training/modules/configure-dependabot-security-updates/',
+    items: [
+      { term: 'Dependency graph', definition: 'Parses manifest/lock files to map all direct and transitive dependencies. Foundation for Dependabot alerts and SBOM export.' },
+      { term: 'Dependabot alerts', definition: 'Notifies maintainers when a dependency has a known CVE (sourced from GitHub Advisory Database). Does not auto-create PRs.' },
+      { term: 'Dependabot security updates', definition: 'Automatically opens PRs to update vulnerable dependencies to the minimum safe patched version.' },
+      { term: 'Dependabot version updates', definition: 'Keeps all dependencies up-to-date on a schedule regardless of CVEs. Configured via `.github/dependabot.yml`.' },
+      { term: 'Dependency review', definition: 'PR check showing new/removed packages and flagging introduced CVEs — blocks merging risky dependency changes.' },
+      { term: 'SBOM export', definition: 'Export the dependency graph as an SBOM in SPDX or CycloneDX format from the Insights → Dependency graph tab.' },
+    ],
+  },
+  {
+    icon: <Settings className="h-5 w-5" />,
+    title: 'Security Policies & Organisation Controls',
+    learnUrl: 'https://learn.microsoft.com/en-us/training/modules/maintain-secure-repository-github/',
+    items: [
+      { term: 'Security policy (SECURITY.md)', definition: 'Describes responsible disclosure process. GitHub surfaces it in the Security tab and on the new-issue page.' },
+      { term: 'Security advisories', definition: 'Private workspace for coordinated disclosure — collaborate on a fix, request a CVE ID, create a private fork, then publish.' },
+      { term: 'Branch protection rules', definition: 'Require status checks, reviews, signed commits, and up-to-date branches. Block force-pushes and deletions.' },
+      { term: 'CODEOWNERS', definition: 'Maps file paths to owners who are auto-added as required reviewers when those files are modified in a PR.' },
+      { term: 'GitHub Actions allowed actions', definition: 'Org/repo admins can restrict workflows to: all actions, local-only, verified creators, or a custom allow-list.' },
+      { term: 'OIDC federation', definition: 'Authenticate workflows to cloud providers using short-lived OIDC tokens — no long-lived secrets stored in GitHub.' },
+    ],
+  },
+];
+
+// ─── GH-900 ───────────────────────────────────────────────────────────────────
+
+const gh900Meta: ExamMeta = {
+  code: 'GH-900',
+  title: 'GitHub Administration',
+  passingScore: 700,
+  questionCount: '45–65',
+  duration: '120 minutes',
+  learnPath: 'https://learn.microsoft.com/en-us/credentials/certifications/github-administrator/',
+  domains: [
+    { name: 'Support GitHub Enterprise for users and key stakeholders', weight: '15–20%' },
+    { name: 'Manage user identities and GitHub authentication', weight: '15–20%' },
+    { name: 'Describe how GitHub is deployed, distributed, and licensed', weight: '10–15%' },
+    { name: 'Manage access and permissions based on membership', weight: '20–25%' },
+    { name: 'Enable secure software development and ensure compliance', weight: '15–20%' },
+    { name: 'Build reusable automation for the enterprise', weight: '15–20%' },
+  ],
+};
+
+const gh900Sections: CheatsheetSection[] = [
+  {
+    icon: <GitMerge className="h-5 w-5" />,
+    title: 'GitHub Actions Fundamentals',
+    learnUrl: 'https://learn.microsoft.com/en-us/training/paths/automate-workflow-github-actions/',
+    items: [
+      { term: 'Workflow', definition: 'YAML file in `.github/workflows/`. Triggered by events (push, PR, schedule, workflow_dispatch, etc.) and made up of one or more jobs.' },
+      { term: 'Job', definition: 'A set of steps that run on the same runner. Jobs run in parallel by default; use `needs:` to create sequential dependencies.' },
+      { term: 'Step', definition: 'Individual task within a job — either a `run:` shell command or a `uses:` action reference.' },
+      { term: 'Runner', definition: 'The execution environment for a job. GitHub-hosted runners (Ubuntu, Windows, macOS) or self-hosted runners on your own infrastructure.' },
+      { term: 'GITHUB_TOKEN', definition: 'Auto-generated short-lived token scoped to the repository. Use `permissions:` to follow least-privilege.' },
+      { term: 'Matrix strategy', definition: 'Fan out a single job across multiple configurations (OS, language version). Up to 256 combinations per workflow.' },
+      { term: 'Reusable workflows', definition: 'A workflow that exposes `on: workflow_call`. Called from another workflow\'s job using `uses: owner/repo/.github/workflows/file.yml@ref`.' },
+      { term: 'Environments', definition: 'Named deployment targets (e.g. production) with protection rules: required reviewers, wait timers, branch restrictions, and scoped secrets.' },
+    ],
+  },
+  {
+    icon: <Terminal className="h-5 w-5" />,
+    title: 'GitHub Codespaces',
+    learnUrl: 'https://learn.microsoft.com/en-us/training/modules/code-with-github-codespaces/',
+    items: [
+      { term: 'Codespace', definition: 'A cloud-hosted VS Code (browser or local) development environment backed by a Dev Container. Fully isolated, disposable, and shareable.' },
+      { term: 'devcontainer.json', definition: 'Configuration file at `.devcontainer/devcontainer.json` specifying the base image, tools, VS Code extensions, port forwarding, and lifecycle scripts.' },
+      { term: 'Prebuilds', definition: 'Pre-execute the Dev Container build on a schedule; new Codespaces restore the cached prebuild instead of building from scratch — seconds vs minutes.' },
+      { term: 'Machine types', definition: '2, 4, 8, 16, or 32 vCPUs with proportional RAM. Billed per compute-hour; idle codespaces billed at storage rate only.' },
+      { term: 'Codespace secrets', definition: 'Repository-level or user-level secrets injected as environment variables into the Codespace — not stored in `.devcontainer` files.' },
+      { term: 'Port forwarding', definition: 'A service running in the Codespace (e.g. localhost:3000) can be forwarded as a public or private URL for previewing or sharing.' },
+    ],
+  },
+  {
+    icon: <Package className="h-5 w-5" />,
+    title: 'GitHub Packages & Releases',
+    learnUrl: 'https://learn.microsoft.com/en-us/training/modules/introduction-to-github-packages/',
+    items: [
+      { term: 'GitHub Container Registry (ghcr.io)', definition: 'OCI-compatible Docker registry. Push/pull images using standard Docker CLI. Supports visibility (private/public) and version tags.' },
+      { term: 'GitHub Packages registries', definition: 'Supports npm, Maven, Gradle, NuGet, RubyGems, and containers — all authenticated with the GITHUB_TOKEN.' },
+      { term: 'GitHub Releases', definition: 'GitHub-layer construct on a Git tag. Adds release notes, downloadable binary assets, `latest`/`pre-release` flag, and auto-generated changelogs.' },
+      { term: 'Artifacts', definition: 'Files produced by a workflow job, stored temporarily (default 90 days, configurable). Use `actions/upload-artifact` and `actions/download-artifact`.' },
+      { term: 'Semantic versioning (SemVer)', definition: 'MAJOR.MINOR.PATCH convention. Breaking change = MAJOR, new feature = MINOR, bug fix = PATCH.' },
+    ],
+  },
+  {
+    icon: <Layers className="h-5 w-5" />,
+    title: 'Projects, Repository Management & Administration',
+    learnUrl: 'https://learn.microsoft.com/en-us/training/modules/manage-work-github-projects/',
+    items: [
+      { term: 'GitHub Projects (v2)', definition: 'Flexible project boards linked to issues and PRs. Supports table, board, and roadmap layouts with custom fields (priority, iteration, size, etc.).' },
+      { term: 'Issue templates', definition: 'YAML-based or Markdown templates in `.github/ISSUE_TEMPLATE/` that structure bug reports, feature requests, etc.' },
+      { term: 'Branch protection rules', definition: 'Require PRs, status checks, signed commits, linear history, and up-to-date branches. Block force-pushes and deletions on named branches.' },
+      { term: 'Repository rulesets', definition: 'Newer, more flexible successor to branch protection rules. Supports layered targeting (by ref pattern) and can target multiple repos at once.' },
+      { term: 'Organisation roles', definition: 'Owner (full admin), Member (default), Billing manager. Outside collaborators can be added per-repository without org membership.' },
+      { term: 'Team permissions', definition: 'Teams can be granted Read, Triage, Write, Maintain, or Admin permissions on repositories. Nested team inheritance is supported.' },
+      { term: 'GitHub Enterprise Cloud vs Server', definition: 'Cloud: SaaS managed by GitHub. Server (GHES): Self-hosted on-premises or private cloud. Enterprise Managed Users (EMU) adds IdP-provisioned identities.' },
+    ],
+  },
+];
+
 // ─── Component ────────────────────────────────────────────────────────────────
 
 const tabConfig: Record<Tab, { sections: CheatsheetSection[]; meta: ExamMeta; color: string; quizPath: string }> = {
@@ -638,6 +848,9 @@ const tabConfig: Record<Tab, { sections: CheatsheetSection[]; meta: ExamMeta; co
   'ab-900': { sections: ab900Sections, meta: ab900Meta, color: 'purple', quizPath: '/ab-900-quiz' },
   'az-102': { sections: az102Sections, meta: az102Meta, color: 'teal', quizPath: '/az-102-quiz' },
   'az-204': { sections: az204Sections, meta: az204Meta, color: 'orange', quizPath: '/az-204-quiz' },
+  'gh-300': { sections: gh300Sections, meta: gh300Meta, color: 'indigo', quizPath: '/gh-300-quiz' },
+  'gh-600': { sections: gh600Sections, meta: gh600Meta, color: 'red', quizPath: '/gh-600-quiz' },
+  'gh-900': { sections: gh900Sections, meta: gh900Meta, color: 'emerald', quizPath: '/gh-900-quiz' },
 };
 
 const TABS: { id: Tab; label: string }[] = [
@@ -645,6 +858,9 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'ab-900', label: 'AB-900' },
   { id: 'az-102', label: 'AZ-102' },
   { id: 'az-204', label: 'AZ-204' },
+  { id: 'gh-300', label: 'GH-300' },
+  { id: 'gh-600', label: 'GH-600' },
+  { id: 'gh-900', label: 'GH-900' },
 ];
 
 const MODULES_PER_PAGE = 9;
