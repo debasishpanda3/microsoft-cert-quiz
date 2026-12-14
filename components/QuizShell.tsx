@@ -1,28 +1,23 @@
 'use client';
 
-/**
- * components/QuizShell.tsx
- *
- * Shared Pearson VUE–style quiz shell used by all four cert quiz pages.
- * Handles: countdown timer, single-choice, multiple-choice, scenario panels,
- * question navigator sidebar, explanation reveal, and submit flow.
- *
- * Performance: OptionList, ExplanationPanel, and SidebarNavigator are wrapped
- * in React.memo so they only re-render when their own props change.
- */
-
-import { useState, useEffect, useCallback, useRef, memo } from 'react';
+import React, { useState, useEffect, useRef, useCallback, memo, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import {
-  ExternalLink, Flag, ChevronLeft, ChevronRight,
-  Clock, AlertTriangle, CheckSquare,
+  Clock, Flag, ChevronLeft, ChevronRight, CheckCircle2,
+  ExternalLink, Sparkles, BookOpen, AlertTriangle, Layers,
+  Lock, User, CheckCircle, ArrowRight
 } from 'lucide-react';
 import { Question } from '@/types';
-import { calculateQuizResult, areAllQuestionsAnswered, getAnsweredCount } from '@/lib/quiz-logic';
+import { calculateQuizResult } from '@/lib/quiz-logic';
 import { saveQuizResult } from '@/lib/storage';
+import { getAnsweredCount, areAllQuestionsAnswered } from '@/lib/quiz-logic';
+import { db } from '@/lib/db/database';
+import { syncUserStatsOnQuizCompletion } from '@/lib/user-tracker';
+import { useLearnModules, type MSLearnModule } from '@/lib/hooks/use-learn-modules';
 import { findBestModule } from '@/lib/search';
-import { useLearnModules } from '@/lib/hooks/use-learn-modules';
-import type { MSLearnModule } from '@/lib/ms-learn-client';
+import { useCountdown } from '@/hooks/use-countdown';
+import { useAuth } from '@/hooks/use-auth';
+import { LoginModal } from '@/components/auth/LoginModal';
 
 // ─── Duration per cert (minutes) ─────────────────────────────────────────────
 
@@ -31,50 +26,22 @@ export const EXAM_DURATIONS: Record<string, number> = {
   'ab-900': 60,
   'az-102': 80,
   'az-204': 100,
+  'gh-300': 45,
+  'gh-600': 60,
+  'gh-900': 60,
+  'anthropic-prompt-eng': 45,
+  'anthropic-claude-api': 45,
+  'anthropic-mcp-spec': 50,
+  'anthropic-ai-safety': 45,
+  'anthropic-agentic-arch': 55,
+  'anthropic-claude-code': 45,
+  'ai-900': 45,
+  'ai-102': 90,
+  'dp-100': 100,
+  'dp-600': 90,
 };
 
-// ─── Accent colours per cert ──────────────────────────────────────────────────
-
-interface CertTheme {
-  accentHex: string;
-  timerWarn: string;
-}
-
-const THEMES: Record<string, CertTheme> = {
-  'az-900': { accentHex: '#0078d4', timerWarn: '#d83b01' },
-  'ab-900': { accentHex: '#742774', timerWarn: '#d83b01' },
-  'az-102': { accentHex: '#107c10', timerWarn: '#d83b01' },
-  'az-204': { accentHex: '#ca5010', timerWarn: '#d83b01' },
-};
-
-// ─── Timer hook ───────────────────────────────────────────────────────────────
-
-function useCountdown(totalSeconds: number, onExpire: () => void) {
-  const [remaining, setRemaining] = useState(totalSeconds);
-  const expiredRef = useRef(false);
-
-  useEffect(() => {
-    if (totalSeconds <= 0) return;
-    const id = setInterval(() => {
-      setRemaining((prev) => {
-        if (prev <= 1) {
-          clearInterval(id);
-          if (!expiredRef.current) { expiredRef.current = true; onExpire(); }
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => clearInterval(id);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [totalSeconds]);
-
-  const mm = String(Math.floor(remaining / 60)).padStart(2, '0');
-  const ss = String(remaining % 60).padStart(2, '0');
-  return { remaining, display: `${mm}:${ss}` };
-}
-
-// ─── Sub-components (memo-wrapped) ───────────────────────────────────────────
+// ─── Option List Component (Memoized) ─────────────────────────────────────────
 
 interface OptionListProps {
   question: Question;
@@ -86,38 +53,45 @@ interface OptionListProps {
 }
 
 const OptionList = memo(function OptionList({
-  question, selectedSingle, selectedMulti, accentHex, onSingleSelect, onMultiToggle,
+  question,
+  selectedSingle,
+  selectedMulti,
+  accentHex,
+  onSingleSelect,
+  onMultiToggle,
 }: OptionListProps) {
   const isMulti = question.type === 'multiple-choice';
+
   return (
-    <div className="space-y-2.5">
+    <div className="space-y-3">
       {question.options.map((option, idx) => {
-        const letter = ['A', 'B', 'C', 'D', 'E', 'F'][idx];
-        const isSelected = isMulti ? selectedMulti.includes(idx) : selectedSingle === idx;
+        const isSelected = isMulti
+          ? selectedMulti.includes(idx)
+          : selectedSingle === idx;
+
+        const letter = String.fromCharCode(65 + idx);
+
         return (
           <button
             key={idx}
-            onClick={() => isMulti ? onMultiToggle(idx) : onSingleSelect(idx)}
-            className="group flex w-full items-start gap-3 rounded-lg border-2 bg-white dark:bg-gray-800 p-3.5 text-left transition-all hover:shadow-sm"
-            style={{
-              borderColor: isSelected ? accentHex : '#d2d0ce',
-              background: isSelected ? `${accentHex}12` : undefined,
-            }}
+            type="button"
+            onClick={() => (isMulti ? onMultiToggle(idx) : onSingleSelect(idx))}
+            className={`w-full text-left rounded-xl p-4 transition-all duration-150 flex items-start gap-3.5 border ${
+              isSelected
+                ? 'border-blue-500 bg-blue-950/30 text-white shadow-md shadow-blue-950/40'
+                : 'border-slate-800 bg-[#090e1c] text-slate-300 hover:border-slate-700 hover:bg-[#0c1326]'
+            }`}
           >
-            {/* Circle for single-choice, square for multi */}
             <div
-              className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded text-xs font-bold transition-all"
-              style={
+              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-xs font-bold transition-all ${
                 isSelected
-                  ? { background: accentHex, color: '#fff', borderRadius: isMulti ? '4px' : '50%' }
-                  : { background: '#f3f2f1', color: '#605e5c', borderRadius: isMulti ? '4px' : '50%', border: '2px solid #d2d0ce' }
-              }
+                  ? 'bg-blue-600 text-white'
+                  : 'bg-slate-800/80 text-slate-400 border border-slate-700'
+              }`}
             >
-              {isSelected && isMulti ? '✓' : letter}
+              {letter}
             </div>
-            <span className="text-sm leading-snug" style={{ color: isSelected ? '#201f1e' : '#323130' }}>
-              {option}
-            </span>
+            <span className="text-sm leading-relaxed pt-0.5">{option}</span>
           </button>
         );
       })}
@@ -125,7 +99,7 @@ const OptionList = memo(function OptionList({
   );
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
+// ─── Explanation Panel Component (Memoized) ───────────────────────────────────
 
 interface ExplanationPanelProps {
   question: Question;
@@ -134,49 +108,32 @@ interface ExplanationPanelProps {
 }
 
 const ExplanationPanel = memo(function ExplanationPanel({
-  question, bestModule, accentHex,
+  question,
+  bestModule,
 }: ExplanationPanelProps) {
   return (
-    <div
-      className="mt-6 rounded-lg border bg-white dark:bg-gray-800 overflow-hidden shadow-sm"
-      style={{ borderColor: '#d2d0ce' }}
-    >
-      <div
-        className="flex items-center gap-2 border-b px-4 py-2.5"
-        style={{ borderColor: '#d2d0ce', background: '#f8f8f8' }}
-      >
-        <div className="h-2 w-2 rounded-full" style={{ background: accentHex }} />
-        <span className="text-xs font-bold uppercase tracking-widest text-gray-500">Explanation</span>
-        <span className={`ml-auto inline-block rounded-full px-2 py-0.5 text-[10px] font-bold ${
-          (question.source ?? 'static') === 'dump'
-            ? 'bg-amber-100 text-amber-700'
-            : 'bg-gray-100 text-gray-500'
-        }`}>
-          {(question.source ?? 'static') === 'dump' ? 'Exam Dump' : 'Curated'}
-        </span>
+    <div className="mt-6 rounded-xl border border-slate-800 bg-[#090e1c] p-4 text-xs text-slate-300">
+      <div className="flex items-center gap-2 font-bold text-sky-400 mb-1.5">
+        <Sparkles className="h-4 w-4" /> Explanation & Study Guidance
       </div>
-      <div className="px-4 py-3">
-        <p className="text-sm leading-relaxed text-gray-700 dark:text-gray-300">
-          {question.explanation}
-        </p>
-        {bestModule && (
-          <a
-            href={bestModule.learnUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold hover:underline"
-            style={{ color: accentHex }}
-          >
-            <ExternalLink className="h-3 w-3" />
-            Learn more on MS Learn
-          </a>
-        )}
-      </div>
+      <p className="leading-relaxed text-slate-300 mb-2">{question.explanation}</p>
+
+      {bestModule && (
+        <a
+          href={bestModule.learnUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 font-semibold text-blue-400 hover:text-blue-300"
+        >
+          <BookOpen className="h-3 w-3" /> Study module on Microsoft Learn: {bestModule.title}
+          <ExternalLink className="h-2.5 w-2.5 ml-0.5" />
+        </a>
+      )}
     </div>
   );
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
+// ─── Sidebar Navigator Component (Memoized) ───────────────────────────────────
 
 interface SidebarNavigatorProps {
   questions: Question[];
@@ -191,89 +148,67 @@ interface SidebarNavigatorProps {
 }
 
 const SidebarNavigator = memo(function SidebarNavigator({
-  questions, currentIndex, flagged, isAnswered,
-  answeredCount, allAnswered, accentHex, onNavigate, onSubmit,
+  questions,
+  currentIndex,
+  flagged,
+  isAnswered,
+  answeredCount,
+  allAnswered,
+  onNavigate,
+  onSubmit,
 }: SidebarNavigatorProps) {
   return (
-    <aside className="hidden lg:flex w-56 shrink-0 flex-col border-l border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800">
-      {/* Header */}
-      <div className="border-b border-gray-200 dark:border-gray-700 px-4 py-3">
-        <div className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-          Question Review
+    <div className="rounded-2xl border border-slate-800 bg-[#070b16] p-4 flex flex-col justify-between h-full">
+      <div>
+        <div className="flex items-center justify-between mb-3 text-xs">
+          <span className="font-bold text-slate-300">Question Navigator</span>
+          <span className="text-blue-400 font-bold">
+            {answeredCount}/{questions.length} Answered
+          </span>
         </div>
-        <div className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-          {answeredCount} / {questions.length} answered
-        </div>
-        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700">
-          <div
-            className="h-full rounded-full transition-all"
-            style={{ width: `${(answeredCount / questions.length) * 100}%`, background: accentHex }}
-          />
-        </div>
-      </div>
 
-      {/* Legend */}
-      <div className="flex flex-wrap gap-x-3 gap-y-1 px-4 py-2.5 text-[10px] text-gray-500 dark:text-gray-400 border-b border-gray-100 dark:border-gray-700">
-        <span className="flex items-center gap-1">
-          <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: accentHex }} /> Current
-        </span>
-        <span className="flex items-center gap-1">
-          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#107c10]" /> Answered
-        </span>
-        <span className="flex items-center gap-1">
-          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-amber-400" /> Flagged
-        </span>
-        <span className="flex items-center gap-1">
-          <span className="inline-block h-2.5 w-2.5 rounded-sm border border-gray-400" /> Not answered
-        </span>
-      </div>
+        <div className="grid grid-cols-5 gap-1.5 max-h-[340px] overflow-y-auto pr-1">
+          {questions.map((q, idx) => {
+            const answered = isAnswered(q);
+            const isCurrent = idx === currentIndex;
+            const isFlag = flagged.has(q.id);
 
-      {/* Grid */}
-      <div className="flex-1 overflow-y-auto p-3">
-        <div className="grid grid-cols-5 gap-1.5">
-          {questions.map((q, i) => {
-            const ans = isAnswered(q);
-            const cur = i === currentIndex;
-            const fl = flagged.has(q.id);
             return (
               <button
                 key={q.id}
-                onClick={() => onNavigate(i)}
-                title={`Q${i + 1}${fl ? ' (flagged)' : ''}${ans ? ' (answered)' : ''}`}
-                className="aspect-square rounded text-[11px] font-bold transition-all hover:scale-105"
-                style={
-                  cur
-                    ? { background: accentHex, color: '#fff' }
-                    : fl
-                    ? { background: '#ffc83d', color: '#201f1e' }
-                    : ans
-                    ? { background: '#107c10', color: '#fff' }
-                    : { background: '#f3f2f1', color: '#605e5c', border: '1px solid #d2d0ce' }
-                }
+                onClick={() => onNavigate(idx)}
+                className={`relative flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold transition-all ${
+                  isCurrent
+                    ? 'border-2 border-blue-400 bg-blue-600 text-white shadow-md'
+                    : answered
+                    ? 'bg-blue-950/40 text-blue-300 border border-blue-600/40'
+                    : 'bg-[#090e1c] text-slate-400 border border-slate-800 hover:border-slate-700'
+                }`}
               >
-                {i + 1}
+                {idx + 1}
+                {isFlag && (
+                  <span className="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-amber-400" />
+                )}
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Submit */}
-      <div className="border-t border-gray-200 dark:border-gray-700 p-3">
+      <div className="mt-4 pt-3 border-t border-slate-800">
         <button
           onClick={onSubmit}
-          disabled={!allAnswered}
-          className="w-full rounded py-2 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-          style={{ background: allAnswered ? '#107c10' : '#a19f9d' }}
+          className="w-full flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white py-2.5 text-xs font-bold transition-all shadow-lg shadow-blue-600/30"
         >
-          {allAnswered ? 'Submit Exam' : `${questions.length - answeredCount} remaining`}
+          Submit Final Exam
+          <ArrowRight className="h-3.5 w-3.5" />
         </button>
       </div>
-    </aside>
+    </div>
   );
 });
 
-// ─── Props ────────────────────────────────────────────────────────────────────
+// ─── Main QuizShell Component ─────────────────────────────────────────────────
 
 export interface QuizShellProps {
   certId: string;
@@ -283,13 +218,15 @@ export interface QuizShellProps {
   startTime: number;
 }
 
-// ─── Main component ───────────────────────────────────────────────────────────
-
 export default function QuizShell({
-  certId, certLabel, certSubtitle, questions, startTime,
+  certId,
+  certLabel,
+  certSubtitle,
+  questions,
+  startTime,
 }: QuizShellProps) {
   const router = useRouter();
-  const theme = THEMES[certId] ?? THEMES['az-900'];
+  const { isLoggedIn, isGuest, isLoginModalOpen, openLoginModal, closeLoginModal } = useAuth();
   const learnModules = useLearnModules(certId);
   const durationMins = EXAM_DURATIONS[certId] ?? 60;
 
@@ -298,17 +235,19 @@ export default function QuizShell({
   const [flagged, setFlagged] = useState<Set<string>>(new Set());
   const [currentIndex, setCurrentIndex] = useState(0);
   const [submitted, setSubmitted] = useState(false);
+  const [showLoginWall, setShowLoginWall] = useState(false);
 
   const handleSubmit = useCallback(() => {
     if (submitted) return;
     setSubmitted(true);
     const result = calculateQuizResult(certId, questions, answers, startTime, Date.now(), multiAnswers);
     saveQuizResult(result);
+    db.updateCertStatus(certId, certLabel, result.score);
+    syncUserStatsOnQuizCompletion(result);
     router.push(`/results/${result.id}`);
-  }, [submitted, certId, questions, answers, startTime, multiAnswers, router]);
+  }, [submitted, certId, certLabel, questions, answers, startTime, multiAnswers, router]);
 
-  const { remaining, display: timerDisplay } = useCountdown(durationMins * 60, handleSubmit);
-  const timerWarn = remaining <= 300;
+  const { remaining, display: timerDisplay, isWarning } = useCountdown(durationMins * 60, handleSubmit);
 
   const currentQuestion = questions[currentIndex];
   const answeredCount = getAnsweredCount(questions, answers, multiAnswers);
@@ -318,223 +257,224 @@ export default function QuizShell({
     q.type === 'multiple-choice'
       ? (multiAnswers.get(q.id)?.length ?? 0) > 0
       : answers.has(q.id),
-  [answers, multiAnswers]);
+    [answers, multiAnswers]
+  );
+
+  const bestModule = useMemo(() => {
+    if (!currentQuestion) return null;
+    return findBestModule(currentQuestion.topic, learnModules);
+  }, [currentQuestion, learnModules]);
+
+  // Handle question navigation with 5-question login wall check for guests
+  const handleNavigate = useCallback((index: number) => {
+    if (isGuest && index >= 5) {
+      setShowLoginWall(true);
+      return;
+    }
+    setCurrentIndex(index);
+    setShowLoginWall(false);
+  }, [isGuest]);
+
+  const handleNext = useCallback(() => {
+    if (currentIndex < questions.length - 1) {
+      if (isGuest && currentIndex + 1 >= 5) {
+        setShowLoginWall(true);
+      } else {
+        setCurrentIndex((i) => i + 1);
+      }
+    }
+  }, [currentIndex, questions.length, isGuest]);
+
+  const handlePrev = useCallback(() => {
+    if (currentIndex > 0) {
+      setCurrentIndex((i) => i - 1);
+      setShowLoginWall(false);
+    }
+  }, [currentIndex]);
 
   const handleSingleSelect = useCallback((optionIndex: number) => {
-    setAnswers((prev) => new Map(prev).set(currentQuestion.id, optionIndex));
-  }, [currentQuestion.id]);
-
-  const handleMultiToggle = useCallback((optionIndex: number) => {
-    setMultiAnswers((prev) => {
+    if (!currentQuestion) return;
+    setAnswers((prev) => {
       const next = new Map(prev);
-      const cur = next.get(currentQuestion.id) ?? [];
-      next.set(
-        currentQuestion.id,
-        cur.includes(optionIndex) ? cur.filter((i) => i !== optionIndex) : [...cur, optionIndex],
-      );
+      next.set(currentQuestion.id, optionIndex);
       return next;
     });
-  }, [currentQuestion.id]);
+  }, [currentQuestion]);
 
-  const toggleFlag = useCallback(() => {
+  const handleMultiToggle = useCallback((optionIndex: number) => {
+    if (!currentQuestion) return;
+    setMultiAnswers((prev) => {
+      const next = new Map(prev);
+      const current = next.get(currentQuestion.id) ?? [];
+      const updated = current.includes(optionIndex)
+        ? current.filter((i) => i !== optionIndex)
+        : [...current, optionIndex].sort((a, b) => a - b);
+      next.set(currentQuestion.id, updated);
+      return next;
+    });
+  }, [currentQuestion]);
+
+  const handleToggleFlag = useCallback(() => {
+    if (!currentQuestion) return;
     setFlagged((prev) => {
       const next = new Set(prev);
       if (next.has(currentQuestion.id)) next.delete(currentQuestion.id);
       else next.add(currentQuestion.id);
       return next;
     });
-  }, [currentQuestion.id]);
-
-  const handleNavigate = useCallback((i: number) => setCurrentIndex(i), []);
-  const handlePrev = useCallback(() => setCurrentIndex((i) => Math.max(0, i - 1)), []);
-  const handleNext = useCallback(() => setCurrentIndex((i) => i + 1), []);
+  }, [currentQuestion]);
 
   if (!currentQuestion) return null;
 
-  const selectedSingle = answers.get(currentQuestion.id);
-  const selectedMulti = multiAnswers.get(currentQuestion.id) ?? [];
-  const hasAnsweredCurrent = isAnswered(currentQuestion);
-  const isFlagged = flagged.has(currentQuestion.id);
-  const bestModule = hasAnsweredCurrent ? findBestModule(currentQuestion.topic, learnModules) : null;
-  const correctCount = currentQuestion.correctAnswers?.length ?? 1;
-
   return (
-    <div className="flex min-h-screen flex-col bg-[#f3f2f1] dark:bg-gray-900">
-
-      {/* ── Top bar ── */}
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 shadow-sm">
-        <div className="flex items-center gap-3">
-          <div
-            className="flex h-8 w-8 items-center justify-center rounded text-xs font-bold text-white"
-            style={{ background: theme.accentHex }}
-          >
-            {certLabel.split('-')[0]}
+    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] py-6 px-4">
+      <div className="mx-auto max-w-5xl">
+        {/* Top Header Bar */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-[#090e1c] p-4 shadow-xl">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="rounded-lg bg-blue-600 px-2 py-0.5 text-xs font-black text-white">
+                {certLabel}
+              </span>
+              <h1 className="text-sm md:text-base font-bold text-white">{certSubtitle}</h1>
+            </div>
+            <div className="text-[11px] text-slate-400 mt-0.5">
+              Question {currentIndex + 1} of {questions.length} • {currentQuestion.topic}
+            </div>
           </div>
-          <div className="leading-tight">
-            <div className="text-xs font-bold text-gray-900 dark:text-gray-100">{certLabel}</div>
-            <div className="text-[10px] text-gray-500 dark:text-gray-400">{certSubtitle}</div>
+
+          {/* Countdown Timer */}
+          <div className="flex items-center gap-3">
+            <div className={`flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold ${
+              isWarning
+                ? 'border-red-500/50 bg-red-950/30 text-red-400 animate-pulse'
+                : 'border-slate-800 bg-[#060913] text-slate-200'
+            }`}>
+              <Clock className="h-3.5 w-3.5" />
+              <span>{timerDisplay}</span>
+            </div>
+
+            <button
+              onClick={handleToggleFlag}
+              className={`p-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1 transition-colors ${
+                flagged.has(currentQuestion.id)
+                  ? 'border-amber-500/50 bg-amber-950/30 text-amber-400'
+                  : 'border-slate-800 bg-[#060913] text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <Flag className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Flag</span>
+            </button>
           </div>
         </div>
 
-        <div className="hidden sm:block text-sm font-medium text-gray-600 dark:text-gray-400">
-          Question{' '}
-          <span className="font-bold text-gray-900 dark:text-gray-100">{currentIndex + 1}</span>
-          {' '}of{' '}
-          <span className="font-bold text-gray-900 dark:text-gray-100">{questions.length}</span>
-        </div>
-
-        <div
-          className="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-bold tabular-nums"
-          style={{
-            background: timerWarn ? '#fde7e9' : '#f3f2f1',
-            color: timerWarn ? theme.timerWarn : '#323130',
-            border: `1px solid ${timerWarn ? '#d83b01' : '#d2d0ce'}`,
-          }}
-        >
-          <Clock className="h-3.5 w-3.5" />
-          {timerDisplay}
-          {timerWarn && <AlertTriangle className="h-3.5 w-3.5" />}
-        </div>
-      </header>
-
-      {/* ── Body ── */}
-      <div className="flex flex-1 gap-0">
-
-        {/* ── Question panel ── */}
-        <main className="flex-1 overflow-y-auto px-4 py-6 sm:px-8">
-          <div className="mx-auto max-w-2xl">
-
-            {/* Scenario */}
-            {currentQuestion.scenario && (
-              <div
-                className="mb-5 rounded-lg border-l-4 bg-white dark:bg-gray-800 p-5 shadow-sm"
-                style={{ borderColor: theme.accentHex }}
-              >
-                <p className="mb-1 text-[10px] font-bold uppercase tracking-widest" style={{ color: theme.accentHex }}>
-                  Case Study / Scenario
+        {/* Main Quiz Area */}
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+          {/* Question Panel */}
+          <div className="lg:col-span-3">
+            {showLoginWall ? (
+              /* ── 5-Question Login Wall Overlay ── */
+              <div className="rounded-2xl border border-blue-500/40 bg-[#080d1a] p-8 text-center shadow-2xl animate-in fade-in duration-200">
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600/20 text-blue-400 border border-blue-500/40">
+                  <Lock className="h-6 w-6 text-sky-400" />
+                </div>
+                <h2 className="text-xl font-bold text-white mb-2">5-Question Free Preview Reached</h2>
+                <p className="text-xs text-slate-400 max-w-md mx-auto mb-6 leading-relaxed">
+                  Sign in with a free account to unlock the full 20+ questions, save your study streak, and track certification readiness in your profile.
                 </p>
-                <p className="text-sm leading-relaxed text-gray-700 dark:text-gray-300">
-                  {currentQuestion.scenario}
-                </p>
+                <div className="flex justify-center gap-3">
+                  <button
+                    onClick={openLoginModal}
+                    className="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 text-xs font-bold transition-all shadow-lg shadow-blue-600/30"
+                  >
+                    <User className="h-4 w-4" /> Sign In Free to Continue
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="rounded-2xl border border-slate-800 bg-[#070b16] p-6 shadow-xl">
+                {/* Scenario if present */}
+                {currentQuestion.scenario && (
+                  <div className="mb-4 rounded-xl border border-blue-900/30 bg-[#090e1c] p-3.5 text-xs text-slate-300 italic leading-relaxed">
+                    {currentQuestion.scenario}
+                  </div>
+                )}
+
+                {/* Question Text */}
+                <h2 className="text-base md:text-lg font-bold text-white mb-6 leading-relaxed">
+                  {currentQuestion.question}
+                </h2>
+
+                {/* Options List */}
+                <OptionList
+                  question={currentQuestion}
+                  selectedSingle={answers.get(currentQuestion.id)}
+                  selectedMulti={multiAnswers.get(currentQuestion.id) ?? []}
+                  accentHex="#3b82f6"
+                  onSingleSelect={handleSingleSelect}
+                  onMultiToggle={handleMultiToggle}
+                />
+
+                {/* Explanation Panel */}
+                <ExplanationPanel
+                  question={currentQuestion}
+                  bestModule={bestModule}
+                  accentHex="#3b82f6"
+                />
+
+                {/* Bottom Navigation Row */}
+                <div className="mt-8 flex items-center justify-between pt-4 border-t border-slate-800">
+                  <button
+                    onClick={handlePrev}
+                    disabled={currentIndex === 0}
+                    className="inline-flex items-center gap-1 rounded-xl border border-slate-800 bg-[#090e1c] px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white disabled:opacity-40"
+                  >
+                    <ChevronLeft className="h-4 w-4" /> Previous
+                  </button>
+
+                  <div className="text-xs text-slate-400 font-medium">
+                    {answeredCount} of {questions.length} completed
+                  </div>
+
+                  {currentIndex === questions.length - 1 ? (
+                    <button
+                      onClick={handleSubmit}
+                      className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2 text-xs font-bold transition-all shadow-md shadow-emerald-600/30"
+                    >
+                      Finish Exam <CheckCircle2 className="h-4 w-4" />
+                    </button>
+                  ) : (
+                    <button
+                      onClick={handleNext}
+                      className="inline-flex items-center gap-1 rounded-xl bg-blue-600 hover:bg-blue-500 text-white px-5 py-2 text-xs font-bold transition-all shadow-md shadow-blue-600/30"
+                    >
+                      Next <ChevronRight className="h-4 w-4" />
+                    </button>
+                  )}
+                </div>
               </div>
             )}
-
-            {/* Question header row — topic badge + flag */}
-            <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
-              <>
-                <span
-                  className="mb-1 inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white"
-                  style={{ background: theme.accentHex }}
-                >
-                  {currentQuestion.topic}
-                </span>
-                {currentQuestion.type === 'multiple-choice' && (
-                  <span className="ml-2 inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 dark:bg-amber-900/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
-                    <CheckSquare className="h-3 w-3" />
-                    Select {correctCount}
-                  </span>
-                )}
-              </>
-              <button
-                onClick={toggleFlag}
-                title={isFlagged ? 'Remove flag' : 'Flag for review'}
-                className={`flex items-center gap-1 rounded px-2 py-1 text-xs font-medium transition-colors ${
-                  isFlagged
-                    ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
-                    : 'bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400 hover:bg-amber-50 hover:text-amber-600'
-                }`}
-              >
-                <Flag className="h-3.5 w-3.5" />
-                {isFlagged ? 'Flagged' : 'Flag'}
-              </button>
-            </div>
-
-            <h2 className="mb-5 text-[15px] font-semibold leading-relaxed text-gray-900 dark:text-gray-100">
-              {currentQuestion.question}
-            </h2>
-
-            <OptionList
-              question={currentQuestion}
-              selectedSingle={selectedSingle}
-              selectedMulti={selectedMulti}
-              accentHex={theme.accentHex}
-              onSingleSelect={handleSingleSelect}
-              onMultiToggle={handleMultiToggle}
-            />
-
-            {hasAnsweredCurrent && (
-              <ExplanationPanel
-                question={currentQuestion}
-                bestModule={bestModule}
-                accentHex={theme.accentHex}
-              />
-            )}
-
-            {/* Navigation */}
-            <div className="mt-6 flex items-center justify-between">
-              <button
-                onClick={handlePrev}
-                disabled={currentIndex === 0}
-                className="flex items-center gap-1.5 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-5 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors hover:bg-gray-50 dark:hover:bg-gray-700 disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                <ChevronLeft className="h-4 w-4" /> Previous
-              </button>
-
-              {currentIndex < questions.length - 1 ? (
-                <button
-                  onClick={handleNext}
-                  className="flex items-center gap-1.5 rounded px-5 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-                  style={{ background: theme.accentHex }}
-                >
-                  Next <ChevronRight className="h-4 w-4" />
-                </button>
-              ) : (
-                <button
-                  onClick={handleSubmit}
-                  disabled={!allAnswered}
-                  className="rounded px-6 py-2 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-                  style={{ background: allAnswered ? '#107c10' : '#a19f9d' }}
-                >
-                  Submit Exam
-                </button>
-              )}
-            </div>
           </div>
-        </main>
 
-        <SidebarNavigator
-          questions={questions}
-          currentIndex={currentIndex}
-          flagged={flagged}
-          isAnswered={isAnswered}
-          answeredCount={answeredCount}
-          allAnswered={allAnswered}
-          accentHex={theme.accentHex}
-          onNavigate={handleNavigate}
-          onSubmit={handleSubmit}
-        />
+          {/* Sidebar Navigator */}
+          <div className="lg:col-span-1">
+            <SidebarNavigator
+              questions={questions}
+              currentIndex={currentIndex}
+              flagged={flagged}
+              isAnswered={isAnswered}
+              answeredCount={answeredCount}
+              allAnswered={allAnswered}
+              accentHex="#3b82f6"
+              onNavigate={handleNavigate}
+              onSubmit={handleSubmit}
+            />
+          </div>
+        </div>
       </div>
 
-      {/* ── Bottom bar (mobile) ── */}
-      <footer className="sticky bottom-0 z-20 flex items-center justify-between border-t border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-2 lg:hidden">
-        <span className="text-xs text-gray-500 dark:text-gray-400">{answeredCount}/{questions.length} answered</span>
-        <div
-          className="flex items-center gap-1 text-sm font-bold tabular-nums"
-          style={{ color: timerWarn ? theme.timerWarn : '#323130' }}
-        >
-          <Clock className="h-4 w-4" />{timerDisplay}
-        </div>
-        <button
-          onClick={handleSubmit}
-          disabled={!allAnswered}
-          className="rounded px-4 py-1.5 text-xs font-bold text-white disabled:opacity-40"
-          style={{ background: allAnswered ? '#107c10' : '#a19f9d' }}
-        >
-          Submit
-        </button>
-      </footer>
+      {/* Global Login Modal */}
+      <LoginModal isOpen={isLoginModalOpen} onClose={closeLoginModal} />
     </div>
   );
 }
-
-// Made with Bob

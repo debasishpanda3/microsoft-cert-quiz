@@ -1,16 +1,19 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useRef, useEffect, memo } from 'react';
+import { useState, useRef, useEffect, memo, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import { BookOpen, Moon, Sun, ChevronDown, Search } from 'lucide-react';
-import { useTheme } from '@/components/theme-provider';
+import {
+  ChevronDown, Search, Bot, User, Zap, Sparkles, BookOpen, Layers
+} from 'lucide-react';
+import { useAuth } from '@/hooks/use-auth';
+import { LoginModal } from '@/components/auth/LoginModal';
 
 interface NavItem {
   label: string;
   href: string;
   badge?: string;
-  dot?: string; // tailwind color class for the dot
+  dot?: string;
 }
 
 interface DropdownGroup {
@@ -18,25 +21,21 @@ interface DropdownGroup {
   items: NavItem[];
 }
 
-const quizzesMenu: DropdownGroup = {
-  label: 'Quizzes',
+const examsMenu: DropdownGroup = {
+  label: 'Exams',
   items: [
-    { label: 'AZ-900', href: '/quiz',        badge: 'Fundamentals',   dot: 'bg-blue-400' },
-    { label: 'AB-900', href: '/ab-900-quiz', badge: 'Fundamentals',   dot: 'bg-purple-400' },
-    { label: 'AZ-102', href: '/az-102-quiz', badge: 'Administrator',  dot: 'bg-teal-400' },
-    { label: 'AZ-204', href: '/az-204-quiz', badge: 'Developer',      dot: 'bg-orange-400' },
-    { label: 'Custom Quiz', href: '/custom-quiz', badge: 'Generator', dot: 'bg-pink-400' },
-  ],
-};
-
-const learnMenu: DropdownGroup = {
-  label: 'Learn',
-  items: [
-    { label: 'AZ-900 Cheatsheet', href: '/learn?tab=az-900', dot: 'bg-blue-400' },
-    { label: 'AB-900 Cheatsheet', href: '/learn?tab=ab-900', dot: 'bg-purple-400' },
-    { label: 'AZ-102 Cheatsheet', href: '/learn?tab=az-102', dot: 'bg-teal-400' },
-    { label: 'AZ-204 Cheatsheet', href: '/learn?tab=az-204', dot: 'bg-orange-400' },
-    { label: 'Topic Mindmaps',    href: '/mindmap',           badge: 'Visual',      dot: 'bg-pink-400' },
+    { label: 'Claude Prompt Engineering', href: '/exam/anthropic-prompt-eng', badge: 'Anthropic', dot: 'bg-amber-400' },
+    { label: 'Claude API & Tools', href: '/exam/anthropic-claude-api', badge: 'Anthropic', dot: 'bg-amber-400' },
+    { label: 'Model Context Protocol (MCP)', href: '/exam/anthropic-mcp-spec', badge: 'Anthropic', dot: 'bg-amber-400' },
+    { label: 'AI-102 Azure AI Engineer', href: '/exam/ai-102', badge: 'Azure AI', dot: 'bg-blue-400' },
+    { label: 'AI-900 Azure AI Fundamentals', href: '/exam/ai-900', badge: 'Azure AI', dot: 'bg-blue-400' },
+    { label: 'DP-600 Microsoft Fabric', href: '/exam/dp-600', badge: 'Fabric', dot: 'bg-sky-400' },
+    { label: 'Databricks Data Engineer', href: '/exam/databricks-data-engineer-assoc', badge: 'Databricks', dot: 'bg-rose-400' },
+    { label: 'Databricks GenAI Engineer', href: '/exam/databricks-genai-engineer', badge: 'Databricks', dot: 'bg-rose-400' },
+    { label: 'SAP S/4HANA Cloud Fund', href: '/exam/sap-s4hana-fund', badge: 'SAP', dot: 'bg-sky-400' },
+    { label: 'Salesforce AI Associate', href: '/exam/salesforce-ai-assoc', badge: 'Salesforce', dot: 'bg-cyan-400' },
+    { label: 'ServiceNow CSA', href: '/exam/servicenow-csa', badge: 'ServiceNow', dot: 'bg-emerald-400' },
+    { label: 'AZ-900 Azure Fundamentals', href: '/quiz', badge: 'Core', dot: 'bg-blue-400' },
   ],
 };
 
@@ -56,35 +55,31 @@ const Dropdown = memo(function Dropdown({ group }: { group: DropdownGroup }) {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1 text-sm font-medium text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
+        className="flex items-center gap-1 text-xs md:text-sm font-medium text-slate-300 transition-colors hover:text-white"
       >
         {group.label}
         <ChevronDown
-          className={`h-3.5 w-3.5 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+          className={`h-3.5 w-3.5 text-slate-400 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
         />
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-3 w-60 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl shadow-black/30">
-          {/* top glow line */}
-          <div className="h-px w-full bg-gradient-to-r from-blue-500/50 via-purple-500/40 to-transparent" />
-
-          <div className="py-1">
+        <div className="absolute right-0 sm:left-0 sm:right-auto top-full z-50 mt-2.5 w-64 overflow-hidden rounded-xl border border-slate-800 bg-[#090e1c] shadow-2xl shadow-black/80 animate-in fade-in duration-150">
+          <div className="h-0.5 w-full bg-gradient-to-r from-blue-500 via-sky-400 to-cyan-500" />
+          <div className="py-1.5 max-h-[380px] overflow-y-auto divide-y divide-slate-800/40">
             {group.items.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between px-4 py-2.5 text-sm transition-colors hover:bg-blue-500/8 group"
+                className="flex items-center justify-between px-3.5 py-2 text-xs text-slate-300 transition-colors hover:bg-slate-800/70 hover:text-white"
               >
-                <div className="flex items-center gap-2.5">
-                  {item.dot && (
-                    <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${item.dot}`} />
-                  )}
-                  <span className="font-medium text-[var(--foreground)]">{item.label}</span>
+                <div className="flex items-center gap-2 truncate">
+                  {item.dot && <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${item.dot}`} />}
+                  <span className="truncate">{item.label}</span>
                 </div>
                 {item.badge && (
-                  <span className="ml-2 rounded-full bg-[var(--background)] px-2 py-0.5 text-xs font-medium text-[var(--muted)]">
+                  <span className="ml-2 rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-400 shrink-0">
                     {item.badge}
                   </span>
                 )}
@@ -98,13 +93,12 @@ const Dropdown = memo(function Dropdown({ group }: { group: DropdownGroup }) {
 });
 
 export function Header() {
-  const { theme, toggleTheme } = useTheme();
   const router = useRouter();
+  const { user, isLoggedIn, isLoginModalOpen, openLoginModal, closeLoginModal } = useAuth();
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  // Focus input when search bar opens
   useEffect(() => {
     if (searchOpen) {
       setTimeout(() => searchInputRef.current?.focus(), 50);
@@ -113,114 +107,126 @@ export function Header() {
     }
   }, [searchOpen]);
 
-  // Close on Escape
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') setSearchOpen(false);
-    }
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, []);
-
-  function handleSearchSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (searchQuery.trim().length >= 2) {
-      router.push(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
-      setSearchOpen(false);
-    }
-  }
+  const handleSearchSubmit = useCallback(
+    (e: React.FormEvent) => {
+      e.preventDefault();
+      if (searchQuery.trim().length >= 2) {
+        router.push(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
+        setSearchOpen(false);
+      }
+    },
+    [searchQuery, router]
+  );
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2.5" onClick={() => setSearchOpen(false)}>
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600">
-            <BookOpen className="h-4 w-4 text-white" />
-          </div>
-          <span className="text-base font-black tracking-tight text-[var(--foreground)]">
-            CertQuiz<span className="text-blue-500">.</span>
-          </span>
-        </Link>
-
-        {/* Inline search bar (slides in) */}
-        {searchOpen ? (
-          <form onSubmit={handleSearchSubmit} className="mx-4 flex flex-1 items-center gap-2">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)] pointer-events-none" />
-              <input
-                ref={searchInputRef}
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search concepts, questions…"
-                className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] py-2 pl-9 pr-4 text-sm text-[var(--foreground)] outline-none transition-colors focus:border-blue-500"
-              />
+    <>
+      <header className="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#060913]/90 backdrop-blur-xl">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-2 shrink-0" onClick={() => setSearchOpen(false)}>
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600 text-white shadow-md shadow-blue-600/30">
+              <Zap className="h-4 w-4" />
             </div>
-            <button
-              type="submit"
-              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-500"
-            >
-              Search
-            </button>
-            <button
-              type="button"
-              onClick={() => setSearchOpen(false)}
-              className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]"
-            >
-              Cancel
-            </button>
-          </form>
-        ) : (
-          /* Nav */
-          <nav className="flex items-center gap-6">
-            <Link
-              href="/"
-              className="text-sm font-medium text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
-            >
-              Home
-            </Link>
+            <span className="text-base font-bold tracking-tight text-white">
+              CertQuiz<span className="text-blue-500">.ai</span>
+            </span>
+          </Link>
 
-            <Dropdown group={quizzesMenu} />
-            <Dropdown group={learnMenu} />
+          {/* Search slide-in or Navigation */}
+          {searchOpen ? (
+            <form onSubmit={handleSearchSubmit} className="mx-4 flex flex-1 items-center gap-2 max-w-md">
+              <div className="relative flex-1">
+                <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500 pointer-events-none" />
+                <input
+                  ref={searchInputRef}
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search 48+ certs, topics, keywords..."
+                  className="w-full rounded-lg border border-blue-500/40 bg-[#090e1c] py-1.5 pl-9 pr-4 text-xs text-slate-100 placeholder:text-slate-500 outline-none"
+                />
+              </div>
+              <button
+                type="submit"
+                className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-500"
+              >
+                Search
+              </button>
+              <button
+                type="button"
+                onClick={() => setSearchOpen(false)}
+                className="text-xs text-slate-400 hover:text-white"
+              >
+                Cancel
+              </button>
+            </form>
+          ) : (
+            <nav className="flex items-center gap-4 sm:gap-6">
+              <Dropdown group={examsMenu} />
 
-            <Link
-              href="/results"
-              className="text-sm font-medium text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
-            >
-              Results
-            </Link>
+              <Link
+                href="/learn"
+                className="text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-colors hidden sm:block"
+              >
+                Cheatsheets
+              </Link>
 
-            {/* search icon */}
-            <button
-              onClick={() => setSearchOpen(true)}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--muted)] transition-colors hover:border-blue-500/50 hover:bg-blue-500/8 hover:text-[var(--foreground)]"
-              aria-label="Search"
-            >
-              <Search className="h-4 w-4" />
-            </button>
+              <Link
+                href="/chat"
+                className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-sky-400 hover:text-sky-300 transition-colors"
+              >
+                <Bot className="h-3.5 w-3.5" />
+                <span>AI Tutor</span>
+              </Link>
 
-            {/* theme toggle */}
-            <button
-              onClick={toggleTheme}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--muted)] transition-colors hover:border-blue-500/50 hover:bg-blue-500/8 hover:text-[var(--foreground)]"
-              aria-label="Toggle theme"
-            >
-              {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
-            </button>
+              <Link
+                href="/profile"
+                className="text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-colors hidden md:block"
+              >
+                Skills Wall
+              </Link>
 
-            {/* CTA */}
-            <Link
-              href="/quiz"
-              className="hidden rounded-lg bg-blue-600 px-4 py-1.5 text-sm font-bold text-white transition-all hover:bg-blue-500 hover:-translate-y-0.5 sm:flex"
-            >
-              Start Quiz
-            </Link>
-          </nav>
-        )}
-      </div>
-    </header>
+              <Link
+                href="/kt"
+                className="text-xs sm:text-sm font-medium text-slate-400 hover:text-emerald-400 transition-colors hidden lg:block"
+              >
+                Dev KT
+              </Link>
+
+              {/* Search Toggle Icon */}
+              <button
+                onClick={() => setSearchOpen(true)}
+                className="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-800 bg-[#090e1c] text-slate-400 hover:text-white hover:border-slate-700 transition-colors"
+                aria-label="Search"
+              >
+                <Search className="h-3.5 w-3.5" />
+              </button>
+
+              {/* User Login / Profile */}
+              {isLoggedIn ? (
+                <Link
+                  href="/profile"
+                  className="flex items-center gap-1.5 rounded-lg border border-blue-500/40 bg-blue-600/10 px-2.5 py-1 text-xs font-semibold text-blue-300 hover:bg-blue-600 hover:text-white transition-all"
+                >
+                  <User className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">{user.name || 'Account'}</span>
+                </Link>
+              ) : (
+                <button
+                  onClick={openLoginModal}
+                  className="flex items-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 text-xs font-semibold transition-all shadow-md shadow-blue-600/30"
+                >
+                  <User className="h-3.5 w-3.5" />
+                  <span>Sign In</span>
+                </button>
+              )}
+            </nav>
+          )}
+        </div>
+      </header>
+
+      {/* Global Login Modal */}
+      <LoginModal isOpen={isLoginModalOpen} onClose={closeLoginModal} />
+    </>
   );
 }
-
-// Made with Bob

@@ -1,0 +1,36 @@
+{
+  "certificationId": "gcp-ml-engineer",
+  "title": "Google Cloud Professional Machine Learning Engineer",
+  "questions": [
+    {
+      "id": "gcp-mle-001",
+      "question": "Which Google Cloud Vertex AI feature provides a unified managed platform to train, tune, and deploy foundation models like Gemini?",
+      "type": "single-choice",
+      "options": [
+        "Vertex AI Model Garden & Vertex AI Studio",
+        "Cloud Functions Gen 1",
+        "Compute Engine basic VM",
+        "Google Workspace Docs"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Vertex AI Model Garden and Vertex AI Studio provide enterprise tools to discover, customize, prompt, tune, and deploy Gemini and open models.",
+      "topic": "Vertex AI & Generative AI",
+      "source": "static"
+    },
+    {
+      "id": "gcp-mle-002",
+      "question": "What is Vertex AI Vector Search (formerly Matching Engine)?",
+      "type": "single-choice",
+      "options": [
+        "A hyperscale vector database service delivering sub-millisecond similarity search across billions of dense embeddings with ScaNN algorithm",
+        "A text spell checker for Gmail",
+        "A spreadsheet formula engine",
+        "A DNS resolution service"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Vertex AI Vector Search is Google's vector database utilizing ScaNN algorithm for high-speed similarity search in RAG and recommendation systems.",
+      "topic": "Vector Search & Embeddings",
+      "source": "static"
+    }
+  ]
+}

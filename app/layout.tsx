@@ -1,28 +1,33 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { ThemeProvider } from "@/components/theme-provider";
+import { AIChatbotWidget } from "@/components/ai-chatbot/AIChatbotWidget";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
   subsets: ["latin"],
+  display: "swap",
+  weight: ["600", "700", "800"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: 'CertQuiz',
-    template: '%s | CertQuiz',
-  },
-  description:
-    'Free practice quizzes and cheatsheets for AZ-900, AB-900, AZ-102, and AZ-204 Microsoft certifications.',
-  keywords: ['AZ-900', 'AB-900', 'AZ-102', 'AZ-204', 'Azure', 'Power Platform', 'Microsoft certification', 'practice quiz'],
+  title: 'CertQuiz.ai — Cloud & AI Certification Practice',
+  description: 'Concise practice questions and AI tutor for Anthropic, Azure AI, Databricks, SAP, Salesforce, and ServiceNow certifications.',
 };
 
 export default function RootLayout({
@@ -34,13 +39,14 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col bg-[#050811] text-slate-100 font-sans selection:bg-blue-600 selection:text-white">
         <ThemeProvider>
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
+          <AIChatbotWidget />
         </ThemeProvider>
       </body>
     </html>

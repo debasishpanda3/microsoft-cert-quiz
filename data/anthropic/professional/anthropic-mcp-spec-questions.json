@@ -1,0 +1,156 @@
+{
+  "certificationId": "anthropic-mcp-spec",
+  "title": "Anthropic Model Context Protocol (MCP) Specialist",
+  "questions": [
+    {
+      "id": "ant-mcp-001",
+      "question": "What is the Model Context Protocol (MCP) introduced by Anthropic?",
+      "type": "single-choice",
+      "options": [
+        "An open standard protocol based on JSON-RPC 2.0 that connects AI assistants to external data sources, developer tools, and environments securely",
+        "A proprietary closed protocol only usable inside Claude.ai",
+        "A neural network layer for memory attention",
+        "A binary serialisation format for embeddings"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Model Context Protocol (MCP) is an open standard that allows AI applications (clients) to connect to tools, resources, and prompt templates (servers) via JSON-RPC 2.0.",
+      "topic": "MCP Architecture & Overview",
+      "source": "static"
+    },
+    {
+      "id": "ant-mcp-002",
+      "question": "What are the two standard transport mechanisms supported by the MCP specification?",
+      "type": "single-choice",
+      "options": [
+        "stdio (standard input/output for local processes) and SSE (Server-Sent Events over HTTP for remote servers)",
+        "WebRTC and Bluetooth Low Energy",
+        "FTP and gRPC over raw TCP",
+        "GraphQL subscriptions and SMTP"
+      ],
+      "correctAnswer": 0,
+      "explanation": "MCP officially defines two core transports: stdio (for local subprocess execution) and SSE (Server-Sent Events with HTTP POST for remote communication).",
+      "topic": "Transports & Connectivity",
+      "source": "static"
+    },
+    {
+      "id": "ant-mcp-003",
+      "question": "In MCP, what is the fundamental difference between a \"Resource\" and a \"Tool\"?",
+      "type": "single-choice",
+      "options": [
+        "Resources provide read-only data (like files or database schemas) referenced by URI, while Tools provide callable functions with side-effects or computations",
+        "Resources are executable binaries, while Tools are static JSON documents",
+        "Resources are client-only, while Tools run on the cloud server only",
+        "Resources require API keys, while Tools are public"
+      ],
+      "correctAnswer": 0,
+      "explanation": "In MCP, Resources are URI-addressable read-only data sources (like file contents or logs), whereas Tools are executable actions that take input arguments and can perform actions.",
+      "topic": "Primitives: Resources vs Tools",
+      "source": "static"
+    },
+    {
+      "id": "ant-mcp-004",
+      "question": "Which JSON-RPC method does an MCP client call to discover the available tools on an MCP server?",
+      "type": "single-choice",
+      "options": [
+        "tools/list",
+        "tools/discover",
+        "rpc/getFunctions",
+        "server/capabilities"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The MCP specification defines \"tools/list\" as the method for listing tools, returning an array of tool objects with name, description, and inputSchema.",
+      "topic": "MCP Protocol Methods",
+      "source": "static"
+    },
+    {
+      "id": "ant-mcp-005",
+      "question": "What is the MCP \"Prompts\" primitive used for?",
+      "type": "single-choice",
+      "options": [
+        "Predefined, reusable prompt templates and workflows exposed by the server with optional arguments",
+        "A billing quota monitor for prompt tokens",
+        "A client-side UI popup dialog",
+        "An automated grammar checker"
+      ],
+      "correctAnswer": 0,
+      "explanation": "MCP Prompts are server-defined prompt templates that allow clients to surface interactive workflows, slash commands, or standard prompt templates to users.",
+      "topic": "MCP Prompts Primitive",
+      "source": "static"
+    },
+    {
+      "id": "ant-mcp-006",
+      "question": "What is \"Sampling\" in the Model Context Protocol?",
+      "type": "single-choice",
+      "options": [
+        "A server-initiated capability allowing an MCP server to request LLM completions through the host client application while maintaining human-in-the-loop control",
+        "Randomly dropping 10% of HTTP packets to test network resilience",
+        "Audio recording from the user microphone",
+        "Extracting random training samples from a database"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Sampling allows MCP servers to request intelligent LLM completions from the client (e.g. asking Claude to analyze data) without the server needing its own API keys.",
+      "topic": "MCP Sampling & Client Delegation",
+      "source": "static"
+    },
+    {
+      "id": "ant-mcp-007",
+      "question": "How does an MCP client initialize a session with an MCP server during handshake?",
+      "type": "single-choice",
+      "options": [
+        "The client sends an \"initialize\" request with protocolVersion and client capabilities, and the server responds with server capabilities and info",
+        "The client opens an unencrypted telnet socket",
+        "The server automatically executes all tools in sequence",
+        "The client sends a ping packet and disconnects"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The session lifecycle begins with the client sending an \"initialize\" request containing protocolVersion, capabilities, and clientInfo, followed by \"notifications/initialized\".",
+      "topic": "Lifecycle & Handshake",
+      "source": "static"
+    },
+    {
+      "id": "ant-mcp-008",
+      "question": "What is the purpose of the \"roots/list\" method in MCP?",
+      "type": "single-choice",
+      "options": [
+        "It informs the server about the root file system directories or repository boundaries the client has permitted it to operate on",
+        "It lists root certificate authorities for TLS",
+        "It reboots the server with root privileges",
+        "It calculates mathematical square roots"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Roots define the boundaries of where servers can operate (e.g., workspace folders). The client exposes \"roots/list\" to inform the server of accessible paths.",
+      "topic": "Roots & Security Scopes",
+      "source": "static"
+    },
+    {
+      "id": "ant-mcp-009",
+      "question": "When an MCP tool needs to report progress during a long-running computation, which mechanism does it use?",
+      "type": "single-choice",
+      "options": [
+        "Sending \"$/progress\" notifications with progressToken, progress, and total",
+        "Opening multiple parallel SSE streams",
+        "Polling the /health endpoint every second",
+        "Sending raw HTTP 100 Continue status codes"
+      ],
+      "correctAnswer": 0,
+      "explanation": "MCP supports progress reporting via \"$/progress\" notifications associated with a progressToken supplied by the client in the request metadata.",
+      "topic": "Progress Notifications",
+      "source": "static"
+    },
+    {
+      "id": "ant-mcp-010",
+      "question": "Which official SDKs are provided by Anthropic for developing MCP servers and clients?",
+      "type": "single-choice",
+      "options": [
+        "TypeScript SDK (@modelcontextprotocol/sdk) and Python SDK (mcp)",
+        "C++ and Fortran SDKs only",
+        "Java EE 6 enterprise plugins",
+        "Ruby on Rails gem only"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Anthropic maintains official MCP SDKs in TypeScript/JavaScript (npm: @modelcontextprotocol/sdk) and Python (pip: mcp).",
+      "topic": "Official SDKs & Ecosystem",
+      "source": "static"
+    }
+  ]
+}

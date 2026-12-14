@@ -1,0 +1,21 @@
+{
+  "certificationId": "gcp-cloud-architect",
+  "title": "Google Cloud Professional Cloud Architect",
+  "questions": [
+    {
+      "id": "gcp-pca-001",
+      "question": "Which Google Cloud database is a globally distributed, strongly consistent relational database with 99.999% SLA availability?",
+      "type": "single-choice",
+      "options": [
+        "Cloud Spanner",
+        "Cloud SQL MySQL",
+        "Firestore",
+        "Cloud Storage"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Cloud Spanner combines the benefits of relational database structure with non-relational horizontal scale, providing global ACID transactions and 99.999% SLA.",
+      "topic": "Cloud Architecture & Databases",
+      "source": "static"
+    }
+  ]
+}

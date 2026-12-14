@@ -1,0 +1,156 @@
+{
+  "certificationId": "anthropic-claude-api",
+  "title": "Anthropic Claude API & Tool Use Developer",
+  "questions": [
+    {
+      "id": "ant-api-001",
+      "question": "In the Anthropic Messages API, how does Claude signal that it wants to invoke a defined tool?",
+      "type": "single-choice",
+      "options": [
+        "The response has stop_reason=\"tool_use\" and contains a content block of type=\"tool_use\" with name and input",
+        "Claude returns an HTTP 302 redirect header",
+        "Claude writes raw SQL statements in the completion string",
+        "The API emits a webhook event to the client endpoint"
+      ],
+      "correctAnswer": 0,
+      "explanation": "When Claude decides to call a tool, it outputs a content block with type=\"tool_use\", the tool id, name, and input JSON object, setting stop_reason=\"tool_use\".",
+      "topic": "Tool Use & Function Calling",
+      "source": "static"
+    },
+    {
+      "id": "ant-api-002",
+      "question": "How do you return the result of an executed tool back to Claude in the next turn?",
+      "type": "single-choice",
+      "options": [
+        "Add a user message containing a content block of type=\"tool_result\" with matching tool_use_id and content",
+        "Send a separate HTTP PUT request to /v1/tools",
+        "Modify the original system prompt with the tool output string",
+        "Pass the tool output as a query parameter in the next GET request"
+      ],
+      "correctAnswer": 0,
+      "explanation": "In the Messages API, tool execution results are sent as a user turn containing content blocks of type=\"tool_result\" matching the respective tool_use_id.",
+      "topic": "Tool Execution Flow",
+      "source": "static"
+    },
+    {
+      "id": "ant-api-003",
+      "question": "Which parameter forces Claude to specifically call a tool or a particular tool name?",
+      "type": "single-choice",
+      "options": [
+        "tool_choice: { type: \"tool\", name: \"tool_name\" } or { type: \"any\" }",
+        "force_tools: true in headers",
+        "require_function: \"tool_name\"",
+        "system_override: \"execute_now\""
+      ],
+      "correctAnswer": 0,
+      "explanation": "tool_choice allows configuring \"auto\" (default), \"any\" (must use a tool), or \"tool\" with a specific tool name to guarantee tool invocation.",
+      "topic": "Tool Choice Configuration",
+      "source": "static"
+    },
+    {
+      "id": "ant-api-004",
+      "question": "How are images passed to Claude 3.5 / 3.7 vision-capable models in the Messages API?",
+      "type": "single-choice",
+      "options": [
+        "As an image content block with source: { type: \"base64\", media_type: \"image/jpeg\", data: \"...\" }",
+        "As a URL string in the HTTP Authorization header",
+        "As multipart/form-data binary upload only",
+        "As SVG XML strings in the system prompt"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Images are provided inside message content arrays as objects with type=\"image\" and a base64-encoded source object specifying the media_type and data.",
+      "topic": "Multimodal Vision API",
+      "source": "static"
+    },
+    {
+      "id": "ant-api-005",
+      "question": "Which schema format is used to define the input parameters of tools in the Anthropic Messages API?",
+      "type": "single-choice",
+      "options": [
+        "JSON Schema (Draft 7 / 2020-12 compatible object)",
+        "GraphQL Schema Definition Language (SDL)",
+        "Protobuf definitions",
+        "XML DTD schemas"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The input_schema property of a tool definition uses standard JSON Schema to specify properties, required fields, and type constraints.",
+      "topic": "Tool Schema Definition",
+      "source": "static"
+    },
+    {
+      "id": "ant-api-006",
+      "question": "When streaming responses with Server-Sent Events (SSE) from the Claude API, which event type delivers incremental text chunks?",
+      "type": "single-choice",
+      "options": [
+        "content_block_delta with delta: { type: \"text_delta\", text: \"...\" }",
+        "stream_chunk_event with token_string",
+        "message_append with raw_bytes",
+        "token_yield with payload"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Anthropic streaming uses content_block_delta events containing a text_delta or input_json_delta to deliver incremental response tokens.",
+      "topic": "Streaming & SSE",
+      "source": "static"
+    },
+    {
+      "id": "ant-api-007",
+      "question": "What is the standard Anthropic API header used to specify the API version (e.g., \"2023-06-01\")?",
+      "type": "single-choice",
+      "options": [
+        "anthropic-version",
+        "x-api-version",
+        "api-release-date",
+        "claude-version"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The \"anthropic-version\" header (e.g. \"anthropic-version: 2023-06-01\") is mandatory for all requests to the Anthropic Messages API.",
+      "topic": "API Headers & Protocol",
+      "source": "static"
+    },
+    {
+      "id": "ant-api-008",
+      "question": "What happens if a tool returns an error during execution? How should you notify Claude?",
+      "type": "single-choice",
+      "options": [
+        "Pass is_error: true in the tool_result content block along with the error description in content",
+        "Throw an HTTP 500 error from your client application",
+        "Omit the tool_use_id from the next turn",
+        "Clear the entire message history and restart"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Setting is_error: true in the tool_result block informs Claude of the execution failure, allowing it to recover gracefully or attempt an alternative approach.",
+      "topic": "Tool Error Handling",
+      "source": "static"
+    },
+    {
+      "id": "ant-api-009",
+      "question": "How do you enable Anthropic Prompt Caching on a specific system prompt block or message?",
+      "type": "single-choice",
+      "options": [
+        "Add cache_control: { type: \"ephemeral\" } to the system content block or message content block",
+        "Pass enable_caching=true in query parameters",
+        "Set header \"x-cache: on\"",
+        "Include the string [CACHE_HERE] in the prompt"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Developers place cache_control: { type: \"ephemeral\" } on up to 4 content blocks to mark cache breakpoints in the Messages API.",
+      "topic": "Prompt Caching Implementation",
+      "source": "static"
+    },
+    {
+      "id": "ant-api-010",
+      "question": "Which Claude model is optimized for maximum speed and cost efficiency for high-volume lightweight tasks?",
+      "type": "single-choice",
+      "options": [
+        "Claude 3.5 Haiku",
+        "Claude 3.5 Sonnet",
+        "Claude 3 Opus",
+        "Claude 2.1"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Claude 3.5 Haiku is Anthropic's fastest and most cost-effective model, ideal for rapid classification, data extraction, and high-frequency tasks.",
+      "topic": "Model Selection & Tiering",
+      "source": "static"
+    }
+  ]
+}

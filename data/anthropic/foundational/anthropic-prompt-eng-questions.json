@@ -1,0 +1,156 @@
+{
+  "certificationId": "anthropic-prompt-eng",
+  "title": "Anthropic Certified Prompt Engineer",
+  "questions": [
+    {
+      "id": "ant-pe-001",
+      "question": "Which delimiter format does Anthropic officially recommend for structuring prompts and separating context, instructions, and examples for Claude?",
+      "type": "single-choice",
+      "options": [
+        "XML tags such as <context>, <instructions>, and <examples>",
+        "Markdown triple backticks (```) only",
+        "JSON strings embedded in the user prompt",
+        "YAML frontmatter blocks"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Anthropic recommends using XML tags because Claude was trained extensively to recognize and parse XML-tagged prompt structures reliably without delimiter confusion.",
+      "topic": "Prompt Formatting & XML",
+      "source": "static"
+    },
+    {
+      "id": "ant-pe-002",
+      "question": "What is the primary effect of prefilling Claude's response in the Anthropic Messages API?",
+      "type": "single-choice",
+      "options": [
+        "Directing Claude to continue generation from a specific prefix (e.g. starting with \"{\" for JSON)",
+        "Caching prompt tokens in GPU memory before generation starts",
+        "Setting the maximum completion token limit in the request header",
+        "Injecting few-shot demonstrations into the system prompt automatically"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Passing text in the initial assistant message turn allows developers to guide Claude's response format directly, such as forcing valid JSON output by prefilling \"{\".",
+      "topic": "Response Prefilling",
+      "source": "static"
+    },
+    {
+      "id": "ant-pe-003",
+      "question": "When designing prompts for complex reasoning, what technique instructs Claude to write out intermediate logic before providing the final answer?",
+      "type": "single-choice",
+      "options": [
+        "Chain-of-Thought (CoT) prompting within <thinking> tags",
+        "Zero-shot direct answer classification",
+        "Setting temperature to 1.0",
+        "Using stop_sequences with newlines"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Chain-of-Thought prompting directs Claude to break down complex problems step-by-step in <thinking> tags before outputting the final result in <answer> tags.",
+      "topic": "Reasoning & Chain-of-Thought",
+      "source": "static"
+    },
+    {
+      "id": "ant-pe-004",
+      "question": "How does Anthropic Prompt Caching optimize API latency and cost for long prompts?",
+      "type": "single-choice",
+      "options": [
+        "It caches prompt prefixes (min 1,024 tokens on Sonnet/Opus, 2,048 on Haiku) to give up to 90% cost reduction and ~80% latency reduction on cached reads",
+        "It stores model outputs in an external Redis cache",
+        "It quantizes prompt embeddings to 8-bit integers",
+        "It compiles prompts into client-side bytecode"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Anthropic Prompt Caching allows developers to mark cache breakpoints in system prompts, large documents, or tool schemas, delivering a 90% discount on cached input tokens.",
+      "topic": "Prompt Caching",
+      "source": "static"
+    },
+    {
+      "id": "ant-pe-005",
+      "question": "Where should persistent system persona, rules, and behavioral boundaries be placed in the Anthropic Messages API?",
+      "type": "single-choice",
+      "options": [
+        "In the top-level \"system\" parameter of the request",
+        "In the final user message body",
+        "In the metadata.user_id parameter",
+        "Inside the tool description property"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The top-level \"system\" parameter in the Anthropic Messages API is designed specifically for persona, persistent behavior guidelines, and tone.",
+      "topic": "System Prompts",
+      "source": "static"
+    },
+    {
+      "id": "ant-pe-006",
+      "question": "What is the recommended best practice for formatting few-shot examples for Claude?",
+      "type": "single-choice",
+      "options": [
+        "Wrap examples inside <examples> with individual <example> tags containing <input> and <ideal_output>",
+        "Provide examples as a single comma-separated value string",
+        "Send examples as fake system error messages",
+        "Append examples as markdown footnotes at the end"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Anthropic best practices recommend wrapping few-shot examples in <examples><example><input>...</input><ideal_output>...</ideal_output></example></examples> tags.",
+      "topic": "Few-Shot Demonstrations",
+      "source": "static"
+    },
+    {
+      "id": "ant-pe-007",
+      "question": "How can you effectively minimize hallucinations when Claude answers questions based on a long source document?",
+      "type": "single-choice",
+      "options": [
+        "Instruct Claude to first extract direct quotes into <quotes> tags before answering, and admit if information is not found",
+        "Increase temperature to 0.95",
+        "Remove all XML tags from the document",
+        "Rely exclusively on Claude's internal pre-trained memory"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Instructing Claude to extract relevant quotes into <quotes> tags before answering grounds the output and prevents hallucination.",
+      "topic": "Grounding & Hallucination Mitigation",
+      "source": "static"
+    },
+    {
+      "id": "ant-pe-008",
+      "question": "What is the extended thinking (thinking budget) capability available in models like Claude 3.7 Sonnet?",
+      "type": "single-choice",
+      "options": [
+        "A parameter allowing developers to configure a token budget for Claude to execute internal chain-of-thought reasoning before responding",
+        "A client-side retry interval for rate limits",
+        "An automatic prompt rewriter run on a server",
+        "A fine-tuning algorithm based on user votes"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Extended thinking allows developers to specify a thinking token budget in the API request, enabling deep internal reasoning before emitting output.",
+      "topic": "Extended Thinking",
+      "source": "static"
+    },
+    {
+      "id": "ant-pe-009",
+      "question": "Which response property indicates why Claude stopped generating tokens?",
+      "type": "single-choice",
+      "options": [
+        "stop_reason (\"end_turn\", \"max_tokens\", \"tool_use\", \"stop_sequence\")",
+        "usage.input_tokens",
+        "response.model",
+        "response.type"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The stop_reason field details why generation ceased, such as natural completion (\"end_turn\"), token cutoff (\"max_tokens\"), or a tool request (\"tool_use\").",
+      "topic": "API Diagnostics",
+      "source": "static"
+    },
+    {
+      "id": "ant-pe-010",
+      "question": "Which temperature setting is best suited for prompt benchmarking and deterministic evaluation?",
+      "type": "single-choice",
+      "options": [
+        "0.0",
+        "0.7",
+        "1.0",
+        "2.0"
+      ],
+      "correctAnswer": 0,
+      "explanation": "A temperature of 0.0 produces the most deterministic, greedy token selection, making evaluations reliable and reproducible.",
+      "topic": "Evaluation & Benchmarking",
+      "source": "static"
+    }
+  ]
+}

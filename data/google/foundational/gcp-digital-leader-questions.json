@@ -1,0 +1,36 @@
+{
+  "certificationId": "gcp-digital-leader",
+  "title": "Google Cloud Digital Leader",
+  "questions": [
+    {
+      "id": "gcp-dl-001",
+      "question": "Which Google Cloud service provides fully managed data warehousing for SQL analytics at petabyte scale?",
+      "type": "single-choice",
+      "options": [
+        "BigQuery",
+        "Cloud Spanner",
+        "Cloud SQL",
+        "Cloud Bigtable"
+      ],
+      "correctAnswer": 0,
+      "explanation": "BigQuery is Google Cloud's serverless, highly scalable, and cost-effective multi-cloud data warehouse designed for business agility and SQL analytics.",
+      "topic": "Google Cloud Data & Analytics",
+      "source": "static"
+    },
+    {
+      "id": "gcp-dl-002",
+      "question": "What is the primary benefit of Google Cloud Anthos (now GKE Enterprise)?",
+      "type": "single-choice",
+      "options": [
+        "Consistent multi-cloud and hybrid application management across on-premises, AWS, Azure, and Google Cloud",
+        "Automated domain name registration",
+        "Replacing all Ethernet cables in datacenters",
+        "Sending SMS alerts to mobile phones"
+      ],
+      "correctAnswer": 0,
+      "explanation": "GKE Enterprise / Anthos provides a unified management platform for deploying and running Kubernetes clusters across Google Cloud, on-premises, and other clouds.",
+      "topic": "Hybrid & Multi-Cloud",
+      "source": "static"
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "certificationId": "dp-100",
+  "title": "Designing and Implementing a Data Science Solution on Azure",
+  "questions": [
+    {
+      "id": "dp100-001",
+      "question": "Which Azure Machine Learning compute target provides scalable, on-demand compute nodes that automatically scale to zero when idle to save costs?",
+      "type": "single-choice",
+      "options": [
+        "Compute Cluster",
+        "Compute Instance",
+        "Attached Databricks Cluster",
+        "Inference Cluster"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Azure ML Compute Clusters support multi-node distributed training and automatically scale up when jobs are queued and down to 0 nodes when idle.",
+      "topic": "Azure ML Compute",
+      "source": "static"
+    },
+    {
+      "id": "dp100-002",
+      "question": "Which open-source tracking framework is natively integrated with Azure Machine Learning to log parameters, metrics, artifacts, and models?",
+      "type": "single-choice",
+      "options": [
+        "MLflow",
+        "TensorBoard only",
+        "Weights & Biases cloud",
+        "Apache Spark UI"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Azure Machine Learning provides seamless MLflow integration, allowing standard `mlflow.autolog()` and `mlflow.log_metric()` calls to track runs directly in Azure ML.",
+      "topic": "Experiment Tracking with MLflow",
+      "source": "static"
+    },
+    {
+      "id": "dp100-003",
+      "question": "What is the purpose of Automated Machine Learning (AutoML) in Azure Machine Learning?",
+      "type": "single-choice",
+      "options": [
+        "Automatically trying multiple algorithms, feature engineering pipelines, and hyperparameter combinations to find the best performing model",
+        "Writing code comments automatically in Jupyter notebooks",
+        "Purchasing GPU server hardware automatically",
+        "Deleting outdated customer data"
+      ],
+      "correctAnswer": 0,
+      "explanation": "AutoML automates algorithm selection, preprocessing, feature engineering, and hyperparameter optimization for classification, regression, and forecasting.",
+      "topic": "Automated Machine Learning",
+      "source": "static"
+    },
+    {
+      "id": "dp100-004",
+      "question": "In hyperparameter tuning with Azure ML Sweep jobs, which early termination policy checks whether the current run's metric falls below a specified factor of the best run?",
+      "type": "single-choice",
+      "options": [
+        "Bandit Policy",
+        "Median Stopping Policy",
+        "Truncation Selection Policy",
+        "No Termination Policy"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The Bandit policy calculates a slack factor/amount relative to the top performing run and terminates underperforming training runs early.",
+      "topic": "Hyperparameter Tuning",
+      "source": "static"
+    },
+    {
+      "id": "dp100-005",
+      "question": "What is an Azure Machine Learning Managed Online Endpoint?",
+      "type": "single-choice",
+      "options": [
+        "A fully managed real-time REST API endpoint that handles model serving, auto-scaling, blue/green traffic splitting, and infrastructure updates without manual VM management",
+        "An offline batch queue for nightly jobs",
+        "A database backup endpoint",
+        "A DNS redirect service"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Managed Online Endpoints serve real-time predictions via REST endpoints with built-in compute provisioning, security, and traffic splitting.",
+      "topic": "Model Deployment & Serving",
+      "source": "static"
+    },
+    {
+      "id": "dp100-006",
+      "question": "Which component in Azure ML pipelines allows passing output datasets from one pipeline step as input to the next step?",
+      "type": "single-choice",
+      "options": [
+        "Pipeline Inputs and Outputs with URI file/folder types",
+        "Global environment variables",
+        "Local temp folders (/tmp)",
+        "Sending data over raw WebSocket connections"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Azure ML pipeline components declare explicit input and output ports of type `uri_file` or `uri_folder` backed by datastores for reproducible data lineage.",
+      "topic": "Pipelines & Lineage",
+      "source": "static"
+    },
+    {
+      "id": "dp100-007",
+      "question": "What tool in Azure ML helps detect when input production data distributions drift significantly from the model's original training data?",
+      "type": "single-choice",
+      "options": [
+        "Data Drift Monitors and Model Monitoring",
+        "Azure Cost Management",
+        "Azure Defender alerts",
+        "Network Watcher"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Azure ML Model Monitoring and Data Drift Monitors compare baseline training distributions against production inference logs using statistical tests.",
+      "topic": "Model Governance & Drift",
+      "source": "static"
+    },
+    {
+      "id": "dp100-008",
+      "question": "Which hyperparameter sampling method explores all possible parameter combinations on a predefined discrete grid?",
+      "type": "single-choice",
+      "options": [
+        "Grid Sampling",
+        "Random Sampling",
+        "Bayesian Sampling",
+        "Sobol Sampling"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Grid sampling conducts an exhaustive search across all combinations of discrete hyperparameter values defined in the search space.",
+      "topic": "Search Space Strategies",
+      "source": "static"
+    },
+    {
+      "id": "dp100-009",
+      "question": "What is the role of an Azure ML Environment (Conda / Docker image)?",
+      "type": "single-choice",
+      "options": [
+        "Encapsulating dependencies, Python libraries, environment variables, and Docker base images to ensure identical execution across training and deployment compute",
+        "Setting the office room temperature",
+        "Configuring SQL table schema definitions",
+        "Managing user login passwords"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Environments package the runtime dependencies (conda dependencies, wheels, docker images) so experiments run identically on any compute target.",
+      "topic": "Environments & Containers",
+      "source": "static"
+    },
+    {
+      "id": "dp100-010",
+      "question": "Which toolkit integrated in Azure ML generates model explanations (feature importances) using SHAP (SHapley Additive exPlanations)?",
+      "type": "single-choice",
+      "options": [
+        "Responsible AI Dashboard / InterpretML",
+        "Azure Logic Apps",
+        "Fairlearn CLI only",
+        "Power BI report builder"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The Responsible AI Toolbox in Azure ML integrates InterpretML and SHAP to calculate global and local feature importance explanations.",
+      "topic": "Model Explainability & Responsible AI",
+      "source": "static"
+    }
+  ]
+}

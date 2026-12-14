@@ -13,6 +13,7 @@
 
 import { useState, useEffect } from 'react';
 import type { MSLearnModule } from '@/lib/ms-learn-client';
+export type { MSLearnModule };
 
 export function useLearnModules(certId: string): MSLearnModule[] {
   const [modules, setModules] = useState<MSLearnModule[]>([]);

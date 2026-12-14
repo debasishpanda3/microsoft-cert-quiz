@@ -1,46 +1,60 @@
 @import "tailwindcss";
 
-/* ── Base design tokens ───────────────────────────────────────────── */
+/* ── Modern High-Tech Black & Blue Palette ───────────────────────────── */
 :root {
-  --background: #f8f9fc;
-  --foreground: #0f1117;
-  --surface:    #ffffff;
-  --border:     #e2e6ef;
-  --muted:      #64748b;
-  --accent:     #2563eb;
-  --accent-alt: #7c3aed;
+  --background: #050811;
+  --foreground: #f1f5f9;
+  --surface:    #0a0f1d;
+  --surface-alt:#0f172a;
+  --border:     #1e293b;
+  --border-focus:#3b82f6;
+  --muted:      #94a3b8;
+  --accent:     #3b82f6;
+  --accent-glow:#2563eb;
+  --accent-cyan:#38bdf8;
+  --card-bg:    #090e1a;
+  --card-border:#172554;
+}
+
+.light {
+  --background: #050811;
+  --foreground: #f1f5f9;
+  --surface:    #0a0f1d;
+  --surface-alt:#0f172a;
+  --border:     #1e293b;
+  --border-focus:#3b82f6;
+  --muted:      #94a3b8;
+  --accent:     #3b82f6;
+  --accent-glow:#2563eb;
+  --accent-cyan:#38bdf8;
+  --card-bg:    #090e1a;
+  --card-border:#172554;
 }
 
 .dark {
-  --background: #0d0f14;
-  --foreground: #f1f3f9;
-  --surface:    #161a24;
-  --border:     #1e2535;
-  --muted:      #8892a4;
+  --background: #040711;
+  --foreground: #f8fafc;
+  --surface:    #080e1e;
+  --surface-alt:#0e172e;
+  --border:     #1b2842;
+  --border-focus:#60a5fa;
+  --muted:      #8ea0be;
   --accent:     #3b82f6;
-  --accent-alt: #8b5cf6;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) {
-    --background: #0d0f14;
-    --foreground: #f1f3f9;
-    --surface:    #161a24;
-    --border:     #1e2535;
-    --muted:      #8892a4;
-    --accent:     #3b82f6;
-    --accent-alt: #8b5cf6;
-  }
+  --accent-glow:#1d4ed8;
+  --accent-cyan:#38bdf8;
+  --card-bg:    #070c1a;
+  --card-border:#172554;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), 'SF Mono', Consolas, monospace;
 }
 
-/* ── Global base ─────────────────────────────────────────────────── */
+/* ── Global Base ─────────────────────────────────────────────────── */
 *,
 *::before,
 *::after {
@@ -49,59 +63,85 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--background);
+  text-rendering: optimizeLegibility;
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
-  font-size: 15px;
-  line-height: 1.65;
-  letter-spacing: -0.01em;
+  color: #e2e8f0;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: -0.011em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* ── Netflix-style bold display headings ────────────────────────── */
+/* ── Typography & Display Headings ───────────────────────────────── */
 .display-heading {
-  font-weight: 900;
-  letter-spacing: -0.04em;
-  line-height: 1.0;
+  font-family: var(--font-plus-jakarta), var(--font-inter), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
 }
 
-/* ── Gradient text utility ──────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-plus-jakarta), var(--font-inter), sans-serif;
+  letter-spacing: -0.025em;
+}
+
+code, pre, kbd {
+  font-family: var(--font-jetbrains-mono), monospace;
+}
+
+/* ── Black & Blue Gradient Text ──────────────────────────────────── */
 .gradient-text {
-  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #06b6d4 100%);
+  background: linear-gradient(135deg, #60a5fa 0%, #38bdf8 50%, #93c5fd 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* ── Glow effect for hero elements ─────────────────────────────── */
-.glow-blue {
-  box-shadow: 0 0 40px -5px rgba(59,130,246,0.45);
-}
-.glow-purple {
-  box-shadow: 0 0 40px -5px rgba(139,92,246,0.45);
+.gradient-blue-indigo {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-/* ── Card hover lift ─────────────────────────────────────────────── */
+/* ── Electric Blue Glows ─────────────────────────────────────────── */
+.glow-blue {
+  box-shadow: 0 0 35px -5px rgba(59, 130, 246, 0.4);
+}
+
+.glow-blue-sm {
+  box-shadow: 0 0 18px -3px rgba(59, 130, 246, 0.3);
+}
+
+.glow-cyan-sm {
+  box-shadow: 0 0 18px -3px rgba(56, 189, 248, 0.3);
+}
+
+/* ── Concise Card Hover Lift ─────────────────────────────────────── */
 .card-lift {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 .card-lift:hover {
-  transform: translateY(-4px);
+  transform: translateY(-2px);
+  border-color: rgba(59, 130, 246, 0.45);
+  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.6), 0 0 16px -4px rgba(59, 130, 246, 0.25);
 }
 
-/* ── Animated gradient background for hero ──────────────────────── */
+/* ── Sleek Dark Hero Background ──────────────────────────────────── */
 .hero-bg {
-  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(59,130,246,0.18) 0%, transparent 70%),
-              radial-gradient(ellipse 60% 50% at 85% 40%, rgba(139,92,246,0.12) 0%, transparent 60%),
+  background: radial-gradient(ellipse 70% 55% at 50% -10%, rgba(59, 130, 246, 0.18) 0%, transparent 70%),
+              radial-gradient(ellipse 50% 40% at 85% 30%, rgba(56, 189, 248, 0.08) 0%, transparent 60%),
+              radial-gradient(ellipse 40% 30% at 15% 60%, rgba(29, 78, 216, 0.1) 0%, transparent 60%),
               var(--background);
 }
 
-/* ── Shimmer border for featured cards ─────────────────────────── */
+/* ── Concise Shimmer Border ──────────────────────────────────────── */
 .border-shimmer {
   position: relative;
 }
@@ -111,21 +151,78 @@ body {
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, rgba(59,130,246,0.5), rgba(139,92,246,0.5), rgba(6,182,212,0.4));
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.6), rgba(56, 189, 248, 0.4), rgba(30, 58, 138, 0.6));
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
 }
 
-/* ── Section divider line ────────────────────────────────────────── */
+/* ── Section Divider Line ────────────────────────────────────────── */
 .section-line {
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  background: linear-gradient(90deg, transparent, #1e293b, transparent);
 }
 
-/* ── Scrollbar ───────────────────────────────────────────────────── */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+/* ── Custom Smooth Animations ─────────────────────────────────────── */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes shimmerSlide {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 20s linear infinite;
+}
+
+.animate-shimmer-bg {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(59,130,246,0.15) 50%, rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: shimmerSlide 3s infinite;
+}
+
+/* ── Custom Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #050811; }
+::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3b82f6; }

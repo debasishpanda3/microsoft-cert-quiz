@@ -1,0 +1,156 @@
+{
+  "certificationId": "anthropic-claude-code",
+  "title": "Anthropic Claude Code CLI & Developer Tools Specialist",
+  "questions": [
+    {
+      "id": "ant-code-001",
+      "question": "What is Claude Code by Anthropic?",
+      "type": "single-choice",
+      "options": [
+        "An agentic command-line interface (CLI) tool that operates directly in the terminal, edits code, navigates codebases, executes bash commands, and manages git workflows",
+        "A web-based word processor for writing documentation",
+        "A replacement for the Linux operating system kernel",
+        "A proprietary closed hardware laptop"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Claude Code is Anthropic's terminal-based agentic coding tool that understands codebases, edits files, runs tests, and automates developer workflows directly in the shell.",
+      "topic": "Claude Code CLI Overview",
+      "source": "static"
+    },
+    {
+      "id": "ant-code-002",
+      "question": "Which file does Claude Code automatically read in a project repository to understand project-specific rules, build commands, and conventions?",
+      "type": "single-choice",
+      "options": [
+        "CLAUDE.md",
+        "ANTHROPIC.config",
+        "claude_rules.json",
+        ".claudeignore"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Claude Code automatically looks for and reads `CLAUDE.md` in the project root to load architecture guidelines, conventions, test commands, and custom instructions.",
+      "topic": "Project Memory & CLAUDE.md",
+      "source": "static"
+    },
+    {
+      "id": "ant-code-003",
+      "question": "How does Claude Code maintain safety when executing terminal commands that modify files or install packages?",
+      "type": "single-choice",
+      "options": [
+        "It prompts the user with an interactive confirmation prompt detailing the exact command and changes before execution unless trusted mode is enabled",
+        "It runs all commands in an isolated virtual machine in the cloud",
+        "It silently deletes all failed commands",
+        "It only permits read-only echo commands"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Claude Code features interactive permission prompts showing exact command strings, allowing developers to approve, reject, or modify actions before execution.",
+      "topic": "Permission Models & Safety",
+      "source": "static"
+    },
+    {
+      "id": "ant-code-004",
+      "question": "Which slash command in Claude Code allows you to compact conversation context when the active session becomes large?",
+      "type": "single-choice",
+      "options": [
+        "/compact",
+        "/clear_all_memory",
+        "/reset_hard",
+        "/truncate"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The `/compact` slash command summarizes the current session history, freeing context window space while preserving key findings and objectives.",
+      "topic": "Slash Commands & Session Control",
+      "source": "static"
+    },
+    {
+      "id": "ant-code-005",
+      "question": "How can you run Claude Code in non-interactive / headless mode for CI/CD pipelines and automated script tasks?",
+      "type": "single-choice",
+      "options": [
+        "Using the -p / --print flag or piping input (e.g., `claude -p \"Explain this repo\"`)",
+        "Setting BASH_SILENT=1",
+        "Running inside Docker without a screen",
+        "Passing --no-internet"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Passing `-p` or `--print` allows Claude Code to execute a prompt non-interactively and emit output directly to stdout, ideal for automation and CI/CD.",
+      "topic": "Headless Automation & CI/CD",
+      "source": "static"
+    },
+    {
+      "id": "ant-code-006",
+      "question": "How does Claude Code connect with external Model Context Protocol (MCP) servers?",
+      "type": "single-choice",
+      "options": [
+        "By configuring MCP servers in claude.json / configuration settings, exposing external tools directly into the CLI session",
+        "By recompiling the Claude Code binary from source",
+        "Through a browser Chrome extension only",
+        "Via Bluetooth pairing"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Claude Code integrates with MCP servers configured in user/project configs, letting the agent use custom tools like database connectors, Jira, or cloud CLIs.",
+      "topic": "MCP Integration with Claude Code",
+      "source": "static"
+    },
+    {
+      "id": "ant-code-007",
+      "question": "What is the recommended best practice for writing `CLAUDE.md` files for maximum effectiveness?",
+      "type": "single-choice",
+      "options": [
+        "Keep it concise with exact CLI commands for build/lint/test, code style rules, architecture notes, and key directory structures",
+        "Paste the entire 500-page project specification document",
+        "Write in binary hex format",
+        "Include all npm package node_modules source files"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Effective `CLAUDE.md` files are concise and focused on actionable facts: common commands (build, test, lint), directory layout, conventions, and constraints.",
+      "topic": "CLAUDE.md Best Practices",
+      "source": "static"
+    },
+    {
+      "id": "ant-code-008",
+      "question": "Which built-in file inspection strategy does Claude Code use to navigate massive codebases efficiently without exceeding context limits?",
+      "type": "single-choice",
+      "options": [
+        "Using targeted regex grep searches, file globbing, and line-range reads rather than dumping whole large files into context",
+        "Reading every single file in the repository from top to bottom on startup",
+        "Uploading all files to public Pastebin",
+        "Hashing files with MD5 only"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Claude Code uses targeted search tools (grep, glob, outline, line ranges) to locate and inspect only the exact relevant code sections.",
+      "topic": "Efficient Codebase Navigation",
+      "source": "static"
+    },
+    {
+      "id": "ant-code-009",
+      "question": "How can you view current token usage and estimated cost during an active Claude Code interactive session?",
+      "type": "single-choice",
+      "options": [
+        "/cost slash command",
+        "/invoice",
+        "/billing_statement",
+        "/tokens_check"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Running `/cost` displays detailed metrics on input tokens, output tokens, cached tokens, and approximate cost for the active session.",
+      "topic": "Cost & Usage Monitoring",
+      "source": "static"
+    },
+    {
+      "id": "ant-code-010",
+      "question": "What command in Claude Code initializes a new configuration and checks system requirements in a repository?",
+      "type": "single-choice",
+      "options": [
+        "/init",
+        "/start",
+        "/setup_repo",
+        "/bootstrap"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The `/init` command analyzes the repository, guides the developer through setting up a `CLAUDE.md` configuration file, and verifies project tools.",
+      "topic": "Initialization & Configuration",
+      "source": "static"
+    }
+  ]
+}

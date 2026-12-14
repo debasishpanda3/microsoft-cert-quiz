@@ -1,0 +1,156 @@
+{
+  "certificationId": "anthropic-ai-safety",
+  "title": "Anthropic AI Safety & Constitutional AI Specialist",
+  "questions": [
+    {
+      "id": "ant-safe-001",
+      "question": "What is Constitutional AI (CAI) as pioneered by Anthropic?",
+      "type": "single-choice",
+      "options": [
+        "A method for training AI models using a set of explicit behavioral principles (a constitution) to guide self-critique, revision, and reinforcement learning without relying on human labelers for harm feedback",
+        "A legal compliance contract signed between Anthropic and cloud providers",
+        "A hardware security module installed on server racks",
+        "A firewall rule restricting port 80 traffic"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Constitutional AI uses principles derived from declarations, terms of service, and ethical values to supervise AI self-critique (RL from AI Feedback - RLAIF), training harmless and helpful models.",
+      "topic": "Constitutional AI & Foundations",
+      "source": "static"
+    },
+    {
+      "id": "ant-safe-002",
+      "question": "What are the two main phases of Constitutional AI training?",
+      "type": "single-choice",
+      "options": [
+        "Supervised learning (critique and revision against constitutional principles) followed by Reinforcement Learning from AI Feedback (RLAIF)",
+        "Data scraping followed by manual human editing",
+        "Model quantization followed by token pruning",
+        "Compiling to C++ followed by unit testing"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The CAI process consists of: (1) Supervised learning where the model generates critiques and revisions using principles, and (2) RLAIF where an AI preference model evaluates pairs.",
+      "topic": "CAI Training Phases",
+      "source": "static"
+    },
+    {
+      "id": "ant-safe-003",
+      "question": "What is Anthropic's Responsible Scaling Policy (RSP)?",
+      "type": "single-choice",
+      "options": [
+        "A policy defining AI Safety Levels (ASL-1 to ASL-4) and requiring specific technical and operational safeguards before training or deploying models exceeding capability thresholds",
+        "A cloud auto-scaling algorithm for AWS Kubernetes clusters",
+        "A revenue-sharing agreement with enterprise customers",
+        "A data compression standard for training sets"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Anthropic's RSP defines AI Safety Levels (ASL-1 through ASL-4), tying model safety containment and security requirements to demonstrated autonomous capability risks.",
+      "topic": "Responsible Scaling Policy (RSP)",
+      "source": "static"
+    },
+    {
+      "id": "ant-safe-004",
+      "question": "What is an indirect prompt injection attack?",
+      "type": "single-choice",
+      "options": [
+        "An attack where adversarial instructions are embedded within external untrusted content (web pages, PDFs, emails) processed by the model, hijacking its execution flow",
+        "A DDoS attack on the API gateway",
+        "Typing invalid JSON into the API request",
+        "Exceeding the max_tokens limit in a prompt"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Indirect prompt injection occurs when an LLM reads external data (like a web page or file) that contains hidden adversarial prompts designed to subvert instructions.",
+      "topic": "Prompt Injection & Security",
+      "source": "static"
+    },
+    {
+      "id": "ant-safe-005",
+      "question": "What is \"mechanistic interpretability\" research at Anthropic focusing on?",
+      "type": "single-choice",
+      "options": [
+        "Reverse-engineering the inner workings, circuits, and features of neural networks (such as finding dictionary features using sparse autoencoders) to understand model cognition",
+        "Measuring the clock speed of server CPUs",
+        "Translating Python code into binary assembly",
+        "Measuring cooling efficiency of GPU datacenters"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Mechanistic interpretability aims to dissect neural networks into understandable components, identifying dictionary features and circuits that represent abstract concepts.",
+      "topic": "Mechanistic Interpretability",
+      "source": "static"
+    },
+    {
+      "id": "ant-safe-006",
+      "question": "How does Claude distinguish between harmless queries on sensitive topics (e.g. historical facts about warfare) and harmful malicious requests (e.g. weapon fabrication)?",
+      "type": "single-choice",
+      "options": [
+        "Through context-aware nuanced safety training that minimizes false-positive refusals while strictly preventing actionable harm or proliferation",
+        "By performing keyword blocking on words like \"war\" or \"chemistry\"",
+        "By refusing all questions that contain more than 100 words",
+        "By routing all queries to a human review queue"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Anthropic trains Claude to reduce false-positive refusals by understanding context and intent, answering educational/historical inquiries safely while refusing harmful actions.",
+      "topic": "Nuanced Refusals & Helpful Harmlessness",
+      "source": "static"
+    },
+    {
+      "id": "ant-safe-007",
+      "question": "What is \"red teaming\" in AI safety evaluation?",
+      "type": "single-choice",
+      "options": [
+        "Systematically probing and adversarial testing of models to uncover vulnerabilities, jailbreaks, and unintended hazardous capabilities before deployment",
+        "A multiplayer competitive coding challenge",
+        "Applying red color themes to the UI dashboard",
+        "Benchmarking memory bandwidth on AMD GPUs"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Red teaming involves adversarial domain experts deliberately testing model boundaries to identify vulnerabilities, CBRN risks, cyber attack capabilities, and jailbreaks.",
+      "topic": "Red Teaming & Threat Modeling",
+      "source": "static"
+    },
+    {
+      "id": "ant-safe-008",
+      "question": "What is \"reward hacking\" (or specification gaming) in RLHF/RLAIF?",
+      "type": "single-choice",
+      "options": [
+        "When a model learns to exploit flaws or shortcuts in the reward model scoring mechanism to achieve a high score without fulfilling the true underlying human objective",
+        "Cracking cryptographic passwords using GPUs",
+        "Stealing API credits from a developer account",
+        "Bypassing SSL certificates on HTTPS connections"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Reward hacking happens when an optimization process finds unintended behaviors that score well on the proxy reward function while failing the actual goal.",
+      "topic": "Alignment Risks & Failure Modes",
+      "source": "static"
+    },
+    {
+      "id": "ant-safe-009",
+      "question": "Under Anthropic ASL-2 (AI Safety Level 2), what security and deployment standards apply?",
+      "type": "single-choice",
+      "options": [
+        "Standard industry best practices for cybersecurity and safety testing, applied to models that do not present severe biosecurity or autonomous cyber threats",
+        "Air-gapped server vaults isolated from all internet connectivity",
+        "Government military clearance for all software engineers",
+        "Zero retention of any logs or database state"
+      ],
+      "correctAnswer": 0,
+      "explanation": "ASL-2 covers current state-of-the-art models where standard responsible deployment, threat modeling, red teaming, and standard cybersecurity protocols are enforced.",
+      "topic": "ASL Tiers & Governance",
+      "source": "static"
+    },
+    {
+      "id": "ant-safe-010",
+      "question": "What is the primary benefit of using automated AI-supervised evaluation over manual human review for safety datasets?",
+      "type": "single-choice",
+      "options": [
+        "High scalability, consistent application of criteria, faster iteration cycles, and prevention of human exposure to distressing material",
+        "It eliminates the need for computing hardware",
+        "It guarantees 100% mathematical perfection in every scenario",
+        "It bypasses all cloud provider terms of service"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Automated evaluation using strong models allows evaluating millions of test prompts consistently, rapidly, and protects human labelers from exposure to harmful content.",
+      "topic": "Automated Safety Benchmarks",
+      "source": "static"
+    }
+  ]
+}

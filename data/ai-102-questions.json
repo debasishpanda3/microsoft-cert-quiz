@@ -1,0 +1,156 @@
+{
+  "certificationId": "ai-102",
+  "title": "Designing and Implementing a Microsoft Azure AI Solution",
+  "questions": [
+    {
+      "id": "ai102-001",
+      "question": "How do you secure Azure AI Services endpoints so they are only accessible from within an Azure Virtual Network without exposing public IP addresses?",
+      "type": "single-choice",
+      "options": [
+        "Create an Azure Private Endpoint and disable public network access",
+        "Enable anonymous access on the resource endpoint",
+        "Rotate API subscription keys every hour",
+        "Set CORS headers to allow \"*\""
+      ],
+      "correctAnswer": 0,
+      "explanation": "Azure Private Endpoints assign a private IP from your VNet to the AI Service and allow completely disabling public internet access for maximum security.",
+      "topic": "Security & Networking",
+      "source": "static"
+    },
+    {
+      "id": "ai102-002",
+      "question": "Which Azure AI service enables creating custom conversational bots with intents, entities, and utterances using Conversational Language Understanding (CLU)?",
+      "type": "single-choice",
+      "options": [
+        "Azure AI Language (CLU)",
+        "Azure AI Translator",
+        "Azure AI Custom Vision",
+        "Azure AI Search"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Conversational Language Understanding (CLU) inside Azure AI Language allows building custom natural language models for chatbots with intents and entities.",
+      "topic": "Conversational AI & CLU",
+      "source": "static"
+    },
+    {
+      "id": "ai102-003",
+      "question": "In Azure AI Search, what cognitive skill is used to break long documents into smaller semantic chunks before generating vector embeddings?",
+      "type": "single-choice",
+      "options": [
+        "Split Skill (#Microsoft.Skills.Text.SplitSkill)",
+        "Merge Skill",
+        "KeyPhrase Extraction Skill",
+        "OCR Skill"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The Text SplitSkill (#Microsoft.Skills.Text.SplitSkill) splits text into pages or chunks of specified character/token length for RAG indexing.",
+      "topic": "AI Search & Knowledge Mining",
+      "source": "static"
+    },
+    {
+      "id": "ai102-004",
+      "question": "Which authentication method is recommended to allow Azure App Service to call Azure AI Services without managing or storing API keys in code or config?",
+      "type": "single-choice",
+      "options": [
+        "System-assigned or User-assigned Managed Identity with Cognitive Services User RBAC role",
+        "Hardcoded primary API key in appsettings.json",
+        "Basic authentication with username/password",
+        "Passing bearer tokens generated from personal Microsoft accounts"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Azure Managed Identities allow Azure compute resources to authenticate directly with Entra ID to Azure AI Services with zero key management.",
+      "topic": "Identity & Access Control",
+      "source": "static"
+    },
+    {
+      "id": "ai102-005",
+      "question": "Which Azure AI Document Intelligence model is specifically trained to extract line items, merchant name, tax, and totals from paper and digital receipts?",
+      "type": "single-choice",
+      "options": [
+        "Prebuilt Receipt model (prebuilt-receipt)",
+        "Prebuilt Invoice model (prebuilt-invoice)",
+        "Prebuilt Read model (prebuilt-read)",
+        "Custom Classification model"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The prebuilt-receipt model extracts structured data such as merchant, transaction dates, line items, tip, tax, and total amounts from receipts.",
+      "topic": "Document Intelligence",
+      "source": "static"
+    },
+    {
+      "id": "ai102-006",
+      "question": "When implementing real-time multilingual speech translation, which Azure AI SDK class handles streaming translation across multiple target languages simultaneously?",
+      "type": "single-choice",
+      "options": [
+        "TranslationRecognizer in Microsoft Cognitive Services Speech SDK",
+        "SpeechSynthesizer",
+        "IntentRecognizer",
+        "SpeakerRecognizer"
+      ],
+      "correctAnswer": 0,
+      "explanation": "TranslationRecognizer in the Speech SDK enables real-time audio capture, speech recognition, and instant streaming translation into multiple target languages.",
+      "topic": "Speech & Translation",
+      "source": "static"
+    },
+    {
+      "id": "ai102-007",
+      "question": "In Azure AI Vision, what is the difference between Image Classification and Object Detection?",
+      "type": "single-choice",
+      "options": [
+        "Classification assigns global category labels to the entire image, while Object Detection predicts both labels and exact bounding box coordinates (x, y, w, h)",
+        "Classification only works on black and white images",
+        "Object detection cannot identify multiple items",
+        "Classification is exclusively for video streams"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Image classification categorizes the whole image, whereas Object Detection identifies the location (bounding boxes) and labels of distinct items in an image.",
+      "topic": "Computer Vision Architectures",
+      "source": "static"
+    },
+    {
+      "id": "ai102-008",
+      "question": "Which Azure AI Content Safety feature protects generative AI applications from jailbreaks and adversarial prompt attacks?",
+      "type": "single-choice",
+      "options": [
+        "Prompt Shields (User Prompt & Document Attacks)",
+        "Text Moderation Severity Levels",
+        "Image Blocklist",
+        "Custom Categories"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Prompt Shields in Azure AI Content Safety detect and block user jailbreak attempts and indirect prompt injection attacks embedded in documents.",
+      "topic": "AI Content Safety & Security",
+      "source": "static"
+    },
+    {
+      "id": "ai102-009",
+      "question": "What is Semantic Ranker in Azure AI Search?",
+      "type": "single-choice",
+      "options": [
+        "A deep learning re-ranking model that evaluates the semantic relevance of top BM25 and vector search results to drastically boost precision",
+        "An SQL query optimizer",
+        "A spell checker library",
+        "A database compression engine"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Semantic Ranker uses Microsoft's Turing models to re-rank the top search results based on semantic meaning, producing captions and semantic answers.",
+      "topic": "Azure AI Search & Hybrid RAG",
+      "source": "static"
+    },
+    {
+      "id": "ai102-010",
+      "question": "How do you monitor latency, request volumes, error rates, and custom telemetry in an Azure AI solution?",
+      "type": "single-choice",
+      "options": [
+        "Integrate Azure Monitor Application Insights with diagnostic settings enabled on the AI resources",
+        "Store logs in local text files on developer workstations",
+        "Disable HTTP 200 logs in the Azure portal",
+        "Check email notifications once a month"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Enabling Diagnostic Settings routed to Azure Log Analytics and Application Insights provides enterprise observability, metrics, alerts, and tracing.",
+      "topic": "Monitoring & Observability",
+      "source": "static"
+    }
+  ]
+}

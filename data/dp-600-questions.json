@@ -1,0 +1,156 @@
+{
+  "certificationId": "dp-600",
+  "title": "Implementing Analytics Solutions Using Microsoft Fabric",
+  "questions": [
+    {
+      "id": "dp600-001",
+      "question": "What is the universal, open-standard data storage format used for all tabular data across Microsoft Fabric Lakehouses and Warehouses?",
+      "type": "single-choice",
+      "options": [
+        "Delta Lake (Delta-Parquet format)",
+        "CSV format",
+        "Proprietary Microsoft MDF files",
+        "JSON lines format"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Microsoft Fabric standardizes all data storage on open Delta Lake (Delta-Parquet) tables, providing ACID transactions and interoperability.",
+      "topic": "OneLake & Delta Format",
+      "source": "static"
+    },
+    {
+      "id": "dp600-002",
+      "question": "What is \"OneLake Shortcuts\" in Microsoft Fabric?",
+      "type": "single-choice",
+      "options": [
+        "Virtual pointers that reference external data (ADLS Gen2, AWS S3, Google Cloud Storage) inside OneLake without moving or copying data",
+        "Desktop icons on Windows workstations",
+        "Keyboard shortcuts for VS Code",
+        "Direct HTTP redirects for Power BI URLs"
+      ],
+      "correctAnswer": 0,
+      "explanation": "OneLake Shortcuts unify data across clouds and data lakes by creating zero-copy pointers to external storage accounts.",
+      "topic": "OneLake Architecture",
+      "source": "static"
+    },
+    {
+      "id": "dp600-003",
+      "question": "Which Power BI storage mode connects directly to Delta tables in OneLake delivering sub-second queries with zero data duplication?",
+      "type": "single-choice",
+      "options": [
+        "Direct Lake mode",
+        "Import mode",
+        "DirectQuery mode",
+        "Dual mode"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Direct Lake mode loads Parquet files directly from OneLake into the Power BI VertiPaq engine in memory without requiring scheduled imports or DirectQuery translation.",
+      "topic": "Direct Lake & Semantic Models",
+      "source": "static"
+    },
+    {
+      "id": "dp600-004",
+      "question": "How does Microsoft Fabric Copilot assist data engineers in Fabric Notebooks?",
+      "type": "single-choice",
+      "options": [
+        "Generates PySpark/SQL code, explains complex logic, creates data visualizations, and fixes bugs based on natural language prompts",
+        "Orders hardware servers from vendors",
+        "Encrypts hard drives with BitLocker",
+        "Runs nightly antivirus scans"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Fabric Copilot in Notebooks provides AI-assisted PySpark code generation, data transformation suggestions, and code explanations.",
+      "topic": "Fabric Copilot & Generative AI",
+      "source": "static"
+    },
+    {
+      "id": "dp600-005",
+      "question": "In Microsoft Fabric, what is the key difference between a Lakehouse and a Warehouse?",
+      "type": "single-choice",
+      "options": [
+        "Lakehouses support both structured/unstructured data using Spark and SQL, while Warehouses provide a full T-SQL ACID transactional engine with primary/foreign keys",
+        "Lakehouses only store images, while Warehouses only store text",
+        "Warehouses do not use OneLake",
+        "Lakehouses require Oracle database drivers"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Lakehouses allow polyglot Spark/SQL data engineering with files and tables, whereas Warehouses offer an enterprise T-SQL data warehousing experience with full ACID support.",
+      "topic": "Lakehouse vs Data Warehouse",
+      "source": "static"
+    },
+    {
+      "id": "dp600-006",
+      "question": "What feature in Microsoft Fabric provides end-to-end Git integration and deployment pipelines for CI/CD?",
+      "type": "single-choice",
+      "options": [
+        "Fabric Git Integration (Azure DevOps & GitHub) with Deployment Pipelines (Dev, Test, Prod)",
+        "FTP upload to server",
+        "Emailing zip files to administrators",
+        "Manual copy-pasting of workspace items"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Fabric natively synchronizes workspace items with Git repositories in Azure DevOps or GitHub, enabling source control and multi-stage deployment pipelines.",
+      "topic": "CI/CD & Governance in Fabric",
+      "source": "static"
+    },
+    {
+      "id": "dp600-007",
+      "question": "What optimization process reorganizes Delta Lake files into optimal sizes (e.g. 1 GB) and optimizes data layout for fast scanning in Fabric?",
+      "type": "single-choice",
+      "options": [
+        "OPTIMIZE and V-Order",
+        "TRUNCATE TABLE",
+        "DROP DATABASE",
+        "DBCC CHECKDB"
+      ],
+      "correctAnswer": 0,
+      "explanation": "V-Order applies write-time optimizations to Parquet files for sub-second read performance in Power BI VertiPaq and Spark.",
+      "topic": "Performance Optimization & V-Order",
+      "source": "static"
+    },
+    {
+      "id": "dp600-008",
+      "question": "Which tool within Microsoft Fabric is designed for low-code/no-code visual ETL data transformation pipelines?",
+      "type": "single-choice",
+      "options": [
+        "Data Factory Dataflows Gen2 and Data Pipelines",
+        "Notepad++",
+        "PowerPoint",
+        "Command Prompt (cmd.exe)"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Dataflows Gen2 (Power Query) and Data Pipelines in Fabric Data Factory provide visual drag-and-drop data ingestion and orchestration.",
+      "topic": "Data Factory in Fabric",
+      "source": "static"
+    },
+    {
+      "id": "dp600-009",
+      "question": "What is the role of Medallion Architecture (Bronze, Silver, Gold) in Fabric Lakehouses?",
+      "type": "single-choice",
+      "options": [
+        "Structuring data into Bronze (raw ingestion), Silver (cleaned & enriched), and Gold (curated star schema for reporting) tiers to maximize data quality",
+        "Awarding Olympic medals to top queries",
+        "Categorizing Fabric licenses by cost",
+        "Setting password complexity rules"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The Medallion pattern incrementally refines data quality from raw landing (Bronze) to cleansed conformant tables (Silver) to business-ready aggregates (Gold).",
+      "topic": "Medallion Architecture",
+      "source": "static"
+    },
+    {
+      "id": "dp600-010",
+      "question": "How is capacity and compute allocated in Microsoft Fabric?",
+      "type": "single-choice",
+      "options": [
+        "Through Fabric Capacities (F SKUs like F64, F128) that provide a shared pool of Capacity Units (CUs) across all Fabric workloads with burstable scaling and smoothing",
+        "Per individual CPU core on physical servers",
+        "By counting number of mouse clicks in Power BI",
+        "By purchasing separate licenses for each SQL query"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Fabric Capacities (F SKUs) pool Capacity Units across all workloads (Spark, SQL, Data Factory, Power BI), using automatic smoothing to handle bursty spikes.",
+      "topic": "Capacity Planning & Governance",
+      "source": "static"
+    }
+  ]
+}
