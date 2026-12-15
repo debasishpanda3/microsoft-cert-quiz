@@ -1,5 +1,16 @@
 'use client';
 
+/**
+ * components/layout/header.tsx
+ *
+ * Sticky top navigation bar (Netflix-style black gradient + red logo mark).
+ * Layout, left to right:
+ *   Logo → [ search form  |  nav: Exams dropdown, Cheatsheets, AI Tutor, Skills Wall, Dev KT,
+ *           search icon, Sign In / account link ]
+ * The search form replaces the nav while open. Some links are hidden on small
+ * screens (hidden sm:/md:/lg:block) to keep the bar uncluttered on mobile.
+ * Also mounts the global <LoginModal />.
+ */
 import Link from 'next/link';
 import { useState, useRef, useEffect, memo, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
@@ -8,6 +19,8 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
 import { LoginModal } from '@/components/auth/LoginModal';
+import { replayIntro } from '@/components/home/IntroSplash';
+import { V1_URL } from '@/lib/site-config';
 
 interface NavItem {
   label: string;
@@ -21,6 +34,7 @@ interface DropdownGroup {
   items: NavItem[];
 }
 
+// Contents of the "Exams" dropdown; `dot` is the vendor colour bullet, `badge` the vendor tag
 const examsMenu: DropdownGroup = {
   label: 'Exams',
   items: [
@@ -39,10 +53,12 @@ const examsMenu: DropdownGroup = {
   ],
 };
 
+// Click-to-open dropdown menu; closes on outside click or when an item is chosen
 const Dropdown = memo(function Dropdown({ group }: { group: DropdownGroup }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
+  // Close the panel when the user clicks anywhere outside it
   useEffect(() => {
     function outside(e: MouseEvent) {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
@@ -63,8 +79,9 @@ const Dropdown = memo(function Dropdown({ group }: { group: DropdownGroup }) {
         />
       </button>
 
+      {/* Floating panel: blue→cyan accent strip on top, scrollable list of items below */}
       {open && (
-        <div className="absolute right-0 sm:left-0 sm:right-auto top-full z-50 mt-2.5 w-64 overflow-hidden rounded-xl border border-slate-800 bg-[#090e1c] shadow-2xl shadow-black/80 animate-in fade-in duration-150">
+        <div className="absolute right-0 sm:left-0 sm:right-auto top-full z-50 mt-2.5 w-64 overflow-hidden rounded-xl border border-slate-800 bg-nf-surface shadow-2xl shadow-black/80 animate-in fade-in duration-150">
           <div className="h-0.5 w-full bg-gradient-to-r from-blue-500 via-sky-400 to-cyan-500" />
           <div className="py-1.5 max-h-[380px] overflow-y-auto divide-y divide-slate-800/40">
             {group.items.map((item) => (
@@ -99,6 +116,7 @@ export function Header() {
   const [searchQuery, setSearchQuery] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
 
+  // Focus the input when search opens; clear the query when it closes
   useEffect(() => {
     if (searchOpen) {
       setTimeout(() => searchInputRef.current?.focus(), 50);
@@ -107,6 +125,7 @@ export function Header() {
     }
   }, [searchOpen]);
 
+  // Navigate to /search?q=… (minimum 2 characters)
   const handleSearchSubmit = useCallback(
     (e: React.FormEvent) => {
       e.preventDefault();
@@ -120,19 +139,27 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#060913]/90 backdrop-blur-xl">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 shrink-0" onClick={() => setSearchOpen(false)}>
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600 text-white shadow-md shadow-blue-600/30">
+      {/* z-40 keeps the bar above page content; backdrop blur shows through the gradient */}
+      <header className="sticky top-0 z-40 w-full bg-gradient-to-b from-black via-black/90 to-black/60 backdrop-blur-md">
+        <div className="flex h-14 items-center justify-between px-[4%]">
+          {/* Logo — also replays the cinematic intro on the homepage */}
+          <Link
+            href="/"
+            className="flex items-center gap-2 shrink-0"
+            onClick={() => {
+              setSearchOpen(false);
+              replayIntro();
+            }}
+          >
+            <div className="flex h-7 w-7 items-center justify-center rounded bg-brand text-white">
               <Zap className="h-4 w-4" />
             </div>
-            <span className="text-base font-bold tracking-tight text-white">
-              CertQuiz<span className="text-blue-500">.ai</span>
+            <span className="text-lg font-black tracking-tight text-white">
+              CertQuiz<span className="text-brand">.ai</span>
             </span>
           </Link>
 
-          {/* Search slide-in or Navigation */}
+          {/* Search form (when open) or main navigation */}
           {searchOpen ? (
             <form onSubmit={handleSearchSubmit} className="mx-4 flex flex-1 items-center gap-2 max-w-md">
               <div className="relative flex-1">
@@ -143,7 +170,7 @@ export function Header() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search 48+ certs, topics, keywords..."
-                  className="w-full rounded-lg border border-blue-500/40 bg-[#090e1c] py-1.5 pl-9 pr-4 text-xs text-slate-100 placeholder:text-slate-500 outline-none"
+                  className="w-full rounded-lg border border-blue-500/40 bg-nf-surface py-1.5 pl-9 pr-4 text-xs text-slate-100 placeholder:text-slate-500 outline-none"
                 />
               </div>
               <button
@@ -164,6 +191,7 @@ export function Header() {
             <nav className="flex items-center gap-4 sm:gap-6">
               <Dropdown group={examsMenu} />
 
+              {/* Cheatsheets — hidden below sm */}
               <Link
                 href="/learn"
                 className="text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-colors hidden sm:block"
@@ -171,6 +199,15 @@ export function Header() {
                 Cheatsheets
               </Link>
 
+              {/* Inspire — founder quotes, IBM history and tech news feed */}
+              <Link
+                href="/inspire"
+                className="text-xs sm:text-sm font-semibold text-warn hover:text-amber-300 transition-colors"
+              >
+                Inspire
+              </Link>
+
+              {/* AI Tutor — always visible, highlighted in sky blue */}
               <Link
                 href="/chat"
                 className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-sky-400 hover:text-sky-300 transition-colors"
@@ -179,6 +216,7 @@ export function Header() {
                 <span>AI Tutor</span>
               </Link>
 
+              {/* Skills Wall — hidden below md */}
               <Link
                 href="/profile"
                 className="text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-colors hidden md:block"
@@ -186,6 +224,7 @@ export function Header() {
                 Skills Wall
               </Link>
 
+              {/* Developer knowledge-transfer docs — hidden below lg */}
               <Link
                 href="/kt"
                 className="text-xs sm:text-sm font-medium text-slate-400 hover:text-emerald-400 transition-colors hidden lg:block"
@@ -193,10 +232,21 @@ export function Header() {
                 Dev KT
               </Link>
 
+              {/* Switch to the frozen v1 deployment — only shown when NEXT_PUBLIC_V1_URL is set */}
+              {V1_URL && (
+                <a
+                  href={V1_URL}
+                  title="Open the original v1 UI"
+                  className="hidden md:block rounded-md border border-slate-700 px-2 py-1 text-[11px] font-semibold text-slate-300 hover:border-amber-400 hover:text-amber-300 transition-colors"
+                >
+                  v1 UI
+                </a>
+              )}
+
               {/* Search Toggle Icon */}
               <button
                 onClick={() => setSearchOpen(true)}
-                className="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-800 bg-[#090e1c] text-slate-400 hover:text-white hover:border-slate-700 transition-colors"
+                className="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-800 bg-nf-surface text-slate-400 hover:text-white hover:border-slate-700 transition-colors"
                 aria-label="Search"
               >
                 <Search className="h-3.5 w-3.5" />

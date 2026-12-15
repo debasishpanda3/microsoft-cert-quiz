@@ -1,5 +1,11 @@
 'use client';
 
+/**
+ * app/results/page.tsx
+ *
+ * Results dashboard (/results). Page header, summary stat cards, pass-rate bar,
+ * per-certification breakdown cards (stats, sparkline, topic breakdown) and recent attempts list.
+ */
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
@@ -14,16 +20,9 @@ import { formatTime } from '@/lib/utils';
 
 const CERT_LABELS: Record<string, { label: string; color: string; quizHref: string }> = {
   'az-900': { label: 'AZ-900', color: 'blue', quizHref: '/quiz' },
-  'ab-900': { label: 'AB-900', color: 'purple', quizHref: '/ab-900-quiz' },
-  'az-102': { label: 'AZ-102', color: 'teal', quizHref: '/az-102-quiz' },
-  'az-204': { label: 'AZ-204', color: 'orange', quizHref: '/az-204-quiz' },
-};
-
-const CERT_BADGE: Record<string, string> = {
-  blue:   'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300',
-  purple: 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300',
-  teal:   'bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300',
-  orange: 'bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300',
+  'ab-900': { label: 'AB-900', color: 'purple', quizHref: '/exam/ab-900' },
+  'az-102': { label: 'AZ-102', color: 'teal', quizHref: '/exam/az-102' },
+  'az-204': { label: 'AZ-204', color: 'orange', quizHref: '/exam/az-204' },
 };
 
 function certLabel(certId: string) {
@@ -31,17 +30,17 @@ function certLabel(certId: string) {
 }
 
 function scoreColor(score: number) {
-  if (score >= 80) return 'text-green-600 dark:text-green-400';
-  if (score >= 70) return 'text-blue-600 dark:text-blue-400';
-  if (score >= 50) return 'text-orange-500 dark:text-orange-400';
-  return 'text-red-500 dark:text-red-400';
+  if (score >= 80) return 'text-emerald-400';
+  if (score >= 70) return 'text-sky-400';
+  if (score >= 50) return 'text-amber-400';
+  return 'text-brand-hover';
 }
 
 function scoreBg(score: number) {
-  if (score >= 80) return 'bg-green-500';
-  if (score >= 70) return 'bg-blue-500';
-  if (score >= 50) return 'bg-orange-400';
-  return 'bg-red-500';
+  if (score >= 80) return 'bg-emerald-500';
+  if (score >= 70) return 'bg-sky-500';
+  if (score >= 50) return 'bg-amber-500';
+  return 'bg-brand';
 }
 
 // tiny inline SVG sparkline (no dep)
@@ -64,7 +63,7 @@ function Sparkline({ values, width = 120, height = 36 }: { values: number[]; wid
         strokeWidth="2"
         strokeLinejoin="round"
         strokeLinecap="round"
-        className="text-blue-500 dark:text-blue-400"
+        className="text-brand"
       />
       {values.map((v, i) => {
         const x = (i / (values.length - 1)) * width;
@@ -75,7 +74,7 @@ function Sparkline({ values, width = 120, height = 36 }: { values: number[]; wid
             cx={x.toFixed(1)}
             cy={y.toFixed(1)}
             r="3"
-            className="fill-blue-500 dark:fill-blue-400"
+            className="fill-brand"
           />
         );
       })}
@@ -103,47 +102,47 @@ function CertCard({ certId, results }: { certId: string; results: QuizResult[] }
   });
 
   return (
-    <div className="rounded-xl border dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm overflow-hidden">
+    <div className="nf-card overflow-hidden rounded-md bg-nf-surface ring-1 ring-white/10">
       {/* header */}
-      <div className="flex items-center justify-between px-5 py-4 border-b dark:border-gray-700">
+      <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
         <div className="flex items-center gap-3">
-          <span className={`rounded-full px-3 py-1 text-xs font-bold ${CERT_BADGE[info.color]}`}>
+          <span className="rounded-sm bg-brand px-2.5 py-1 text-xs font-black tracking-wider text-white">
             {info.label}
           </span>
-          <span className="text-sm text-gray-500 dark:text-gray-400">{results.length} attempt{results.length !== 1 ? 's' : ''}</span>
+          <span className="text-sm text-slate-400">{results.length} attempt{results.length !== 1 ? 's' : ''}</span>
         </div>
         {trend !== null && (
-          <span className={`text-xs font-semibold ${trend > 0 ? 'text-green-600 dark:text-green-400' : trend < 0 ? 'text-red-500 dark:text-red-400' : 'text-gray-500 dark:text-gray-400'}`}>
+          <span className={`text-xs font-bold ${trend > 0 ? 'text-emerald-400' : trend < 0 ? 'text-brand-hover' : 'text-slate-400'}`}>
             {trend > 0 ? `↑ +${trend}%` : trend < 0 ? `↓ ${trend}%` : '→ 0%'} vs prev
           </span>
         )}
       </div>
 
       {/* stats row */}
-      <div className="grid grid-cols-3 divide-x dark:divide-gray-700 border-b dark:border-gray-700">
+      <div className="grid grid-cols-3 divide-x divide-white/10 border-b border-white/10">
         {[
           { label: 'Best', value: `${best}%` },
           { label: 'Avg', value: `${avg}%` },
           { label: 'Latest', value: `${latest.score}%` },
         ].map(({ label, value }) => (
           <div key={label} className="py-4 text-center">
-            <div className={`text-xl font-bold ${scoreColor(parseInt(value))}`}>{value}</div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">{label}</div>
+            <div className={`text-xl font-black ${scoreColor(parseInt(value))}`}>{value}</div>
+            <div className="text-xs text-slate-400">{label}</div>
           </div>
         ))}
       </div>
 
       {/* sparkline */}
       {scores.length >= 2 && (
-        <div className="px-5 py-3 border-b dark:border-gray-700 flex items-center justify-between gap-4">
-          <span className="text-xs text-gray-500 dark:text-gray-400">Score trend</span>
+        <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3">
+          <span className="text-xs text-slate-400">Score trend</span>
           <Sparkline values={[...scores].reverse()} />
         </div>
       )}
 
       {/* topic breakdown */}
       <div className="px-5 py-4">
-        <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+        <div className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-400">
           Topic accuracy (latest attempt)
         </div>
         <div className="space-y-2">
@@ -152,10 +151,10 @@ function CertCard({ certId, results }: { certId: string; results: QuizResult[] }
             return (
               <div key={topic}>
                 <div className="mb-1 flex items-center justify-between text-xs">
-                  <span className="text-gray-700 dark:text-gray-300 truncate max-w-[70%]">{topic}</span>
-                  <span className={`font-semibold ${scoreColor(pct)}`}>{correct}/{total}</span>
+                  <span className="max-w-[70%] truncate text-slate-300">{topic}</span>
+                  <span className={`font-bold ${scoreColor(pct)}`}>{correct}/{total}</span>
                 </div>
-                <div className="h-1.5 w-full rounded-full bg-gray-100 dark:bg-gray-700">
+                <div className="h-1.5 w-full rounded-full bg-white/10">
                   <div
                     className={`h-full rounded-full transition-all ${scoreBg(pct)}`}
                     style={{ width: `${pct}%` }}
@@ -168,16 +167,16 @@ function CertCard({ certId, results }: { certId: string; results: QuizResult[] }
       </div>
 
       {/* footer */}
-      <div className="px-5 pb-4 flex gap-2">
+      <div className="flex gap-2 px-5 pb-4">
         <Link
           href={info.quizHref}
-          className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg bg-blue-600 dark:bg-blue-700 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 dark:hover:bg-blue-600"
+          className="inline-flex flex-1 items-center justify-center gap-1 rounded bg-white px-3 py-2 text-sm font-bold text-black transition hover:bg-white/75"
         >
           <Zap className="h-3.5 w-3.5" /> Retake
         </Link>
         <Link
           href={`/results/${latest.id}`}
-          className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg border dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors hover:bg-gray-50 dark:hover:bg-gray-700"
+          className="inline-flex flex-1 items-center justify-center gap-1 rounded bg-slate-500/40 px-3 py-2 text-sm font-bold text-white transition hover:bg-slate-500/25"
         >
           View Details <ChevronRight className="h-3.5 w-3.5" />
         </Link>
@@ -202,10 +201,10 @@ export default function ResultsPage() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center">
+      <div className="flex min-h-[60vh] items-center justify-center bg-nf-bg">
         <div className="text-center">
-          <div className="mb-4 h-12 w-12 animate-spin rounded-full border-4 border-blue-600 border-t-transparent mx-auto" />
-          <p className="text-gray-600 dark:text-gray-400">Loading dashboard…</p>
+          <div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-brand border-t-transparent" />
+          <p className="text-slate-400">Loading dashboard…</p>
         </div>
       </div>
     );
@@ -213,16 +212,16 @@ export default function ResultsPage() {
 
   if (results.length === 0) {
     return (
-      <div className="container mx-auto px-4 py-12">
-        <div className="mx-auto max-w-lg rounded-xl border dark:border-gray-700 bg-white dark:bg-gray-800 p-12 text-center shadow-sm">
-          <BarChart2 className="mx-auto mb-4 h-16 w-16 text-gray-300 dark:text-gray-600" />
-          <h2 className="mb-2 text-xl font-semibold text-gray-900 dark:text-gray-100">No Results Yet</h2>
-          <p className="mb-6 text-gray-600 dark:text-gray-400">
+      <div className="min-h-[70vh] bg-nf-bg px-[4%] py-12">
+        <div className="animate-fade-up mx-auto max-w-lg rounded-md bg-nf-surface p-12 text-center ring-1 ring-white/10">
+          <BarChart2 className="mx-auto mb-4 h-16 w-16 text-slate-600" />
+          <h2 className="mb-2 text-2xl font-black text-white">No Results Yet</h2>
+          <p className="mb-6 text-slate-400">
             Complete a practice quiz to see your performance dashboard.
           </p>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 font-medium text-white transition-colors hover:bg-blue-700"
+            className="inline-flex items-center gap-2 rounded bg-brand px-6 py-3 font-bold text-white transition hover:bg-brand-hover"
           >
             <BookOpen className="h-4 w-4" /> Choose a Quiz
           </Link>
@@ -259,23 +258,23 @@ export default function ResultsPage() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-10">
+    <div className="min-h-screen bg-nf-bg px-[4%] py-10">
       <div className="mx-auto max-w-5xl">
 
         {/* ── Page header ── */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="animate-fade-up mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Results Dashboard</h1>
-            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+            <h1 className="display-heading text-3xl font-black text-white sm:text-4xl">Results Dashboard</h1>
+            <p className="mt-1 text-sm text-slate-400">
               Your practice history across all certifications
             </p>
           </div>
           <button
             onClick={handleClear}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
+            className={`inline-flex items-center gap-2 rounded px-4 py-2 text-sm font-bold transition ${
               confirmClear
-                ? 'bg-red-600 text-white hover:bg-red-700'
-                : 'border dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
+                ? 'bg-brand text-white hover:bg-brand-hover'
+                : 'bg-slate-500/40 text-white hover:bg-slate-500/25'
             }`}
           >
             <Trash2 className="h-4 w-4" />
@@ -284,37 +283,41 @@ export default function ResultsPage() {
         </div>
 
         {/* ── Summary stat cards ── */}
-        <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {[
             { icon: <Target className="h-5 w-5" />, label: 'Total Attempts', value: String(totalAttempts) },
             { icon: <Award className="h-5 w-5" />, label: 'Passed (≥70%)', value: String(passedCount) },
             { icon: <TrendingUp className="h-5 w-5" />, label: 'Avg Score', value: `${avgScore}%` },
             { icon: <BarChart2 className="h-5 w-5" />, label: 'Best Score', value: `${bestScore}%` },
             { icon: <Clock className="h-5 w-5" />, label: 'Total Time', value: formatTime(totalTime) },
-          ].map(({ icon, label, value }) => (
-            <div key={label} className="rounded-xl border dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
-              <div className="mb-2 flex items-center gap-2 text-gray-500 dark:text-gray-400">
-                {icon}
+          ].map(({ icon, label, value }, i) => (
+            <div
+              key={label}
+              style={{ animationDelay: `${0.05 + i * 0.06}s` }}
+              className="animate-fade-up rounded-md bg-nf-surface p-5 ring-1 ring-white/10"
+            >
+              <div className="mb-2 flex items-center gap-2 text-slate-400">
+                <span className="text-brand">{icon}</span>
                 <span className="text-xs font-medium">{label}</span>
               </div>
-              <div className="text-2xl font-bold text-gray-900 dark:text-gray-100">{value}</div>
+              <div className="text-2xl font-black text-white">{value}</div>
             </div>
           ))}
         </div>
 
         {/* pass rate bar */}
-        <div className="mb-8 rounded-xl border dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
+        <div className="mb-8 rounded-md bg-nf-surface p-5 ring-1 ring-white/10">
           <div className="mb-2 flex items-center justify-between text-sm">
-            <span className="font-medium text-gray-700 dark:text-gray-300">Pass rate</span>
-            <span className="text-gray-500 dark:text-gray-400">{passedCount} / {totalAttempts} passed (≥70%)</span>
+            <span className="font-bold text-white">Pass rate</span>
+            <span className="text-slate-400">{passedCount} / {totalAttempts} passed (≥70%)</span>
           </div>
-          <div className="h-3 w-full rounded-full bg-gray-100 dark:bg-gray-700 overflow-hidden">
+          <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
             <div
-              className="h-full rounded-full bg-green-500 transition-all"
+              className="h-full rounded-full bg-brand transition-all duration-700"
               style={{ width: `${Math.round((passedCount / totalAttempts) * 100)}%` }}
             />
           </div>
-          <div className="mt-1.5 text-right text-xs text-gray-400 dark:text-gray-500">
+          <div className="mt-1.5 text-right text-xs text-slate-500">
             {Math.round((passedCount / totalAttempts) * 100)}%
           </div>
         </div>
@@ -322,7 +325,7 @@ export default function ResultsPage() {
         {/* ── Per-cert breakdown ── */}
         {Object.keys(byCert).length > 0 && (
           <div className="mb-10">
-            <h2 className="mb-4 text-lg font-bold text-gray-900 dark:text-gray-100">By Certification</h2>
+            <h2 className="mb-4 text-xl font-bold text-white">By Certification</h2>
             <div className="grid gap-5 md:grid-cols-2">
               {Object.entries(byCert).map(([certId, certResults]) => (
                 <CertCard key={certId} certId={certId} results={certResults} />
@@ -331,13 +334,13 @@ export default function ResultsPage() {
           </div>
         )}
 
-        {/* ── Recent attempts table ── */}
-        <div className="rounded-xl border dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm overflow-hidden">
-          <div className="flex items-center justify-between px-5 py-4 border-b dark:border-gray-700">
-            <h2 className="font-bold text-gray-900 dark:text-gray-100">Recent Attempts</h2>
-            <span className="text-xs text-gray-500 dark:text-gray-400">Showing last {recent.length}</span>
+        {/* ── Recent attempts ── */}
+        <div className="overflow-hidden rounded-md bg-nf-surface ring-1 ring-white/10">
+          <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+            <h2 className="font-bold text-white">Recent Attempts</h2>
+            <span className="text-xs text-slate-400">Showing last {recent.length}</span>
           </div>
-          <div className="divide-y dark:divide-gray-700">
+          <div className="divide-y divide-white/10">
             {recent.map((result) => {
               const info = certLabel(result.certificationId);
               const passed = result.score >= 70;
@@ -346,27 +349,27 @@ export default function ResultsPage() {
                 <Link
                   key={result.id}
                   href={`/results/${result.id}`}
-                  className="flex items-center gap-4 px-5 py-4 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+                  className="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-white/5"
                 >
                   {/* score circle */}
-                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white ${scoreBg(result.score)}`}>
+                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-sm font-black text-white ${scoreBg(result.score)}`}>
                     {result.score}%
                   </div>
 
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${CERT_BADGE[info.color]}`}>
+                      <span className="rounded-sm bg-white/10 px-2 py-0.5 text-xs font-bold text-white">
                         {info.label}
                       </span>
-                      <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+                      <span className={`rounded-sm px-2 py-0.5 text-xs font-bold ${
                         passed
-                          ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400'
-                          : 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400'
+                          ? 'bg-emerald-500/20 text-emerald-300'
+                          : 'bg-brand/25 text-brand-hover'
                       }`}>
                         {passed ? 'Passed' : 'Failed'}
                       </span>
                     </div>
-                    <div className="mt-1 flex flex-wrap gap-3 text-xs text-gray-500 dark:text-gray-400">
+                    <div className="mt-1 flex flex-wrap gap-3 text-xs text-slate-400">
                       <span className="flex items-center gap-1">
                         <Calendar className="h-3 w-3" />
                         {date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
@@ -382,7 +385,7 @@ export default function ResultsPage() {
                     </div>
                   </div>
 
-                  <ChevronRight className="h-4 w-4 shrink-0 text-gray-400 dark:text-gray-500" />
+                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-500" />
                 </Link>
               );
             })}
@@ -393,7 +396,7 @@ export default function ResultsPage() {
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 dark:bg-blue-700 px-6 py-3 font-medium text-white transition-colors hover:bg-blue-700 dark:hover:bg-blue-600"
+            className="inline-flex items-center gap-2 rounded bg-white px-6 py-3 font-bold text-black transition hover:bg-white/75"
           >
             <BookOpen className="h-4 w-4" /> Choose a Quiz
           </Link>

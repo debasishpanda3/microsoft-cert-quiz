@@ -1,5 +1,11 @@
 'use client';
 
+/**
+ * components/auth/LoginModal.tsx
+ *
+ * Sign-in modal. Layers top to bottom: ambient glow, close button, header, value perks,
+ * one-click login, and an email/name form login.
+ */
 import React, { useState, useCallback } from 'react';
 import { X, Sparkles, CheckCircle2, ShieldCheck, Mail, ArrowRight, User } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
@@ -38,7 +44,7 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
       <div
-        className="relative w-full max-w-md overflow-hidden rounded-2xl border border-blue-500/30 bg-[#090e1c] p-6 sm:p-8 shadow-2xl shadow-blue-950/50"
+        className="relative w-full max-w-md overflow-hidden rounded-2xl border border-blue-500/30 bg-nf-surface p-6 sm:p-8 shadow-2xl shadow-blue-950/50"
         role="dialog"
         aria-modal="true"
       >
@@ -97,7 +103,7 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
 
         <div className="relative flex items-center justify-center my-4">
           <div className="border-t border-slate-800 w-full" />
-          <span className="bg-[#090e1c] px-3 text-[11px] uppercase tracking-wider text-slate-500 shrink-0">
+          <span className="bg-nf-surface px-3 text-[11px] uppercase tracking-wider text-slate-500 shrink-0">
             Or sign in with email
           </span>
           <div className="border-t border-slate-800 w-full" />

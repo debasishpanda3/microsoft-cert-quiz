@@ -1854,8 +1854,15 @@ console.log(`Writing ${anthropicExams.length} Anthropic exams + ${azureAiExams.l
 
 const allNewExams = [...anthropicExams, ...azureAiExams];
 
+// Output layout: data/{vendor}/{foundational|professional}/{certificationId}-questions.json
+const FOUNDATIONAL_IDS = new Set(['anthropic-prompt-eng', 'anthropic-claude-api', 'ai-900']);
+
 for (const exam of allNewExams) {
-  const filePath = path.join(dataDir, `${exam.certificationId}-questions.json`);
+  const vendor = exam.certificationId.startsWith('anthropic-') ? 'anthropic' : 'microsoft';
+  const level = FOUNDATIONAL_IDS.has(exam.certificationId) ? 'foundational' : 'professional';
+  const outDir = path.join(dataDir, vendor, level);
+  fs.mkdirSync(outDir, { recursive: true });
+  const filePath = path.join(outDir, `${exam.certificationId}-questions.json`);
   fs.writeFileSync(filePath, JSON.stringify(exam, null, 2), 'utf-8');
   console.log(`✔ Saved ${exam.certificationId} (${exam.questions.length} questions)`);
 }

@@ -1,11 +1,22 @@
 'use client';
 
+/**
+ * components/skills/SkillsWall.tsx
+ *
+ * Skills wall with two views, switched by a Skills / People toggle at the top:
+ *   Skills  - header with stats bar, category tabs plus search input, then a grid of skill
+ *             cards (progress bar, description, competency chips, footer actions).
+ *             Skill data is defined here.
+ *   People  - searchable directory of employees by skill, experience and availability
+ *             with Slack contact (components/skills/PeopleDirectory.tsx, dummy data).
+ */
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
+import { PeopleDirectory } from './PeopleDirectory';
 import {
   Sparkles, Award, CheckCircle, Zap, Shield, BookOpen,
   ArrowRight, Search, Layers, Bot, Cpu, Terminal, Database,
-  GitBranch, Lock, Server, BarChart3, Code2
+  GitBranch, Lock, Server, BarChart3, Code2, Users
 } from 'lucide-react';
 
 export interface SkillItem {
@@ -252,12 +263,13 @@ export const SKILLS_LIST: SkillItem[] = [
     description: 'CodeQL semantic code scanning, secret scanning with push protection, Dependabot alerts, GitHub Actions CI/CD workflows, and GitHub Copilot.',
     competencies: ['CodeQL Semantic Scanning', 'Secret Scanning & Push Protection', 'Dependabot Automated Updates', 'GitHub Actions Secure Workflows', 'GitHub Copilot Enterprise'],
     certAlignment: 'GH-300 / GH-600 / GH-900',
-    quizHref: '/gh-600-quiz',
+    quizHref: '/exam/gh-600',
     learnHref: '/learn?tab=gh-600',
   },
 ];
 
 export function SkillsWall() {
+  const [view, setView] = useState<'skills' | 'people'>('skills');
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -277,8 +289,29 @@ export function SkillsWall() {
 
   return (
     <div className="w-full">
+      {/* ── View toggle: Skills grid / People directory ── */}
+      <div className="mb-4 inline-flex rounded-lg border border-nf-line bg-nf-bg p-1" role="tablist" aria-label="Skills wall view">
+        {([['skills', 'Skills', Sparkles], ['people', 'People', Users]] as const).map(([id, label, Icon]) => (
+          <button
+            key={id}
+            role="tab"
+            aria-selected={view === id}
+            onClick={() => setView(id)}
+            className={`flex items-center gap-1.5 rounded-md px-4 py-1.5 text-xs font-bold transition-colors ${
+              view === id ? 'bg-ibm text-white' : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            <Icon className="h-3.5 w-3.5" /> {label}
+          </button>
+        ))}
+      </div>
+
+      {view === 'people' ? (
+        <PeopleDirectory />
+      ) : (
+      <>
       {/* ── Skills Wall Header & Stats Bar ── */}
-      <div className="mb-6 rounded-2xl border border-blue-500/25 bg-[#090e1c] p-6 shadow-xl shadow-blue-950/30">
+      <div className="mb-6 rounded-2xl border border-blue-500/25 bg-nf-surface p-6 shadow-xl shadow-blue-950/30">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sky-400 mb-1">
@@ -294,15 +327,15 @@ export function SkillsWall() {
 
           {/* Quick Metrics */}
           <div className="flex flex-wrap items-center gap-4 text-center">
-            <div className="rounded-xl border border-slate-800 bg-[#060913] px-4 py-2">
+            <div className="rounded-xl border border-slate-800 bg-nf-bg px-4 py-2">
               <div className="text-xl font-black text-blue-400">15+</div>
               <div className="text-[11px] text-slate-400">Core Skills</div>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-[#060913] px-4 py-2">
+            <div className="rounded-xl border border-slate-800 bg-nf-bg px-4 py-2">
               <div className="text-xl font-black text-sky-400">95%</div>
               <div className="text-[11px] text-slate-400">Avg Mastery</div>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-[#060913] px-4 py-2">
+            <div className="rounded-xl border border-slate-800 bg-nf-bg px-4 py-2">
               <div className="text-xl font-black text-emerald-400">38</div>
               <div className="text-[11px] text-slate-400">Exams Covered</div>
             </div>
@@ -320,7 +353,7 @@ export function SkillsWall() {
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   activeCategory === cat
                     ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
-                    : 'border border-slate-800 bg-[#060913] text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                    : 'border border-slate-800 bg-nf-bg text-slate-400 hover:border-slate-700 hover:text-slate-200'
                 }`}
               >
                 {cat}
@@ -336,7 +369,7 @@ export function SkillsWall() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search skills, tools, specs..."
-              className="w-full rounded-lg border border-slate-800 bg-[#060913] py-1.5 pl-8 pr-3 text-xs text-slate-200 placeholder:text-slate-500 outline-none focus:border-blue-500"
+              className="w-full rounded-lg border border-slate-800 bg-nf-bg py-1.5 pl-8 pr-3 text-xs text-slate-200 placeholder:text-slate-500 outline-none focus:border-blue-500"
             />
           </div>
         </div>
@@ -347,7 +380,7 @@ export function SkillsWall() {
         {filteredSkills.map((skill) => (
           <div
             key={skill.id}
-            className="group relative flex flex-col justify-between rounded-xl border border-slate-800/90 bg-[#080d1a] p-5 transition-all duration-200 hover:border-blue-500/50 hover:bg-[#0a1122] hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-950/40"
+            className="group relative flex flex-col justify-between rounded-xl border border-slate-800/90 bg-nf-surface p-5 transition-all duration-200 hover:border-blue-500/50 hover:bg-nf-elevated hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-950/40"
           >
             {/* Top Bar Line */}
             <div className="absolute left-0 right-0 top-0 h-[2px] rounded-t-xl bg-gradient-to-r from-blue-500/60 via-sky-400/40 to-transparent" />
@@ -390,7 +423,7 @@ export function SkillsWall() {
                 {skill.competencies.map((comp) => (
                   <span
                     key={comp}
-                    className="rounded-md border border-slate-800 bg-[#060913] px-2 py-0.5 text-[10px] font-medium text-slate-400"
+                    className="rounded-md border border-slate-800 bg-nf-bg px-2 py-0.5 text-[10px] font-medium text-slate-400"
                   >
                     {comp}
                   </span>
@@ -423,6 +456,8 @@ export function SkillsWall() {
           </div>
         ))}
       </div>
+      </>
+      )}
     </div>
   );
 }

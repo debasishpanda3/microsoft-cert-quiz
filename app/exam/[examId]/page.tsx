@@ -1,10 +1,19 @@
 'use client';
 
+/**
+ * app/exam/[examId]/page.tsx
+ *
+ * Generic quiz route (/exam/<id>) that serves any exam in the registry.
+ * UI states, in order:
+ *   1. Not-found screen  — unknown examId, with a link back to the catalogue
+ *   2. Loading spinner   — questions are shuffled client-side after mount
+ *   3. <QuizShell />     — the actual quiz experience
+ */
 import React, { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Question } from '@/types';
-import QuizShell from '@/components/QuizShell';
+import QuizShell from '@/components/quiz/QuizShell';
 import { getExamById, ALL_EXAMS } from '@/lib/exam-registry';
 import { shuffleArray } from '@/lib/utils';
 import { ArrowLeft, BookOpen, AlertCircle } from 'lucide-react';
@@ -26,6 +35,7 @@ export default function DynamicExamPage() {
     }
   }, [exam]);
 
+  // State 1: unknown exam id → centred error message + CTA back to the home page
   if (!exam) {
     return (
       <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 text-center">
@@ -44,6 +54,7 @@ export default function DynamicExamPage() {
     );
   }
 
+  // State 2: waiting for the shuffle effect → spinner + label
   if (!questions.length) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
@@ -55,6 +66,7 @@ export default function DynamicExamPage() {
     );
   }
 
+  // State 3: ready → hand off to the shared quiz UI
   return (
     <QuizShell
       certId={exam.id}

@@ -10,10 +10,10 @@
 
 import { useState, useMemo, memo } from 'react';
 import { Question } from '@/types';
-import az900Data from '@/data/az-900-questions.json';
-import ab900Data from '@/data/ab-900-questions.json';
-import az102Data from '@/data/az-102-questions.json';
-import az204Data from '@/data/az-204-questions.json';
+import az900Data from '@/data/microsoft/foundational/az-900-questions.json';
+import ab900Data from '@/data/microsoft/foundational/ab-900-questions.json';
+import az102Data from '@/data/microsoft/professional/az-102-questions.json';
+import az204Data from '@/data/microsoft/professional/az-204-questions.json';
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 

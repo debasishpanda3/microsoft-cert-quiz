@@ -1,5 +1,11 @@
 'use client';
 
+/**
+ * app/learn/page.tsx
+ *
+ * Cheatsheets page (/learn). Header, vendor tab selector, in-sheet search, overview banner,
+ * then the active cheatsheet's sections rendered as cards. Sheet data is defined in this file.
+ */
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import {
@@ -223,7 +229,7 @@ export default function LearnPage() {
   }, [activeCheatsheet, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-[#050811] text-slate-100 py-10 px-4 sm:px-6">
+    <div className="min-h-screen bg-nf-black text-slate-100 py-10 px-4 sm:px-6">
       <div className="mx-auto max-w-5xl">
         {/* Header */}
         <div className="mb-8">
@@ -251,7 +257,7 @@ export default function LearnPage() {
               className={`flex items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-semibold transition-all ${
                 activeTab === sheet.id
                   ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
-                  : 'border border-slate-800 bg-[#090e1c] text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                  : 'border border-slate-800 bg-nf-surface text-slate-400 hover:border-slate-700 hover:text-slate-200'
               }`}
             >
               {sheet.vendorLogo}
@@ -268,12 +274,12 @@ export default function LearnPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={`Search within ${activeCheatsheet.code} concepts...`}
-            className="w-full rounded-xl border border-slate-800 bg-[#090e1c] py-2 pl-10 pr-4 text-xs text-slate-200 placeholder-slate-500 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className="w-full rounded-xl border border-slate-800 bg-nf-surface py-2 pl-10 pr-4 text-xs text-slate-200 placeholder-slate-500 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
           />
         </div>
 
         {/* Cheatsheet Overview Banner */}
-        <div className="rounded-2xl border border-blue-500/20 bg-gradient-to-r from-[#090e1c] to-[#0c1428] p-5 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="rounded-2xl border border-blue-500/20 bg-gradient-to-r from-nf-surface to-nf-elevated p-5 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
               {activeCheatsheet.vendorLogo}
@@ -297,7 +303,7 @@ export default function LearnPage() {
         {/* Cheatsheet Sections & Cards */}
         <div className="space-y-6">
           {filteredTopics.map((topic) => (
-            <div key={topic.title} className="rounded-2xl border border-slate-800 bg-[#070b16] p-5 sm:p-6 shadow-xl">
+            <div key={topic.title} className="rounded-2xl border border-slate-800 bg-nf-bg p-5 sm:p-6 shadow-xl">
               <h3 className="text-sm font-bold text-white mb-4 pb-2 border-b border-slate-800 flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-blue-400" />
                 <span>{topic.title}</span>
@@ -307,7 +313,7 @@ export default function LearnPage() {
                 {topic.items.map((item) => (
                   <div
                     key={item.term}
-                    className="rounded-xl border border-slate-800/80 bg-[#090e1c] p-3.5 hover:border-slate-700 transition-colors"
+                    className="rounded-xl border border-slate-800/80 bg-nf-surface p-3.5 hover:border-slate-700 transition-colors"
                   >
                     <div className="font-mono text-xs font-bold text-sky-300 mb-1">
                       {item.term}
@@ -322,7 +328,7 @@ export default function LearnPage() {
           ))}
 
           {filteredTopics.length === 0 && (
-            <div className="rounded-2xl border border-slate-800 bg-[#090e1c] p-8 text-center text-xs text-slate-400">
+            <div className="rounded-2xl border border-slate-800 bg-nf-surface p-8 text-center text-xs text-slate-400">
               No matching concepts found for &ldquo;{searchQuery}&rdquo;. Try another term.
             </div>
           )}

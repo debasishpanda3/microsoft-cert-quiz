@@ -7,7 +7,7 @@ import { generateId } from './utils';
  * Check whether a multiple-choice answer set is fully correct.
  * Both arrays are sorted before comparison so order doesn't matter.
  */
-function isMultiCorrect(selected: number[], correct: number[]): boolean {
+export function isMultiCorrect(selected: number[], correct: number[]): boolean {
   if (selected.length !== correct.length) return false;
   const a = [...selected].sort((x, y) => x - y);
   const b = [...correct].sort((x, y) => x - y);

@@ -9,10 +9,10 @@
 
 import { knowledgeBase, KBEntry } from './knowledge-base';
 import type { MSLearnModule } from './ms-learn-client';
-import az900Data from '@/data/az-900-questions.json';
-import ab900Data from '@/data/ab-900-questions.json';
-import az102Data from '@/data/az-102-questions.json';
-import az204Data from '@/data/az-204-questions.json';
+import az900Data from '@/data/microsoft/foundational/az-900-questions.json';
+import ab900Data from '@/data/microsoft/foundational/ab-900-questions.json';
+import az102Data from '@/data/microsoft/professional/az-102-questions.json';
+import az204Data from '@/data/microsoft/professional/az-204-questions.json';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -75,9 +75,9 @@ const CERT_LABELS: Record<string, string> = {
 
 const QUIZ_HREFS: Record<string, string> = {
   'az-900': '/quiz',
-  'ab-900': '/ab-900-quiz',
-  'az-102': '/az-102-quiz',
-  'az-204': '/az-204-quiz',
+  'ab-900': '/exam/ab-900',
+  'az-102': '/exam/az-102',
+  'az-204': '/exam/az-204',
 };
 
 // Pre-load all question banks

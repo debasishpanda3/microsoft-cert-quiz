@@ -1,5 +1,12 @@
 'use client';
 
+/**
+ * app/search/page.tsx
+ *
+ * Search page (/search?q=...). Page header and search input, suggested topics before searching,
+ * a no-results state, and results grouped into Articles and Questions (expandable cards).
+ * Wrapped in Suspense because it reads search params.
+ */
 import { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';

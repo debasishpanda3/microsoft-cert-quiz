@@ -1,5 +1,11 @@
 'use client';
 
+/**
+ * components/ai-chatbot/AIChatbotWidget.tsx
+ *
+ * Floating AI tutor widget mounted in the root layout. A fixed trigger button opens a drawer
+ * with header, message list (with suggested-action chips) and an input box.
+ */
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import {
@@ -109,9 +115,9 @@ export function AIChatbotWidget() {
 
       {/* ── AI Chatbot Drawer Modal ── */}
       {isOpen && (
-        <div className="flex flex-col w-[92vw] sm:w-[420px] h-[580px] max-h-[85vh] rounded-2xl border border-blue-500/40 bg-[#070b16] shadow-2xl shadow-black/80 overflow-hidden animate-in fade-in slide-in-from-bottom-6 duration-200">
+        <div className="flex flex-col w-[92vw] sm:w-[420px] h-[580px] max-h-[85vh] rounded-2xl border border-blue-500/40 bg-nf-bg shadow-2xl shadow-black/80 overflow-hidden animate-in fade-in slide-in-from-bottom-6 duration-200">
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800 bg-[#090e1c]">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800 bg-nf-surface">
             <div className="flex items-center gap-2.5">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600/20 text-blue-400 border border-blue-500/30">
                 <Bot className="h-4 w-4 text-sky-400" />
@@ -163,7 +169,7 @@ export function AIChatbotWidget() {
                   className={`max-w-[90%] rounded-xl px-3.5 py-2.5 leading-relaxed whitespace-pre-wrap ${
                     msg.sender === 'user'
                       ? 'bg-blue-600 text-white rounded-br-none shadow-md shadow-blue-600/20'
-                      : 'bg-[#0f172a] text-slate-200 border border-slate-800/80 rounded-bl-none shadow-sm'
+                      : 'bg-nf-surface text-slate-200 border border-slate-800/80 rounded-bl-none shadow-sm'
                   }`}
                 >
                   {msg.text}
@@ -196,8 +202,8 @@ export function AIChatbotWidget() {
           </div>
 
           {/* Input box */}
-          <div className="p-3 border-t border-slate-800 bg-[#090e1c]">
-            <div className="flex items-center gap-2 rounded-xl border border-slate-700/80 bg-[#050811] px-3 py-1.5 focus-within:border-blue-500 transition-colors">
+          <div className="p-3 border-t border-slate-800 bg-nf-surface">
+            <div className="flex items-center gap-2 rounded-xl border border-slate-700/80 bg-nf-black px-3 py-1.5 focus-within:border-blue-500 transition-colors">
               <input
                 ref={inputRef}
                 type="text"

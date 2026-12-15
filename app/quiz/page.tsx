@@ -1,9 +1,15 @@
 'use client';
 
+/**
+ * app/quiz/page.tsx
+ *
+ * AZ-900 quiz route (/quiz). Loads the static question bank, shuffles it on the
+ * client, then renders the shared <QuizShell /> UI.
+ */
 import { useState, useEffect } from 'react';
 import { Question } from '@/types';
-import QuizShell from '@/components/QuizShell';
-import questionsData from '@/data/az-900-questions.json';
+import QuizShell from '@/components/quiz/QuizShell';
+import questionsData from '@/data/microsoft/foundational/az-900-questions.json';
 import { shuffleArray } from '@/lib/utils';
 
 export default function QuizPage() {
@@ -15,6 +21,7 @@ export default function QuizPage() {
     setStartTime(Date.now());
   }, []);
 
+  // Loading state: Azure-blue spinner until the shuffle effect has run
   if (!questions.length) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
