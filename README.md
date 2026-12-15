@@ -400,6 +400,27 @@ npx vercel            # preview
 npx vercel --prod     # production
 ```
 
+### CI/CD (GitHub Actions)
+
+[`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml) verifies and deploys every push:
+
+| Trigger | What runs |
+| --- | --- |
+| Push to any branch (e.g. `v2`) | typecheck, lint, tests, build, then a **preview** deploy |
+| Push to `master` | the same checks, then a **production** deploy to `microsoft-cert-quiz.vercel.app` |
+| Manual run (Actions tab) | pick `preview` or `production` |
+
+The workflow deploys with the Vercel CLI, so it doesn't need the Vercel GitHub app. Set these once under **Settings > Secrets and variables > Actions**:
+
+| Secret | Value |
+| --- | --- |
+| `VERCEL_TOKEN` | Token from https://vercel.com/account/tokens |
+| `VERCEL_ORG_ID` | `orgId` in `.vercel/project.json` |
+| `VERCEL_PROJECT_ID` | `projectId` in `.vercel/project.json` |
+
+To require a human approval before each production deploy, add **Required reviewers** to the `production` environment (Settings > Environments). Lint is non-blocking until the few existing lint errors are fixed.
+
+Merging to `master` replaces production. To keep v1 live, deploy the `v1` git tag to its own Vercel project first and point `NEXT_PUBLIC_V1_URL` at it.
 ### Self-hosted
 
 ```bash

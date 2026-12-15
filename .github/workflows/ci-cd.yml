@@ -1,0 +1,159 @@
+# CI/CD: verify every change, then deploy to Vercel.
+#
+#   push to any branch (incl. PR branches) → CI → PREVIEW deploy (unique URL)
+#   push to master                     → CI → PRODUCTION deploy (microsoft-cert-quiz.vercel.app)
+#   manual run (Actions tab)           → choose preview or production
+#
+# Deploys use the Vercel CLI (prebuilt), so no Vercel↔GitHub app link is needed.
+# One-time setup (repo → Settings → Secrets and variables → Actions):
+#   VERCEL_TOKEN        https://vercel.com/account/tokens
+#   VERCEL_ORG_ID       team_YhEUFijXXFhSiOOO5cJfP8AU          (from .vercel/project.json)
+#   VERCEL_PROJECT_ID   prj_shOMlqQ8QEFMa0EIJNHt2fR8V8n6       (from .vercel/project.json)
+# Optional gate: Settings → Environments → "production" → Required reviewers,
+# so a human approves each production deploy.
+name: CI/CD
+
+on:
+  push:
+    branches: ['**']
+    tags-ignore: ['**']
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Where to deploy
+        type: choice
+        options: [preview, production]
+        default: preview
+
+# A newer run on the same ref cancels the older one (never cancels a production deploy mid-flight)
+concurrency:
+  group: ci-cd-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: '22'
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  # ── 1. Verify: types, lint, unit tests, production build ─────────────────
+  ci:
+    name: Typecheck, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      # Non-blocking for now: the repo still has a few pre-existing lint errors
+      # (app/kt/page.tsx, components/layout/header.tsx, components/layout/theme-provider.tsx).
+      # Remove `continue-on-error` once they are fixed to make lint a hard gate.
+      - name: Lint
+        run: npm run lint
+        continue-on-error: true
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+  # ── 2. Preview deploy: every branch push (a PR from a branch is covered by its pushes) ────────────────
+  deploy-preview:
+    name: Deploy preview
+    needs: ci
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.target == 'preview') ||
+      (github.event_name == 'push' && github.ref != 'refs/heads/master')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: preview
+      url: ${{ steps.deploy.outputs.url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Check Vercel secrets
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          for v in VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID; do
+            if [ -z "${!v}" ]; then echo "::error::Missing secret $v (see header of .github/workflows/ci-cd.yml)"; exit 1; fi
+          done
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Pull Vercel environment (preview)
+        run: vercel pull --yes --environment=preview --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Build
+        run: vercel build --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Deploy
+        id: deploy
+        run: |
+          url=$(vercel deploy --prebuilt --token=${{ secrets.VERCEL_TOKEN }})
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "### Preview deployed :rocket:" >> "$GITHUB_STEP_SUMMARY"
+          echo "$url" >> "$GITHUB_STEP_SUMMARY"
+
+  # ── 3. Production deploy: master only (or manual), behind the "production" environment ──
+  deploy-production:
+    name: Deploy production
+    needs: ci
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/master') ||
+      (github.event_name == 'workflow_dispatch' && inputs.target == 'production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://microsoft-cert-quiz.vercel.app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Check Vercel secrets
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          for v in VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID; do
+            if [ -z "${!v}" ]; then echo "::error::Missing secret $v (see header of .github/workflows/ci-cd.yml)"; exit 1; fi
+          done
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Pull Vercel environment (production)
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Build
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Deploy
+        run: |
+          url=$(vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }})
+          echo "### Production deployed :rocket:" >> "$GITHUB_STEP_SUMMARY"
+          echo "$url" >> "$GITHUB_STEP_SUMMARY"
