@@ -1,9 +1,15 @@
+/**
+ * components/layout/footer.tsx
+ *
+ * Site footer (Server Component). Brand block, quick links and a disclaimer / bottom row.
+ */
 import Link from 'next/link';
 import { Zap } from 'lucide-react';
+import { V1_URL } from '@/lib/site-config';
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-800/80 bg-[#060913] py-8 px-4 sm:px-6 text-xs text-slate-400">
+    <footer className="border-t border-slate-800/80 bg-nf-bg py-8 px-4 sm:px-6 text-xs text-slate-400">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 pb-6 border-b border-slate-800/60">
           {/* Brand */}
@@ -36,6 +42,12 @@ export function Footer() {
             <Link href="/kt" className="text-slate-400 hover:text-emerald-400 transition-colors">
               Dev KT
             </Link>
+            {/* Link to the frozen v1 deployment — only shown when NEXT_PUBLIC_V1_URL is set */}
+            {V1_URL && (
+              <a href={V1_URL} className="text-slate-400 hover:text-amber-400 transition-colors">
+                Classic UI (v1)
+              </a>
+            )}
           </div>
         </div>
 

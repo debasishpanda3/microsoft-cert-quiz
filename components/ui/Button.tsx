@@ -1,5 +1,16 @@
 'use client';
 
+/**
+ * components/ui/Button.tsx
+ *
+ * Shared button primitive. Variants:
+ *   primary   — solid blue, main call-to-action
+ *   secondary — dark slate surface, neutral actions
+ *   outline   — blue border, tinted background
+ *   ghost     — text only, shows a background on hover
+ *   danger    — solid red, destructive actions
+ * Sizes sm / md / lg control padding and font size; `icon` renders before the label.
+ */
 import React, { memo } from 'react';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {

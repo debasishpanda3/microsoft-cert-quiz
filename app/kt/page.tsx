@@ -1,5 +1,12 @@
 'use client';
 
+/**
+ * app/kt/page.tsx
+ *
+ * Developer knowledge-transfer page (/kt). Hero banner with quick metrics, a 5-tab navigation
+ * (Overview, Problem Statement, Solution Architecture, V2 Plans, Developer Onboarding)
+ * and a bottom call-to-action.
+ */
 import React, { useState } from 'react';
 import Link from 'next/link';
 import {
@@ -13,9 +20,9 @@ export default function KnowledgeTransferPage() {
   const [activeTab, setActiveTab] = useState<'overview' | 'problem' | 'solution' | 'v2' | 'onboarding'>('overview');
 
   return (
-    <div className="min-h-screen bg-[#050811] text-slate-200">
+    <div className="min-h-screen bg-nf-black text-slate-200">
       {/* Top Banner / Hero */}
-      <section className="relative overflow-hidden border-b border-slate-800/80 bg-gradient-to-b from-[#090e1c] via-[#060913] to-[#050811] py-14 px-4 sm:px-6">
+      <section className="relative overflow-hidden border-b border-slate-800/80 bg-gradient-to-b from-nf-surface via-nf-bg to-nf-black py-14 px-4 sm:px-6">
         <div className="absolute -top-32 left-1/2 -translate-x-1/2 h-64 w-[700px] bg-blue-600/10 blur-[120px] pointer-events-none rounded-full" />
         <div className="absolute top-1/4 right-10 h-44 w-44 bg-cyan-500/10 blur-[90px] pointer-events-none rounded-full" />
 
@@ -40,22 +47,22 @@ export default function KnowledgeTransferPage() {
 
           {/* Quick Metrics */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-            <div className="rounded-xl border border-slate-800 bg-[#090e1c]/80 p-3">
+            <div className="rounded-xl border border-slate-800 bg-nf-surface/80 p-3">
               <span className="text-xs text-slate-400">Exams Indexed</span>
               <p className="text-xl font-bold text-blue-400">38 Certs</p>
               <span className="text-[11px] text-slate-500">Anthropic, Azure AI & Google</span>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-[#090e1c]/80 p-3">
+            <div className="rounded-xl border border-slate-800 bg-nf-surface/80 p-3">
               <span className="text-xs text-slate-400">Curated Questions</span>
               <p className="text-xl font-bold text-sky-400">400+ Questions</p>
               <span className="text-[11px] text-slate-500">Zero duplicate IDs, deep rationale</span>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-[#090e1c]/80 p-3">
+            <div className="rounded-xl border border-slate-800 bg-nf-surface/80 p-3">
               <span className="text-xs text-slate-400">AI Search Latency</span>
               <p className="text-xl font-bold text-cyan-400">&lt; 15ms</p>
               <span className="text-[11px] text-slate-500">Client-side Token RAG</span>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-[#090e1c]/80 p-3">
+            <div className="rounded-xl border border-slate-800 bg-nf-surface/80 p-3">
               <span className="text-xs text-slate-400">Architecture</span>
               <p className="text-xl font-bold text-emerald-400">Clean & Modular</p>
               <span className="text-[11px] text-slate-500">Separation of UI, Domain & DB</span>
@@ -65,7 +72,7 @@ export default function KnowledgeTransferPage() {
       </section>
 
       {/* Main Tabs Navigation */}
-      <div className="sticky top-16 z-30 border-b border-slate-800/90 bg-[#060913]/95 backdrop-blur-md">
+      <div className="sticky top-16 z-30 border-b border-slate-800/90 bg-nf-bg/95 backdrop-blur-md">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <nav className="flex space-x-1 sm:space-x-3 overflow-x-auto py-2.5 no-scrollbar">
             {[
@@ -103,7 +110,7 @@ export default function KnowledgeTransferPage() {
         {activeTab === 'overview' && (
           <div className="space-y-8 animate-in fade-in duration-200">
             {/* Thought Process & Philosophy */}
-            <div className="rounded-2xl border border-slate-800 bg-[#090e1c] p-6 sm:p-8">
+            <div className="rounded-2xl border border-slate-800 bg-nf-surface p-6 sm:p-8">
               <div className="flex items-center gap-3 mb-4">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-400">
                   <Lightbulb className="h-5 w-5" />
@@ -158,7 +165,7 @@ export default function KnowledgeTransferPage() {
             </div>
 
             {/* Tech Stack Matrix */}
-            <div className="rounded-2xl border border-slate-800 bg-[#090e1c] p-6 sm:p-8">
+            <div className="rounded-2xl border border-slate-800 bg-nf-surface p-6 sm:p-8">
               <h3 className="text-lg font-bold text-white mb-4">Core Technology Stack</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
@@ -174,7 +181,7 @@ export default function KnowledgeTransferPage() {
                 <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
                   <span className="text-[11px] font-mono uppercase text-cyan-400">Design System</span>
                   <h4 className="font-semibold text-white text-sm mt-1">Tailwind CSS + Lucide</h4>
-                  <p className="text-xs text-slate-400 mt-1">Obsidian `#050811` and Electric Blue `#3b82f6` aesthetic, dark mode first.</p>
+                  <p className="text-xs text-slate-400 mt-1">Netflix black and red (`#0b0b0b`, `#e50914`) with IBM blue (`#0f62fe`) accents, dark mode first. All colours live in `app/globals.css`.</p>
                 </div>
                 <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
                   <span className="text-[11px] font-mono uppercase text-emerald-400">Persistence</span>
@@ -189,7 +196,7 @@ export default function KnowledgeTransferPage() {
         {/* ─── TAB 2: PROBLEM STATEMENT ────────────────────────────────────────── */}
         {activeTab === 'problem' && (
           <div className="space-y-8 animate-in fade-in duration-200">
-            <div className="rounded-2xl border border-slate-800 bg-[#090e1c] p-6 sm:p-8">
+            <div className="rounded-2xl border border-slate-800 bg-nf-surface p-6 sm:p-8">
               <div className="flex items-center gap-3 mb-6">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400">
                   <AlertTriangle className="h-5 w-5" />
@@ -253,7 +260,7 @@ export default function KnowledgeTransferPage() {
         {activeTab === 'solution' && (
           <div className="space-y-8 animate-in fade-in duration-200">
             {/* Architecture Overview */}
-            <div className="rounded-2xl border border-slate-800 bg-[#090e1c] p-6 sm:p-8">
+            <div className="rounded-2xl border border-slate-800 bg-nf-surface p-6 sm:p-8">
               <div className="flex items-center gap-3 mb-6">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-400">
                   <Layers className="h-5 w-5" />
@@ -309,13 +316,13 @@ export default function KnowledgeTransferPage() {
             </div>
 
             {/* Hierarchical Question Bank Structure */}
-            <div className="rounded-2xl border border-slate-800 bg-[#090e1c] p-6 sm:p-8">
+            <div className="rounded-2xl border border-slate-800 bg-nf-surface p-6 sm:p-8">
               <h3 className="text-lg font-bold text-white mb-3">Hierarchical Question Banks Structure</h3>
               <p className="text-xs text-slate-400 mb-4">
                 Questions are organized cleanly into vendor and level subdirectories, ensuring zero namespace collisions and maintainable scaling:
               </p>
 
-              <pre className="rounded-xl border border-slate-800 bg-[#050811] p-4 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed">
+              <pre className="rounded-xl border border-slate-800 bg-nf-black p-4 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed">
 {`data/
 ├── anthropic/
 │   ├── foundational/
@@ -350,7 +357,7 @@ export default function KnowledgeTransferPage() {
         {/* ─── TAB 4: FUTURE PLANS FOR V2 ────────────────────────────────────────── */}
         {activeTab === 'v2' && (
           <div className="space-y-8 animate-in fade-in duration-200">
-            <div className="rounded-2xl border border-slate-800 bg-[#090e1c] p-6 sm:p-8">
+            <div className="rounded-2xl border border-slate-800 bg-nf-surface p-6 sm:p-8">
               <div className="flex items-center gap-3 mb-6">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400">
                   <Rocket className="h-5 w-5" />
@@ -441,7 +448,7 @@ export default function KnowledgeTransferPage() {
         {/* ─── TAB 5: DEVELOPER ONBOARDING & CODE MAP ───────────────────────────── */}
         {activeTab === 'onboarding' && (
           <div className="space-y-8 animate-in fade-in duration-200">
-            <div className="rounded-2xl border border-slate-800 bg-[#090e1c] p-6 sm:p-8">
+            <div className="rounded-2xl border border-slate-800 bg-nf-surface p-6 sm:p-8">
               <div className="flex items-center gap-3 mb-6">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
                   <Code2 className="h-5 w-5" />
@@ -456,7 +463,7 @@ export default function KnowledgeTransferPage() {
               <div className="space-y-6">
                 <div className="space-y-2">
                   <h3 className="text-sm font-bold text-slate-200">1. Running the Local Environment</h3>
-                  <pre className="rounded-xl border border-slate-800 bg-[#050811] p-3 text-xs font-mono text-emerald-400">
+                  <pre className="rounded-xl border border-slate-800 bg-nf-black p-3 text-xs font-mono text-emerald-400">
 {`# Install dependencies
 npm install
 
@@ -515,7 +522,7 @@ npm run build`}
                           <td className="py-2 px-4 text-slate-300 font-sans">Paywall & auth hook handling 5-question guest limits and pro access.</td>
                         </tr>
                         <tr>
-                          <td className="py-2 px-4 text-amber-400">components/QuizShell.tsx</td>
+                          <td className="py-2 px-4 text-amber-400">components/quiz/QuizShell.tsx</td>
                           <td className="py-2 px-4 text-slate-300 font-sans">Quiz runner with countdown timer, bookmarking, and instant explanation reveal.</td>
                         </tr>
                       </tbody>

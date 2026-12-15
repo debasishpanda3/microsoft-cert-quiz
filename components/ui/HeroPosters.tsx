@@ -11,7 +11,7 @@ import { CDN_ASSETS } from '@/lib/cdn-assets';
  */
 export function HeroTechBanner({ className = 'w-full max-w-5xl' }: { className?: string }) {
   return (
-    <div className={`relative mx-auto overflow-hidden rounded-2xl border border-blue-500/30 bg-gradient-to-b from-[#0c1327]/90 via-[#080d1c]/95 to-[#050811] p-6 sm:p-8 shadow-2xl shadow-blue-950/60 ${className}`}>
+    <div className={`relative mx-auto overflow-hidden rounded-2xl border border-blue-500/30 bg-gradient-to-b from-nf-elevated/90 via-nf-surface/95 to-nf-black p-6 sm:p-8 shadow-2xl shadow-blue-950/60 ${className}`}>
       {/* CDN Photo Backdrop with Blended Gradient Overlay */}
       <div
         className="absolute inset-0 bg-cover bg-center opacity-10 mix-blend-screen pointer-events-none"
@@ -52,15 +52,15 @@ export function HeroTechBanner({ className = 'w-full max-w-5xl' }: { className?:
 
           {/* Feature Micro-Badges */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2">
-            <div className="flex items-center gap-2 rounded-lg border border-slate-800 bg-[#090e1c]/90 px-2.5 py-1.5 text-xs text-slate-300">
+            <div className="flex items-center gap-2 rounded-lg border border-slate-800 bg-nf-surface/90 px-2.5 py-1.5 text-xs text-slate-300">
               <AnthropicLogo className="h-3.5 w-3.5 text-amber-400 shrink-0" />
               <span className="truncate">Anthropic MCP</span>
             </div>
-            <div className="flex items-center gap-2 rounded-lg border border-slate-800 bg-[#090e1c]/90 px-2.5 py-1.5 text-xs text-slate-300">
+            <div className="flex items-center gap-2 rounded-lg border border-slate-800 bg-nf-surface/90 px-2.5 py-1.5 text-xs text-slate-300">
               <AzureLogo className="h-3.5 w-3.5 shrink-0" />
               <span className="truncate">Azure AI-102</span>
             </div>
-            <div className="flex items-center gap-2 rounded-lg border border-slate-800 bg-[#090e1c]/90 px-2.5 py-1.5 text-xs text-slate-300">
+            <div className="flex items-center gap-2 rounded-lg border border-slate-800 bg-nf-surface/90 px-2.5 py-1.5 text-xs text-slate-300">
               <GoogleCloudLogo className="h-3.5 w-3.5 shrink-0" />
               <span className="truncate">Google Vertex</span>
             </div>
@@ -69,7 +69,7 @@ export function HeroTechBanner({ className = 'w-full max-w-5xl' }: { className?:
 
         {/* Right Column: High-Tech Interactive Poster Illustration */}
         <div className="w-full max-w-xs sm:max-w-sm shrink-0">
-          <div className="relative rounded-xl border border-blue-500/40 bg-[#070c18] p-4 shadow-xl shadow-blue-950/80">
+          <div className="relative rounded-xl border border-blue-500/40 bg-nf-surface p-4 shadow-xl shadow-blue-950/80">
             {/* Window Top Bar */}
             <div className="flex items-center justify-between border-b border-slate-800/80 pb-3 mb-3">
               <div className="flex items-center gap-1.5">
@@ -131,7 +131,7 @@ export function HeroTechBanner({ className = 'w-full max-w-5xl' }: { className?:
  */
 export function AnthropicTrackPoster({ className = '' }: { className?: string }) {
   return (
-    <div className={`relative overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-br from-[#1c1208] via-[#120c05] to-[#090e1c] p-6 shadow-xl ${className}`}>
+    <div className={`relative overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-br from-[#1c1208] via-[#120c05] to-nf-surface p-6 shadow-xl ${className}`}>
       <div className="absolute -top-12 -right-12 h-36 w-36 rounded-full bg-amber-500/15 blur-2xl pointer-events-none" />
       <div className="flex items-center gap-3 mb-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400">
@@ -161,7 +161,7 @@ export function AnthropicTrackPoster({ className = '' }: { className?: string })
  */
 export function AzureAITrackPoster({ className = '' }: { className?: string }) {
   return (
-    <div className={`relative overflow-hidden rounded-2xl border border-blue-500/30 bg-gradient-to-br from-[#081329] via-[#060c1d] to-[#090e1c] p-6 shadow-xl ${className}`}>
+    <div className={`relative overflow-hidden rounded-2xl border border-blue-500/30 bg-gradient-to-br from-nf-surface via-nf-bg to-nf-surface p-6 shadow-xl ${className}`}>
       <div className="absolute -top-12 -right-12 h-36 w-36 rounded-full bg-blue-500/15 blur-2xl pointer-events-none" />
       <div className="flex items-center gap-3 mb-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-400">
@@ -201,7 +201,7 @@ export function ExamCelebrationPoster({
   certTitle: string;
 }) {
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-blue-500/40 bg-gradient-to-b from-[#0e172e] via-[#090e1c] to-[#050811] p-6 text-center shadow-2xl">
+    <div className="relative overflow-hidden rounded-2xl border border-blue-500/40 bg-gradient-to-b from-nf-surface via-nf-surface to-nf-black p-6 text-center shadow-2xl">
       <div className="absolute inset-0 bg-blue-500/5 blur-2xl pointer-events-none" />
 
       {/* Trophy Badge */}
@@ -223,13 +223,13 @@ export function ExamCelebrationPoster({
 
       {/* Score Cards */}
       <div className="grid grid-cols-2 gap-4 max-w-xs mx-auto">
-        <div className="rounded-xl border border-slate-800 bg-[#060913] p-3">
+        <div className="rounded-xl border border-slate-800 bg-nf-bg p-3">
           <span className="text-[11px] text-slate-400 block">Overall Score</span>
           <span className={`text-2xl font-black ${passed ? 'text-emerald-400' : 'text-amber-400'}`}>
             {score}%
           </span>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-[#060913] p-3">
+        <div className="rounded-xl border border-slate-800 bg-nf-bg p-3">
           <span className="text-[11px] text-slate-400 block">Passing Benchmark</span>
           <span className="text-2xl font-black text-sky-400">70%</span>
         </div>

@@ -193,7 +193,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'Power Platform is a suite of low-code tools: Power BI, Power Apps, Power Automate, Copilot Studio, and Power Pages.',
     detail: 'Each tool targets a different need: Power BI for analytics, Power Apps for custom apps, Power Automate for workflow automation, Copilot Studio for chatbots, and Power Pages for external websites. All share Microsoft Dataverse as the common data layer.',
     learnUrl: 'https://learn.microsoft.com/en-us/training/modules/introduction-power-platform/',
-    quizHref: '/ab-900-quiz',
+    quizHref: '/exam/ab-900',
     tags: ['power platform', 'low code', 'no code', 'power bi', 'power apps', 'power automate'],
   },
   {
@@ -203,7 +203,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'Power BI is the analytics and BI component of Power Platform, used for creating interactive reports, dashboards, and sharing insights.',
     detail: 'Power BI Desktop (free) is used to build reports. Power BI Service (cloud) is used to publish and share them. Power BI Mobile lets you view reports on the go. Reports use DAX measures and Power Query (M) for data transformation.',
     learnUrl: 'https://learn.microsoft.com/en-us/training/modules/introduction-power-bi/',
-    quizHref: '/ab-900-quiz',
+    quizHref: '/exam/ab-900',
     tags: ['power bi', 'reports', 'dashboards', 'dax', 'business intelligence', 'analytics', 'bi'],
   },
   {
@@ -213,7 +213,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'Dataverse is the scalable cloud data platform underlying Power Platform, providing structured tables, security roles, and business logic.',
     detail: 'Dataverse tables are analogous to database tables. Standard tables (Account, Contact) come pre-built. Custom tables hold business-specific data. Business rules enforce validation without code. DLP policies govern connector access.',
     learnUrl: 'https://learn.microsoft.com/en-us/training/modules/introduction-common-data-service/',
-    quizHref: '/ab-900-quiz',
+    quizHref: '/exam/ab-900',
     tags: ['dataverse', 'tables', 'entities', 'common data service', 'cds', 'data model'],
   },
   {
@@ -223,7 +223,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'Canvas apps give full layout control via drag-and-drop. Model-driven apps auto-generate UI from the Dataverse data model.',
     detail: 'Canvas apps use Power Fx formulas (Excel-like) and can connect to any data source. Model-driven apps are ideal for complex, data-centric processes and always use Dataverse. Power Pages (formerly Portals) are external-facing web apps.',
     learnUrl: 'https://learn.microsoft.com/en-us/training/modules/introduction-power-apps/',
-    quizHref: '/ab-900-quiz',
+    quizHref: '/exam/ab-900',
     tags: ['canvas app', 'model driven app', 'power apps', 'power fx', 'portal', 'power pages'],
   },
   {
@@ -233,7 +233,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'Power Automate automates repetitive tasks using Cloud Flows (automated, scheduled, instant), Desktop Flows (RPA), and Business Process Flows.',
     detail: 'Triggers start a flow (e.g. new email, record created). Actions perform operations (send email, create record, post Teams message). Conditions add branching logic. Approval flows handle sign-off workflows. Premium connectors (Dataverse, SQL) require a premium license.',
     learnUrl: 'https://learn.microsoft.com/en-us/training/modules/introduction-power-automate/',
-    quizHref: '/ab-900-quiz',
+    quizHref: '/exam/ab-900',
     tags: ['power automate', 'flow', 'cloud flow', 'desktop flow', 'rpa', 'automation', 'workflow'],
   },
   {
@@ -243,7 +243,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'Copilot Studio (formerly Power Virtual Agents) is a no-code tool for building AI-powered chatbots and copilots.',
     detail: 'Bots are built from topics — each topic has trigger phrases and a conversation path. System topics handle fallback and escalation. Bots can call Power Automate flows for backend operations and can be published to Teams, websites, and more.',
     learnUrl: 'https://learn.microsoft.com/en-us/training/modules/introduction-power-virtual-agents/',
-    quizHref: '/ab-900-quiz',
+    quizHref: '/exam/ab-900',
     tags: ['copilot studio', 'power virtual agents', 'pva', 'chatbot', 'bot', 'ai', 'topics', 'triggers'],
   },
   {
@@ -253,7 +253,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'AI Builder adds AI/ML capabilities to Power Platform apps and flows — form processing, object detection, prediction — no data science needed.',
     detail: 'Pre-built models (sentiment analysis, business card reader, invoice processing) work immediately. Custom models can be trained on your own data. AI Builder integrates directly into Power Apps and Power Automate.',
     learnUrl: 'https://learn.microsoft.com/en-us/ai-builder/overview',
-    quizHref: '/ab-900-quiz',
+    quizHref: '/exam/ab-900',
     tags: ['ai builder', 'machine learning', 'form processing', 'object detection', 'prediction', 'ai'],
   },
   {
@@ -263,7 +263,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'Connectors wrap APIs so Power Platform can talk to 900+ services. DLP policies classify connectors as Business, Non-Business, or Blocked to prevent data leakage.',
     detail: 'Standard connectors (SharePoint, Outlook, Teams) are included in Microsoft 365. Premium connectors (Dataverse, SQL Server, Salesforce) require a premium license. Admins apply DLP policies per environment to control which connectors can be used together.',
     learnUrl: 'https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention',
-    quizHref: '/ab-900-quiz',
+    quizHref: '/exam/ab-900',
     tags: ['connectors', 'dlp', 'data loss prevention', 'premium connector', 'standard connector', 'api'],
   },
   // ─── AZ-102 ───────────────────────────────────────────────────────────────
@@ -274,7 +274,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'Managed Identity gives Azure resources (VMs, App Service, Functions) an automatic Azure AD identity — no credentials to manage in code.',
     detail: 'System-assigned: tied to one resource\'s lifecycle, deleted when the resource is deleted. User-assigned: independent resource, can be shared across multiple services. Grant the identity RBAC roles or Key Vault access policies.',
     learnUrl: 'https://learn.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/overview',
-    quizHref: '/az-102-quiz',
+    quizHref: '/exam/az-102',
     tags: ['managed identity', 'system assigned', 'user assigned', 'service principal', 'credentials'],
   },
   {
@@ -284,7 +284,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'NSGs are software-defined L4 firewalls that filter inbound/outbound traffic on a subnet or NIC using priority-ordered rules.',
     detail: 'Each rule has a priority (100–4096, lower = higher priority), source/dest IP, port, protocol, and allow/deny action. Default rules allow VNet-to-VNet traffic and deny inbound from internet. Application Security Groups (ASGs) let you tag VMs logically in rules.',
     learnUrl: 'https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview',
-    quizHref: '/az-102-quiz',
+    quizHref: '/exam/az-102',
     tags: ['nsg', 'network security group', 'firewall', 'inbound', 'outbound', 'rules', 'subnet'],
   },
   {
@@ -294,7 +294,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'VNet Peering connects two Azure virtual networks privately over Microsoft\'s backbone. Address spaces must not overlap.',
     detail: 'Peering is non-transitive — if VNet A peers with B and B peers with C, A cannot reach C via B without additional peering. Global VNet Peering works across regions. Traffic stays on Microsoft\'s private network and is billed per GB.',
     learnUrl: 'https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview',
-    quizHref: '/az-102-quiz',
+    quizHref: '/exam/az-102',
     tags: ['vnet peering', 'virtual network peering', 'global peering', 'private network', 'connectivity'],
   },
   {
@@ -304,7 +304,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'Azure Bastion provides browser-based RDP/SSH to VMs without exposing public IPs or management ports (3389/22).',
     detail: 'Bastion is deployed into your VNet and acts as a secure jump host via TLS. It removes the need for a public IP on the VM entirely, significantly reducing the attack surface. It is billed per provisioned hour plus data transfer.',
     learnUrl: 'https://learn.microsoft.com/en-us/azure/bastion/bastion-overview',
-    quizHref: '/az-102-quiz',
+    quizHref: '/exam/az-102',
     tags: ['azure bastion', 'rdp', 'ssh', 'jump host', 'secure access', 'no public ip'],
   },
   {
@@ -314,7 +314,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'PIM provides just-in-time, time-limited, approval-gated access to privileged Azure AD and Azure roles with full audit logging.',
     detail: 'Users are made eligible for a role and must activate it on demand. Activation requires MFA and optionally manager approval. All activations are logged. PIM supports Azure AD roles and Azure resource roles.',
     learnUrl: 'https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-configure',
-    quizHref: '/az-102-quiz',
+    quizHref: '/exam/az-102',
     tags: ['pim', 'privileged identity management', 'just in time', 'jit', 'elevated access', 'approval'],
   },
   {
@@ -324,7 +324,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'Azure Backup stores VM, file, SQL, and SAP HANA backups in a Recovery Services Vault with configurable retention and instant restore.',
     detail: 'VM backup is application-consistent (using VSS on Windows, fsfreeze on Linux). You configure backup policies (daily/weekly/monthly/yearly retention). Instant Restore allows fast recovery directly from snapshot without waiting for vault upload.',
     learnUrl: 'https://learn.microsoft.com/en-us/azure/backup/backup-overview',
-    quizHref: '/az-102-quiz',
+    quizHref: '/exam/az-102',
     tags: ['azure backup', 'recovery services vault', 'vm backup', 'instant restore', 'retention'],
   },
   {
@@ -334,7 +334,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'Azure Policy enforces organisational standards by evaluating resources for compliance. Effects: Audit, Deny, Append, Modify, DeployIfNotExists.',
     detail: 'Policies are assigned at management group, subscription, or resource group scope. Initiatives group multiple policies together. Policy is different from RBAC — RBAC controls who can do actions; Policy controls what properties resources can have.',
     learnUrl: 'https://learn.microsoft.com/en-us/azure/governance/policy/overview',
-    quizHref: '/az-102-quiz',
+    quizHref: '/exam/az-102',
     tags: ['azure policy', 'governance', 'compliance', 'audit', 'deny', 'initiatives', 'blueprints'],
   },
   {
@@ -344,7 +344,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'ExpressRoute is a private, dedicated circuit to Azure that does not traverse the public internet — higher bandwidth, lower latency, better SLA.',
     detail: 'ExpressRoute connections go through a connectivity provider (telecom). Bandwidth options range from 50 Mbps to 100 Gbps. Unlike VPN Gateway (IPsec over internet), ExpressRoute offers consistent latency and better security.',
     learnUrl: 'https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction',
-    quizHref: '/az-102-quiz',
+    quizHref: '/exam/az-102',
     tags: ['expressroute', 'dedicated connection', 'private circuit', 'hybrid', 'on-premises', 'bandwidth'],
   },
   // ─── AZ-204 ───────────────────────────────────────────────────────────────
@@ -355,7 +355,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'Durable Functions adds stateful orchestrations to Azure Functions — workflows that survive restarts by checkpointing state to storage.',
     detail: 'Patterns: Function Chaining (sequential steps), Fan-out/Fan-in (parallel fan-out then aggregate), Async HTTP API (long-running operations), Monitor (polling loops), and Sagas. The Orchestrator function is deterministic and uses async/await.',
     learnUrl: 'https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview',
-    quizHref: '/az-204-quiz',
+    quizHref: '/exam/az-204',
     tags: ['durable functions', 'stateful', 'orchestrator', 'fan out', 'chaining', 'saga', 'long running'],
   },
   {
@@ -365,7 +365,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'Cosmos DB is a globally distributed NoSQL database with single-digit ms latency, multiple APIs, and five consistency levels.',
     detail: 'Choose the right partition key (high cardinality, even distribution). Throughput is measured in Request Units (RU/s) — 1 RU = read of 1 KB item. Consistency levels from strongest to weakest: Strong → Bounded Staleness → Session → Consistent Prefix → Eventual.',
     learnUrl: 'https://learn.microsoft.com/en-us/azure/cosmos-db/introduction',
-    quizHref: '/az-204-quiz',
+    quizHref: '/exam/az-204',
     tags: ['cosmos db', 'nosql', 'partition key', 'ru/s', 'request units', 'consistency', 'global distribution'],
   },
   {
@@ -375,7 +375,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'APIM is a gateway for publishing, securing, and monitoring APIs. Policies transform requests/responses with rate limiting, JWT validation, caching, and more.',
     detail: 'APIM policies are XML-based and applied in inbound/outbound/backend/on-error pipelines. The developer portal auto-generates documentation. Subscriptions and products control API access. Versions and revisions support API lifecycle management.',
     learnUrl: 'https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts',
-    quizHref: '/az-204-quiz',
+    quizHref: '/exam/az-204',
     tags: ['apim', 'api management', 'gateway', 'policies', 'rate limit', 'jwt', 'caching', 'developer portal'],
   },
   {
@@ -385,7 +385,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'Deployment slots let you deploy to staging, then swap with production for zero-downtime releases — swap is instant and reversible.',
     detail: 'Each slot is a live app with its own hostname. App Settings and Connection Strings can be slot-specific (sticky). The swap warms up the staging slot before redirecting traffic. Rollback is performed by swapping again.',
     learnUrl: 'https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots',
-    quizHref: '/az-204-quiz',
+    quizHref: '/exam/az-204',
     tags: ['deployment slots', 'staging', 'swap', 'zero downtime', 'app service', 'blue green'],
   },
   {
@@ -395,7 +395,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'Service Bus Queues support FIFO, duplicate detection, and dead-lettering. Topics/Subscriptions implement pub-sub fan-out.',
     detail: 'Messages up to 256 KB (1 MB on Premium tier). Sessions enable FIFO ordering for related messages. Dead-letter queue holds messages that can\'t be processed. Topics let one message be independently consumed by multiple subscriptions.',
     learnUrl: 'https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-messaging-overview',
-    quizHref: '/az-204-quiz',
+    quizHref: '/exam/az-204',
     tags: ['service bus', 'queue', 'topic', 'subscription', 'dead letter', 'fifo', 'pub sub', 'fan out'],
   },
   {
@@ -405,7 +405,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'Event Grid is push-based event routing (near-real-time, retries with backoff). Event Hub is high-throughput streaming (Kafka-compatible, partitioned).',
     detail: 'Use Event Grid for reactive event-driven architectures where events must trigger actions (e.g. blob created → run Function). Use Event Hub for telemetry ingestion at millions of events/second with replay. Storage Queue is simpler/cheaper but has no ordering or DLQ.',
     learnUrl: 'https://learn.microsoft.com/en-us/azure/event-grid/compare-messaging-services',
-    quizHref: '/az-204-quiz',
+    quizHref: '/exam/az-204',
     tags: ['event grid', 'event hub', 'storage queue', 'messaging comparison', 'pub sub', 'streaming'],
   },
   {
@@ -415,7 +415,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'Authorization Code + PKCE is the recommended OAuth 2.0 flow for SPAs and mobile apps that cannot securely store a client secret.',
     detail: 'PKCE (Proof Key for Code Exchange) replaces the client secret with a dynamically generated code verifier/challenge pair. The client generates a random code_verifier, hashes it to get code_challenge, and sends the hash with the auth request. The verifier is sent when exchanging the code for tokens.',
     learnUrl: 'https://learn.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-auth-code-flow',
-    quizHref: '/az-204-quiz',
+    quizHref: '/exam/az-204',
     tags: ['oauth', 'pkce', 'auth code', 'spa', 'mobile', 'msal', 'authorization code flow', 'token'],
   },
   {
@@ -425,7 +425,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'Azure Cache for Redis is an in-memory cache using Redis data structures: Strings, Hashes (for objects), Lists, Sets, Sorted Sets.',
     detail: 'Common patterns: Cache-Aside (lazy-load from cache, fall through to DB on miss), Write-Through, Session Store. Always set TTL (Time-To-Live) to avoid stale data. Redis Hash is ideal for storing session data or object properties.',
     learnUrl: 'https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-overview',
-    quizHref: '/az-204-quiz',
+    quizHref: '/exam/az-204',
     tags: ['redis', 'cache', 'in-memory', 'hash', 'session', 'ttl', 'cache aside', 'write through'],
   },
   {
@@ -435,7 +435,7 @@ export const knowledgeBase: KBEntry[] = [
     summary: 'Azure App Configuration centralises application settings and feature flags — update config without redeploying your app.',
     detail: 'App Configuration is different from Key Vault (which stores secrets). App Config stores non-sensitive configuration and supports feature flags with targeting filters (percentage rollout, user targeting). Integrates with .NET, Spring, and other SDKs.',
     learnUrl: 'https://learn.microsoft.com/en-us/azure/azure-app-configuration/overview',
-    quizHref: '/az-204-quiz',
+    quizHref: '/exam/az-204',
     tags: ['app configuration', 'feature flags', 'feature management', 'config', 'settings', 'feature toggle'],
   },
 ];

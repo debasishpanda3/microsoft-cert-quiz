@@ -1,5 +1,11 @@
 'use client';
 
+/**
+ * app/results/[resultId]/page.tsx
+ *
+ * Single result detail page (/results/[resultId]). Summary billboard (score, stats, actions),
+ * weak-topics panel, then a per-question answer review (options, explanation, hint for wrong answers).
+ */
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -22,34 +28,20 @@ const CERT_META: Record<string, {
     color: 'blue',
   },
   'ab-900': {
-    label: 'AB-900', quizHref: '/ab-900-quiz', learnHref: '/learn?tab=ab-900',
+    label: 'AB-900', quizHref: '/exam/ab-900', learnHref: '/learn?tab=ab-900',
     learnUrl: 'https://learn.microsoft.com/en-us/credentials/certifications/power-platform-fundamentals/',
     color: 'purple',
   },
   'az-102': {
-    label: 'AZ-102', quizHref: '/az-102-quiz', learnHref: '/learn?tab=az-102',
+    label: 'AZ-102', quizHref: '/exam/az-102', learnHref: '/learn?tab=az-102',
     learnUrl: 'https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/',
     color: 'teal',
   },
   'az-204': {
-    label: 'AZ-204', quizHref: '/az-204-quiz', learnHref: '/learn?tab=az-204',
+    label: 'AZ-204', quizHref: '/exam/az-204', learnHref: '/learn?tab=az-204',
     learnUrl: 'https://learn.microsoft.com/en-us/credentials/certifications/azure-developer/',
     color: 'orange',
   },
-};
-
-const COLOR_RING: Record<string, string> = {
-  blue: 'stroke-blue-500',
-  purple: 'stroke-purple-500',
-  teal: 'stroke-teal-500',
-  orange: 'stroke-orange-500',
-};
-
-const COLOR_BTN: Record<string, string> = {
-  blue: 'bg-blue-600 hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600',
-  purple: 'bg-purple-600 hover:bg-purple-700 dark:bg-purple-700 dark:hover:bg-purple-600',
-  teal: 'bg-teal-600 hover:bg-teal-700 dark:bg-teal-700 dark:hover:bg-teal-600',
-  orange: 'bg-orange-500 hover:bg-orange-600 dark:bg-orange-600 dark:hover:bg-orange-500',
 };
 
 function getCertMeta(id: string) {
@@ -61,25 +53,25 @@ function getCertMeta(id: string) {
 
 // SVG score ring
 function ScoreRing({
-  score, passed, color,
-}: { score: number; passed: boolean; color: string }) {
+  score, passed,
+}: { score: number; passed: boolean }) {
   const r = 52;
   const circ = 2 * Math.PI * r;
   const dash = (score / 100) * circ;
   return (
     <div className="relative inline-flex items-center justify-center">
       <svg width="136" height="136" className="-rotate-90">
-        <circle cx="68" cy="68" r={r} fill="none" strokeWidth="10" className="stroke-gray-100 dark:stroke-gray-700" />
+        <circle cx="68" cy="68" r={r} fill="none" strokeWidth="10" className="stroke-white/15" />
         <circle
           cx="68" cy="68" r={r} fill="none" strokeWidth="10"
           strokeDasharray={`${dash} ${circ}`}
           strokeLinecap="round"
-          className={COLOR_RING[color] ?? 'stroke-blue-500'}
+          className={passed ? 'stroke-emerald-400' : 'stroke-brand'}
         />
       </svg>
       <div className="absolute text-center">
-        <div className="text-3xl font-bold text-gray-900 dark:text-gray-100">{score}%</div>
-        <div className={`text-xs font-semibold ${passed ? 'text-green-600 dark:text-green-400' : 'text-red-500 dark:text-red-400'}`}>
+        <div className="text-3xl font-black text-white">{score}%</div>
+        <div className={`text-xs font-bold ${passed ? 'text-emerald-400' : 'text-brand-hover'}`}>
           {passed ? 'PASSED' : 'FAILED'}
         </div>
       </div>
@@ -160,35 +152,33 @@ function AnswerCard({ answer, index }: { answer: QuestionAnswer; index: number }
 
   return (
     <div
-      className={`rounded-xl border-2 overflow-hidden ${
-        answer.isCorrect
-          ? 'border-green-200 dark:border-green-800'
-          : 'border-red-200 dark:border-red-800'
+      className={`overflow-hidden rounded-md bg-nf-surface ring-1 ${
+        answer.isCorrect ? 'ring-emerald-500/30' : 'ring-brand/40'
       }`}
     >
       {/* question header */}
       <div
-        className={`px-5 py-3 flex items-center gap-3 ${
+        className={`flex items-center gap-3 border-l-4 px-5 py-3 ${
           answer.isCorrect
-            ? 'bg-green-50 dark:bg-green-900/20'
-            : 'bg-red-50 dark:bg-red-900/20'
+            ? 'border-emerald-400 bg-emerald-500/10'
+            : 'border-brand bg-brand/10'
         }`}
       >
         {answer.isCorrect
-          ? <CheckCircle className="h-5 w-5 shrink-0 text-green-600 dark:text-green-400" />
-          : <XCircle className="h-5 w-5 shrink-0 text-red-500 dark:text-red-400" />
+          ? <CheckCircle className="h-5 w-5 shrink-0 text-emerald-400" />
+          : <XCircle className="h-5 w-5 shrink-0 text-brand-hover" />
         }
         <div className="flex flex-wrap items-center gap-2 min-w-0">
-          <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">Q{index + 1}</span>
+          <span className="text-sm font-bold text-white">Q{index + 1}</span>
           {answer.topic && (
-            <span className="rounded-full bg-gray-200 dark:bg-gray-700 px-2 py-0.5 text-xs text-gray-600 dark:text-gray-400">
+            <span className="rounded-sm bg-white/10 px-2 py-0.5 text-xs text-slate-300">
               {answer.topic}
             </span>
           )}
-          <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+          <span className={`rounded-sm px-2 py-0.5 text-xs font-bold ${
             answer.isCorrect
-              ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400'
-              : 'bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400'
+              ? 'bg-emerald-500/20 text-emerald-300'
+              : 'bg-brand/25 text-brand-hover'
           }`}>
             {answer.isCorrect ? 'Correct' : 'Incorrect'}
           </span>
@@ -197,7 +187,7 @@ function AnswerCard({ answer, index }: { answer: QuestionAnswer; index: number }
 
       {/* question text */}
       <div className="px-5 pt-4 pb-3">
-        <p className="font-medium text-gray-900 dark:text-gray-100 leading-relaxed">{answer.question}</p>
+        <p className="font-semibold text-white leading-relaxed">{answer.question}</p>
       </div>
 
       {/* answer options */}
@@ -206,21 +196,21 @@ function AnswerCard({ answer, index }: { answer: QuestionAnswer; index: number }
           {options.map((opt, i) => {
             const isSelected = i === answer.selectedAnswer;
             const isCorrect = i === answer.correctAnswer;
-            let cls = 'rounded-lg border-2 px-4 py-2.5 text-sm ';
+            let cls = 'rounded px-4 py-2.5 text-sm ';
             if (isCorrect) {
-              cls += 'border-green-400 dark:border-green-600 bg-green-50 dark:bg-green-900/20 text-green-800 dark:text-green-300';
+              cls += 'bg-emerald-500/15 text-emerald-200 ring-1 ring-emerald-400/60';
             } else if (isSelected && !answer.isCorrect) {
-              cls += 'border-red-400 dark:border-red-600 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400';
+              cls += 'bg-brand/15 text-brand-hover ring-1 ring-brand/60';
             } else {
-              cls += 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400';
+              cls += 'bg-nf-line text-slate-400';
             }
             return (
               <div key={i} className={cls}>
                 <div className="flex items-start gap-2">
-                  <span className="shrink-0 font-semibold">{String.fromCharCode(65 + i)}.</span>
+                  <span className="shrink-0 font-bold">{String.fromCharCode(65 + i)}.</span>
                   <span>{opt}</span>
-                  {isCorrect && <CheckCircle className="ml-auto h-4 w-4 shrink-0 text-green-600 dark:text-green-400 mt-0.5" />}
-                  {isSelected && !isCorrect && <XCircle className="ml-auto h-4 w-4 shrink-0 text-red-500 dark:text-red-400 mt-0.5" />}
+                  {isCorrect && <CheckCircle className="ml-auto h-4 w-4 shrink-0 text-emerald-400 mt-0.5" />}
+                  {isSelected && !isCorrect && <XCircle className="ml-auto h-4 w-4 shrink-0 text-brand-hover mt-0.5" />}
                 </div>
               </div>
             );
@@ -230,44 +220,45 @@ function AnswerCard({ answer, index }: { answer: QuestionAnswer; index: number }
         // fallback for results saved before options were added
         <div className="px-5 pb-4 space-y-1 text-sm">
           <div>
-            <span className="font-medium text-gray-700 dark:text-gray-300">Your answer: </span>
-            <span className={answer.isCorrect ? 'text-green-600 dark:text-green-400' : 'text-red-500 dark:text-red-400'}>
+            <span className="font-medium text-slate-300">Your answer: </span>
+            <span className={answer.isCorrect ? 'text-emerald-400' : 'text-brand-hover'}>
               {answer.selectedAnswer >= 0 ? `Option ${answer.selectedAnswer + 1}` : 'Not answered'}
             </span>
           </div>
           {!answer.isCorrect && (
             <div>
-              <span className="font-medium text-gray-700 dark:text-gray-300">Correct: </span>
-              <span className="text-green-600 dark:text-green-400">Option {answer.correctAnswer + 1}</span>
+              <span className="font-medium text-slate-300">Correct: </span>
+              <span className="text-emerald-400">Option {answer.correctAnswer + 1}</span>
             </div>
           )}
         </div>
       )}
 
       {/* explanation */}
-      <div className="mx-5 mb-4 rounded-lg bg-gray-50 dark:bg-gray-900/40 border dark:border-gray-700 px-4 py-3">
-        <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Explanation</div>
-        <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">{answer.explanation}</p>
+      <div className="mx-5 mb-4 rounded bg-black/40 ring-1 ring-white/10 px-4 py-3">
+        <div className="mb-1 text-xs font-bold uppercase tracking-wide text-slate-400">Explanation</div>
+        <p className="text-sm text-slate-300 leading-relaxed">{answer.explanation}</p>
       </div>
 
       {/* hint panel — only for wrong answers */}
       {!answer.isCorrect && (
-        <div className="mx-5 mb-4 rounded-lg border border-amber-200 dark:border-amber-800 overflow-hidden">
+        <div className="mx-5 mb-4 overflow-hidden rounded ring-1 ring-amber-400/30">
           <button
             onClick={() => setHintOpen((v) => !v)}
-            className="w-full flex items-center justify-between px-4 py-3 bg-amber-50 dark:bg-amber-900/20 text-left"
+            aria-expanded={hintOpen}
+            className="w-full flex items-center justify-between px-4 py-3 bg-amber-400/10 text-left transition hover:bg-amber-400/15"
           >
             <div className="flex items-center gap-2">
-              <Lightbulb className="h-4 w-4 text-amber-500 dark:text-amber-400" />
-              <span className="text-sm font-semibold text-amber-700 dark:text-amber-400">Study Hint</span>
+              <Lightbulb className="h-4 w-4 text-amber-400" />
+              <span className="text-sm font-bold text-amber-300">Study Hint</span>
             </div>
             {hintOpen
-              ? <ChevronUp className="h-4 w-4 text-amber-600 dark:text-amber-400" />
-              : <ChevronDown className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+              ? <ChevronUp className="h-4 w-4 text-amber-300" />
+              : <ChevronDown className="h-4 w-4 text-amber-300" />
             }
           </button>
           {hintOpen && (
-            <div className="px-4 py-3 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300 leading-relaxed border-t border-amber-200 dark:border-amber-800">
+            <div className="animate-fade-in border-t border-amber-400/20 bg-black/40 px-4 py-3 text-sm leading-relaxed text-slate-300">
               <p>{hint}</p>
             </div>
           )}
@@ -294,10 +285,10 @@ export default function ResultDetailPage({ params }: { params: { resultId: strin
 
   if (isLoading || !result) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center">
+      <div className="flex min-h-[60vh] items-center justify-center bg-nf-bg">
         <div className="text-center">
-          <div className="mb-4 h-12 w-12 animate-spin rounded-full border-4 border-blue-600 border-t-transparent mx-auto" />
-          <p className="text-gray-600 dark:text-gray-400">Loading result…</p>
+          <div className="mb-4 h-12 w-12 animate-spin rounded-full border-4 border-brand border-t-transparent mx-auto" />
+          <p className="text-slate-400">Loading result…</p>
         </div>
       </div>
     );
@@ -317,27 +308,30 @@ export default function ResultDetailPage({ params }: { params: { resultId: strin
   const sortedWeakTopics = Object.entries(weakTopics).sort((a, b) => b[1] - a[1]);
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="min-h-screen bg-nf-bg px-[4%] py-8">
       <div className="mx-auto max-w-4xl">
 
-        {/* ── summary card ── */}
-        <div className="mb-8 overflow-hidden rounded-xl border dark:border-gray-700 bg-white dark:bg-gray-800 shadow-lg">
-          <div className={`px-8 py-6 flex flex-wrap items-center gap-8 ${
-            passed
-              ? 'bg-gradient-to-r from-green-500 to-green-600'
-              : 'bg-gradient-to-r from-red-500 to-orange-500'
-          } text-white`}>
-            <ScoreRing score={result.score} passed={passed} color={cert.color} />
+        {/* ── summary billboard ── */}
+        <div className="animate-fade-up mb-8 overflow-hidden rounded-md bg-nf-surface ring-1 ring-white/10">
+          <div
+            className="relative flex flex-wrap items-center gap-8 px-8 py-8 text-white"
+            style={{
+              background: passed
+                ? 'radial-gradient(ellipse at 20% 0%, rgba(16,185,129,0.35) 0%, #181818 70%)'
+                : 'radial-gradient(ellipse at 20% 0%, rgba(229,9,20,0.4) 0%, #181818 70%)',
+            }}
+          >
+            <ScoreRing score={result.score} passed={passed} />
             <div className="flex-1 min-w-0">
-              <div className="mb-1 text-sm font-medium opacity-80">
+              <div className="mb-1 text-sm font-medium text-slate-400">
                 {new Date(result.completedAt).toLocaleDateString('en-US', {
                   weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
                 })}
               </div>
-              <h1 className="text-2xl font-bold">
-                {passed ? '🎉 Well done!' : '📖 Keep studying!'}
+              <h1 className="display-heading text-3xl font-black sm:text-4xl">
+                {passed ? 'Well done!' : 'Keep studying!'}
               </h1>
-              <p className="mt-1 opacity-90">
+              <p className="mt-2 max-w-lg text-slate-300">
                 {passed
                   ? 'You passed the quiz. Review any wrong answers below to reinforce your knowledge.'
                   : 'You didn\'t pass this time. Use the study hints below to target your weak areas.'}
@@ -346,16 +340,16 @@ export default function ResultDetailPage({ params }: { params: { resultId: strin
           </div>
 
           {/* stats row */}
-          <div className="grid grid-cols-2 gap-px bg-gray-100 dark:bg-gray-700 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-px bg-white/10 sm:grid-cols-4">
             {[
               { label: 'Score', value: `${result.score}%` },
               { label: 'Correct', value: `${result.correctCount} / ${result.totalQuestions}` },
               { label: 'Time taken', value: formatTime(result.timeTaken) },
               { label: 'Wrong answers', value: String(wrongAnswers.length) },
             ].map(({ label, value }) => (
-              <div key={label} className="bg-white dark:bg-gray-800 px-5 py-4 text-center">
-                <div className="text-xl font-bold text-gray-900 dark:text-gray-100">{value}</div>
-                <div className="text-xs text-gray-500 dark:text-gray-400">{label}</div>
+              <div key={label} className="bg-nf-surface px-5 py-4 text-center">
+                <div className="text-xl font-black text-white">{value}</div>
+                <div className="text-xs text-slate-400">{label}</div>
               </div>
             ))}
           </div>
@@ -364,13 +358,13 @@ export default function ResultDetailPage({ params }: { params: { resultId: strin
           <div className="flex flex-wrap gap-3 px-6 py-5">
             <Link
               href={cert.quizHref}
-              className={`flex items-center gap-2 rounded-lg px-5 py-2.5 font-medium text-white transition-colors ${COLOR_BTN[cert.color]}`}
+              className="flex items-center gap-2 rounded bg-white px-5 py-2.5 text-sm font-bold text-black transition hover:bg-white/75"
             >
               <RotateCcw className="h-4 w-4" /> Retake {cert.label}
             </Link>
             <Link
               href={cert.learnHref}
-              className="flex items-center gap-2 rounded-lg border dark:border-gray-600 bg-white dark:bg-gray-800 px-5 py-2.5 font-medium text-gray-700 dark:text-gray-300 transition-colors hover:bg-gray-50 dark:hover:bg-gray-700"
+              className="flex items-center gap-2 rounded bg-slate-500/40 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-slate-500/25"
             >
               <BookOpen className="h-4 w-4" /> Study Cheatsheet
             </Link>
@@ -378,13 +372,13 @@ export default function ResultDetailPage({ params }: { params: { resultId: strin
               href={cert.learnUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-lg border dark:border-gray-600 bg-white dark:bg-gray-800 px-5 py-2.5 font-medium text-gray-700 dark:text-gray-300 transition-colors hover:bg-gray-50 dark:hover:bg-gray-700"
+              className="flex items-center gap-2 rounded bg-slate-500/40 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-slate-500/25"
             >
               MS Learn <ExternalLink className="h-4 w-4" />
             </a>
             <Link
               href="/results"
-              className="flex items-center gap-2 rounded-lg border dark:border-gray-600 bg-white dark:bg-gray-800 px-5 py-2.5 font-medium text-gray-700 dark:text-gray-300 transition-colors hover:bg-gray-50 dark:hover:bg-gray-700"
+              className="flex items-center gap-2 rounded bg-slate-500/40 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-slate-500/25"
             >
               <Home className="h-4 w-4" /> Dashboard
             </Link>
@@ -393,22 +387,22 @@ export default function ResultDetailPage({ params }: { params: { resultId: strin
 
         {/* ── weak topics panel ── */}
         {sortedWeakTopics.length > 0 && (
-          <div className="mb-8 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/10 p-5">
+          <div className="animate-fade-up mb-8 rounded-md bg-amber-400/10 p-5 ring-1 ring-amber-400/30" style={{ animationDelay: '0.1s' }}>
             <div className="flex items-center gap-2 mb-3">
-              <Lightbulb className="h-5 w-5 text-amber-500 dark:text-amber-400" />
-              <h2 className="font-bold text-amber-800 dark:text-amber-300">Areas to Review</h2>
+              <Lightbulb className="h-5 w-5 text-amber-400" />
+              <h2 className="font-bold text-amber-300">Areas to Review</h2>
             </div>
-            <p className="text-sm text-amber-700 dark:text-amber-400 mb-4">
-              You missed questions in these topics. Expand the <span className="font-semibold">Study Hint</span> on each wrong answer below for targeted study tips.
+            <p className="mb-4 text-sm text-slate-300">
+              You missed questions in these topics. Expand the <span className="font-semibold text-white">Study Hint</span> on each wrong answer below for targeted study tips.
             </p>
             <div className="flex flex-wrap gap-2">
               {sortedWeakTopics.map(([topic, count]) => (
                 <span
                   key={topic}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 dark:bg-amber-900/30 px-3 py-1 text-xs font-medium text-amber-800 dark:text-amber-300"
+                  className="inline-flex items-center gap-1.5 rounded-sm bg-white/10 px-3 py-1 text-xs font-medium text-slate-200"
                 >
                   {topic}
-                  <span className="rounded-full bg-amber-200 dark:bg-amber-800 px-1.5 py-0.5 text-amber-900 dark:text-amber-200">
+                  <span className="rounded-sm bg-brand px-1.5 py-0.5 font-bold text-white">
                     {count} missed
                   </span>
                 </span>
@@ -420,24 +414,24 @@ export default function ResultDetailPage({ params }: { params: { resultId: strin
         {/* ── answer review ── */}
         <div>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100">Answer Review</h2>
-            <div className="flex rounded-lg border dark:border-gray-700 bg-gray-100 dark:bg-gray-800 p-1">
+            <h2 className="text-xl font-bold text-white">Answer Review</h2>
+            <div className="flex rounded bg-nf-line p-1">
               <button
                 onClick={() => setFilter('all')}
-                className={`rounded-md px-4 py-1.5 text-sm font-medium transition-all ${
+                className={`rounded-sm px-4 py-1.5 text-sm font-bold transition ${
                   filter === 'all'
-                    ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 shadow-sm'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
+                    ? 'bg-white text-black'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
                 All ({result.answers.length})
               </button>
               <button
                 onClick={() => setFilter('wrong')}
-                className={`rounded-md px-4 py-1.5 text-sm font-medium transition-all ${
+                className={`rounded-sm px-4 py-1.5 text-sm font-bold transition ${
                   filter === 'wrong'
-                    ? 'bg-white dark:bg-gray-700 text-red-600 dark:text-red-400 shadow-sm'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
+                    ? 'bg-brand text-white'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
                 Wrong only ({wrongAnswers.length})
@@ -446,9 +440,9 @@ export default function ResultDetailPage({ params }: { params: { resultId: strin
           </div>
 
           {visibleAnswers.length === 0 ? (
-            <div className="rounded-xl border dark:border-gray-700 bg-white dark:bg-gray-800 p-10 text-center">
-              <Award className="mx-auto mb-3 h-12 w-12 text-green-500 dark:text-green-400" />
-              <p className="font-semibold text-gray-900 dark:text-gray-100">Perfect score! No wrong answers.</p>
+            <div className="rounded-md bg-nf-surface p-10 text-center ring-1 ring-white/10">
+              <Award className="mx-auto mb-3 h-12 w-12 text-emerald-400" />
+              <p className="font-semibold text-white">Perfect score! No wrong answers.</p>
             </div>
           ) : (
             <div className="space-y-5">

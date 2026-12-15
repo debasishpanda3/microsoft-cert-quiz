@@ -1,5 +1,12 @@
 'use client';
 
+/**
+ * components/shared/DashboardShell.tsx
+ *
+ * Homepage progress dashboard. Sections: profile and gamification header (avatar, level
+ * progress, inline edit form), key metrics grid, certification readiness grid with filter pills,
+ * and a weak-topics remediation panel.
+ */
 import React, { useState, useEffect, useMemo, useCallback, memo } from 'react';
 import Link from 'next/link';
 import {
@@ -84,7 +91,7 @@ export const DashboardShell = memo(function DashboardShell({
   return (
     <div className="w-full space-y-6">
       {/* ── Profile & Gamification Header ── */}
-      <div className="rounded-2xl border border-blue-500/30 bg-[#090e1c] p-5 shadow-2xl shadow-blue-950/40 relative overflow-hidden">
+      <div className="rounded-2xl border border-blue-500/30 bg-nf-surface p-5 shadow-2xl shadow-blue-950/40 relative overflow-hidden">
         <div className="absolute left-0 right-0 top-0 h-1 bg-gradient-to-r from-blue-600 via-sky-400 to-indigo-600" />
 
         <div className="flex flex-wrap items-center justify-between gap-5">
@@ -92,7 +99,7 @@ export const DashboardShell = memo(function DashboardShell({
           <div className="flex items-center gap-4">
             <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600/20 border-2 border-blue-500/40 text-2xl shadow-lg shadow-blue-600/20">
               {profile.avatar || '👨‍💻'}
-              <div className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-[10px] font-black text-white border-2 border-[#090e1c]">
+              <div className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-[10px] font-black text-white border-2 border-nf-surface">
                 L{levelInfo.level}
               </div>
             </div>
@@ -143,14 +150,14 @@ export const DashboardShell = memo(function DashboardShell({
               value={editName}
               onChange={(e) => setEditName(e.target.value)}
               placeholder="Your Name"
-              className="rounded-lg border border-slate-700 bg-[#050811] px-3 py-1.5 text-xs text-white outline-none focus:border-blue-500"
+              className="rounded-lg border border-slate-700 bg-nf-black px-3 py-1.5 text-xs text-white outline-none focus:border-blue-500"
             />
             <input
               type="text"
               value={editRole}
               onChange={(e) => setEditRole(e.target.value)}
               placeholder="Job Title"
-              className="rounded-lg border border-slate-700 bg-[#050811] px-3 py-1.5 text-xs text-white outline-none focus:border-blue-500"
+              className="rounded-lg border border-slate-700 bg-nf-black px-3 py-1.5 text-xs text-white outline-none focus:border-blue-500"
             />
             <button
               type="submit"
@@ -164,22 +171,22 @@ export const DashboardShell = memo(function DashboardShell({
 
       {/* ── Key Metrics Grid ── */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="rounded-xl border border-slate-800 bg-[#090e1c] p-4 text-center">
+        <div className="rounded-xl border border-slate-800 bg-nf-surface p-4 text-center">
           <div className="flex justify-center mb-1 text-blue-400"><Target className="h-4 w-4" /></div>
           <div className="text-lg md:text-xl font-bold text-white">{readyCount} / 38</div>
           <div className="text-[11px] text-slate-400">Exam Ready</div>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-[#090e1c] p-4 text-center">
+        <div className="rounded-xl border border-slate-800 bg-nf-surface p-4 text-center">
           <div className="flex justify-center mb-1 text-sky-400"><TrendingUp className="h-4 w-4" /></div>
           <div className="text-lg md:text-xl font-bold text-white">{results.length} Attempts</div>
           <div className="text-[11px] text-slate-400">Passed: {totalPassed} ({avgScore}% avg)</div>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-[#090e1c] p-4 text-center">
+        <div className="rounded-xl border border-slate-800 bg-nf-surface p-4 text-center">
           <div className="flex justify-center mb-1 text-amber-400"><Award className="h-4 w-4" /></div>
           <div className="text-lg md:text-xl font-bold text-white">{profile.badges.length}</div>
           <div className="text-[11px] text-slate-400">Badges Earned</div>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-[#090e1c] p-4 text-center">
+        <div className="rounded-xl border border-slate-800 bg-nf-surface p-4 text-center">
           <div className="flex justify-center mb-1 text-emerald-400"><Clock className="h-4 w-4" /></div>
           <div className="text-lg md:text-xl font-bold text-white">{formatTime(profile.studyTimeSeconds || 0)}</div>
           <div className="text-[11px] text-slate-400">Study Time</div>
@@ -187,7 +194,7 @@ export const DashboardShell = memo(function DashboardShell({
       </div>
 
       {/* ── Certification Readiness Grid ── */}
-      <div className="rounded-2xl border border-slate-800 bg-[#090e1c] p-5">
+      <div className="rounded-2xl border border-slate-800 bg-nf-surface p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
             <h3 className="text-sm font-bold text-white">Certification Readiness Tracker</h3>
@@ -203,7 +210,7 @@ export const DashboardShell = memo(function DashboardShell({
                 className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-all ${
                   categoryFilter === f
                     ? 'bg-blue-600 text-white'
-                    : 'bg-[#060913] border border-slate-800 text-slate-400 hover:text-white'
+                    : 'bg-nf-bg border border-slate-800 text-slate-400 hover:text-white'
                 }`}
               >
                 {f}
@@ -216,7 +223,7 @@ export const DashboardShell = memo(function DashboardShell({
           {filteredReadiness.slice(0, 12).map((cert) => (
             <div
               key={cert.certId}
-              className="rounded-xl border border-slate-800/90 bg-[#060913] p-3 hover:border-blue-500/40 transition-all flex flex-col justify-between"
+              className="rounded-xl border border-slate-800/90 bg-nf-bg p-3 hover:border-blue-500/40 transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-1">
@@ -263,7 +270,7 @@ export const DashboardShell = memo(function DashboardShell({
 
       {/* ── Weak Topics Targeted Remediation ── */}
       {weakTopics.length > 0 && (
-        <div className="rounded-2xl border border-amber-500/20 bg-[#0a0f1d] p-5">
+        <div className="rounded-2xl border border-amber-500/20 bg-nf-bg p-5">
           <div className="flex items-center gap-2 mb-3">
             <AlertCircle className="h-4 w-4 text-amber-400" />
             <h3 className="text-sm font-bold text-white">Targeted Weak Topic Remediation</h3>
@@ -272,7 +279,7 @@ export const DashboardShell = memo(function DashboardShell({
             {weakTopics.slice(0, 4).map((wt) => (
               <div
                 key={`${wt.certCode}-${wt.topic}`}
-                className="rounded-xl border border-slate-800 bg-[#060913] p-3 flex items-center justify-between gap-3"
+                className="rounded-xl border border-slate-800 bg-nf-bg p-3 flex items-center justify-between gap-3"
               >
                 <div>
                   <span className="text-[10px] font-bold text-blue-400">{wt.certCode}</span>

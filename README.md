@@ -1,650 +1,432 @@
-# CertQuiz — Microsoft Certification Practice Platform
+# CertQuiz.ai — Cloud & AI Certification Practice Platform
 
-> A fully client-side, zero-backend web application for practising Microsoft Azure and Power Platform certification exams. Features curated quizzes, interactive cheatsheets, a results dashboard, full-text search, and an AI-free custom quiz generator that turns any pasted text into a scored quiz.
+> A browser-based practice platform for **48 certification exams** across Anthropic, Microsoft (Azure AI, Azure Core, Power Platform, GitHub), Databricks, SAP, Salesforce and ServiceNow. Netflix-style browsing, timed quizzes, cheatsheets, a results dashboard, XP / badges, search, an AI tutor chat and a custom quiz generator. Progress is stored in the browser (`localStorage`); there is no required backend.
 
 ---
 
 ## Table of Contents
 
-1. [Project Goal](#1-project-goal)
-2. [What Was Achieved](#2-what-was-achieved)
-3. [Tech Stack](#3-tech-stack)
-4. [Quick Start](#4-quick-start)
-5. [Feature Guide](#5-feature-guide)
-6. [Project Structure](#6-project-structure)
+1. [Features](#1-features)
+2. [Tech Stack](#2-tech-stack)
+3. [Quick Start](#3-quick-start)
+4. [Routes](#4-routes)
+5. [Project Structure](#5-project-structure)
+6. [UI Overview](#6-ui-overview)
 7. [Data & State Model](#7-data--state-model)
-8. [Architecture & KT](#8-architecture--kt)
+8. [Architecture](#8-architecture)
 9. [Design System](#9-design-system)
-10. [Best Practices & Code Review](#10-best-practices--code-review)
-11. [Extending the Project](#11-extending-the-project)
+10. [Extending the Project](#10-extending-the-project)
+11. [Testing & Validation](#11-testing--validation)
 12. [Deployment](#12-deployment)
 13. [Known Limitations](#13-known-limitations)
 
 ---
 
-## 1. Project Goal
+## 1. Features
 
-CertQuiz started as a minimal AZ-900 quiz app and evolved into a full study platform. The core goals are:
-
-| Goal | Status |
+| Area | What it does |
 |---|---|
-| Provide free, browser-only practice quizzes for Microsoft certs | ✅ |
-| Cover AZ-900, AB-900, AZ-102, AZ-204 with 20–40 questions each | ✅ |
-| Provide per-topic cheatsheets linked to official MS Learn | ✅ |
-| Track quiz history with score trends and per-topic accuracy | ✅ |
-| Let users search across all questions and concepts | ✅ |
-| Let users generate quizzes from any pasted text | ✅ |
-| Run with zero backend — no server, no database, no API keys | ✅ |
-| Support light/dark mode respecting system preference | ✅ |
+| **Exam catalogue** | 48 exams in one registry ([`lib/exam-registry.ts`](lib/exam-registry.ts)), grouped into 9 categories |
+| **Homepage** | Netflix-style: intro splash, "Ace All Your Certifications." hero, scrolling rows (Trending, Quick Sessions, per category), AI search, skills wall, progress dashboard |
+| **Quizzes** | One generic route `/exam/[examId]` for every exam; 15-second sprint mode (draining timer, speed-bonus points, streaks), single- and multiple-choice, scenario text, explanations with live MS Learn links |
+| **Guest limit** | Guests see the first 5 questions, then a sign-in wall (client-side auth, see [Known Limitations](#13-known-limitations)) |
+| **Results** | Dashboard with per-exam stats, sparkline, topic breakdown, attempt history, and a per-question review |
+| **Profile** | XP, levels, streaks, badges, certifications in progress, weak topics, editable avatar |
+| **Cheatsheets** | `/learn` — per-vendor tabs with searchable concept cards |
+| **Search** | `/search?q=` over the knowledge base and all question banks, merged with live MS Learn modules |
+| **AI tutor** | `/chat` full page and a floating widget on every page; answers from the exam registry and question banks |
+| **Inspire** | `/inspire` - Instagram-reels-style snap feed of founder quotes (each with a source), IBM history, achievements and recent acquisitions (Confluent, HRL Laboratories, HashiCorp, Red Hat), live AI/tech headlines from Hacker News, and downloadable phone/desktop wallpapers generated as SVG/PNG; double-tap to like, save, share, daily streak |
+| **People directory** | Skills Wall > People tab: 1,222 dummy employees at IBM Bhubaneswar (70% SAP, 30% Microsoft, Salesforce, SAP SuccessFactors, ServiceNow, Power Platform AI) with skills, experience, availability and a Slack contact. Data is generated in `lib/talent-data.ts`; set `NEXT_PUBLIC_SLACK_TEAM_ID` to enable the "Message on Slack" deep link |
+| **Mind map** | `/mindmap` — SVG radial map of topics and their questions |
+| **Custom quiz** | `/custom-quiz` — paste text and get a generated, scored quiz (heuristic, not LLM) |
+| **Dev KT** | `/kt` — in-app developer onboarding and architecture notes |
+
+Exam categories: Anthropic Claude & MCP (6), Azure AI & GenAI (25), Azure Core & Developer (3), Power Platform (1), GitHub & Security (3), Databricks & Lakehouse (2), SAP Enterprise ERP (2), Salesforce CRM & AI (3), ServiceNow Cloud Platform (3).
 
 ---
 
-## 2. What Was Achieved
+## 2. Tech Stack
 
-### Quizzes (4 certifications)
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 16.2.7 (App Router) |
+| UI | React 19.2.4, Tailwind CSS 4, Lucide icons |
+| Language | TypeScript 5 (strict) |
+| Fonts | Inter, Plus Jakarta Sans, JetBrains Mono (`next/font`) |
+| Persistence | Browser `localStorage` |
+| Testing | Vitest 4 + Testing Library (jsdom) |
+| Lint | ESLint 9 + `eslint-config-next` |
 
-| Exam | Title | Questions | Theme |
-|---|---|---|---|
-| AZ-900 | Microsoft Azure Fundamentals | 20 | Blue |
-| AB-900 | Microsoft Power Platform Fundamentals | 40 | Purple |
-| AZ-102 | Microsoft Azure Administrator | 20 | Teal |
-| AZ-204 | Developing Solutions for Microsoft Azure | 20 | Orange |
-
-Each quiz features: topic badge, A/B/C/D letter options, progress bar, question overview grid with answered/unanswered legend, and breadcrumb to the related cheatsheet.
-
-### Learn (Cheatsheets)
-
-A single `/learn` page with 4 tabs. Each tab contains:
-- Exam metadata card (passing score, duration, question count, price)
-- Domain weight breakdown
-- Thematic section cards (6–8 sections per cert) with term → definition rows
-- Direct MS Learn module links per section
-
-### Results Dashboard
-
-- Per-certification stat cards with best score, attempt count, last attempt date
-- SVG sparkline showing score progression across attempts
-- Per-topic accuracy bars colour-coded green/amber/red
-- Full attempt history table with pass/fail badge
-- Expandable per-answer detail view with collapsible "Study Hint" per wrong answer
-
-### Search
-
-Full-text keyword search across all 100 quiz questions and 35 knowledge-base articles. Instant results as you type (220 ms debounce). Article cards show expandable detail + MS Learn link + quiz CTA. Question cards show "Reveal answer" toggle with highlighted correct option + explanation.
-
-### Custom Quiz Generator
-
-Four-step flow — Configure → Generating → Quiz → Results:
-- Paste any text (article, notes, docs) — min 150 characters
-- Choose 5 / 10 / 15 / 20 questions
-- Choose Easy / Medium / Hard / Mixed difficulty
-- Generator analyses sentences, detects up to 4 topic categories, and produces three question templates: Definition (`What is X?`), Fill-blank (`Complete: _____`), Factual (`Which is TRUE?`)
-- Results screen with SVG score ring, per-topic accuracy bars, per-question review with source sentence reveal
+> This Next.js version has breaking changes from older releases. Read the relevant guide in `node_modules/next/dist/docs/` before changing framework-level code (see [`AGENTS.md`](AGENTS.md)).
 
 ---
 
-## 3. Tech Stack
-
-| Layer | Technology | Version |
-|---|---|---|
-| Framework | Next.js (App Router) | 16.2.7 |
-| Language | TypeScript | 5.x |
-| Styling | Tailwind CSS | 4.x |
-| UI Icons | Lucide React | 1.17.0 |
-| Class merging | clsx + tailwind-merge | latest |
-| Runtime | React | 19.2.4 |
-| Persistence | Browser localStorage | — |
-| Fonts | Geist Sans + Geist Mono (via `next/font`) | — |
-
-**Zero runtime dependencies** beyond the above. No database, no API, no auth service.
-
----
-
-## 4. Quick Start
+## 3. Quick Start
 
 ```bash
-# Clone / navigate to project
-cd microsoft-cert-quiz
-
-# Install dependencies
 npm install
+npm run dev            # http://localhost:3000
 
-# Start development server (http://localhost:3000)
-npm run dev
+npm run build          # production build
+npm start              # serve the production build
 
-# Type-check (zero errors expected)
-npx tsc --noEmit
-
-# Production build
-npm run build
-
-# Serve production build
-npm start
-
-# Lint
-npm run lint
+npm run lint           # ESLint
+npm test               # Vitest, single run
+npm run test:watch     # Vitest, watch mode
+npm run test:coverage  # coverage for lib/ and components/
+npx tsc --noEmit       # type-check
 ```
 
----
+### Environment variables
 
-## 5. Feature Guide
+Copy [`.env.example`](.env.example) to `.env.local`. Nothing is required today:
 
-### Taking a Certification Quiz
-
-1. Open the header **Quizzes** dropdown → pick a cert (AZ-900, AB-900, AZ-102, AZ-204)
-2. Answer questions by clicking an option — A/B/C/D letter badges turn purple on selection
-3. Use **Previous / Next** or click any number in the question grid to jump
-4. The **Submit Quiz** button activates only when every question is answered
-5. Results are saved to `localStorage` automatically
-
-### Using the Learn Page
-
-1. Navigate to `/learn` (or click a cert in the **Learn** dropdown)
-2. Switch tabs with the pill selector — the URL query `?tab=az-900` deep-links to a specific exam
-3. Each section card has an **MS Learn** link to the official module
-4. The **Study Tip** banner at the bottom links back to the quiz
-
-### Reading Your Results
-
-- `/results` — dashboard with per-cert cards and full history
-- Click any row → `/results/[id]` — detail page with:
-  - Score ring (animated SVG)
-  - Weak topics panel
-  - All / Wrong-only toggle
-  - Per-question collapsible Study Hints
-
-### Searching
-
-- Click the 🔍 icon in the header → type query → press Enter or click Search
-- Navigates to `/search?q=your+query`
-- Click suggested topic chips to pre-populate the search
-- Results split into **Concepts & Articles** and **Practice Questions** sections
-
-### Custom Quiz Generator
-
-1. Navigate to `/custom-quiz` (header → Quizzes → Custom Quiz)
-2. Paste study material (min 150 characters, any language)
-3. Set question count (5 / 10 / 15 / 20) and difficulty (Easy / Medium / Hard / Mixed)
-4. Click **Generate** — questions appear in under a second
-5. Take the quiz, then review wrong answers with the source sentence shown
+| Variable | Purpose |
+|---|---|
+| `MS_LEARN_API_KEY` | Optional. The MS Learn Catalog API is public today |
+| `NEXT_PUBLIC_APP_URL` | Optional. Absolute URLs for OG tags |
+| `NEXT_PUBLIC_V1_URL` | Optional. URL of the frozen v1 deployment (git tag `v1`). When set, the header and footer show a "v1 UI" link; when empty the link is hidden |
+| `NEXT_PUBLIC_SLACK_TEAM_ID` | Optional. Slack workspace ID; enables the "Message on Slack" link in the People directory |
 
 ---
 
-## 6. Project Structure
+## 4. Routes
+
+| Route | File | Purpose |
+|---|---|---|
+| `/` | `app/page.tsx` | Homepage (Server Component) |
+| `/exam/[examId]` | `app/exam/[examId]/page.tsx` | Quiz for any exam in the registry |
+| `/quiz` | `app/quiz/page.tsx` | AZ-900 quiz (direct JSON import) |
+| `/learn` | `app/learn/page.tsx` | Cheatsheets |
+| `/search` | `app/search/page.tsx` | Search (wrapped in `Suspense`) |
+| `/results`, `/results/[resultId]` | `app/results/...` | Dashboard and result detail |
+| `/profile` | `app/profile/page.tsx` | XP, badges, certifications, weak topics |
+| `/chat` | `app/chat/page.tsx` | AI tutor |
+| `/inspire` | `app/inspire/page.tsx` | Inspire feed: quotes, IBM facts, tech news |
+| `/mindmap` | `app/mindmap/page.tsx` | Topic mind map |
+| `/custom-quiz` | `app/custom-quiz/page.tsx` | Generate a quiz from pasted text |
+| `/kt` | `app/kt/page.tsx` | Developer knowledge transfer |
+| `GET /api/ms-learn[?cert=]` | `app/api/ms-learn/route.ts` | Server-side MS Learn module lookup, cached 24 h |
+| `GET /api/news` | `app/api/news/route.ts` | Latest AI/tech headlines (Hacker News via Algolia), cached 15 min; empty list on error |
+
+Old per-exam URLs (`/gh-300-quiz`, `/gh-600-quiz`, `/gh-900-quiz`, `/ab-900-quiz`, `/az-102-quiz`, `/az-204-quiz`) permanently redirect to `/exam/<id>` (see [`next.config.ts`](next.config.ts)).
+
+---
+
+## 5. Project Structure
 
 ```
 microsoft-cert-quiz/
+├── app/                        # Next.js App Router
+│   ├── layout.tsx              # Root layout: ThemeProvider, Header, Footer, chatbot widget
+│   ├── globals.css             # Design tokens, utilities, animations
+│   ├── page.tsx                # Homepage
+│   ├── api/ms-learn/  api/news/ # MS Learn + tech-news route handlers
+│   ├── inspire/                # Inspire feed page
+│   ├── exam/[examId]/          # Generic quiz route
+│   ├── quiz/  learn/  search/  # AZ-900 quiz, cheatsheets, search
+│   ├── results/  profile/      # Results dashboard + detail, profile
+│   └── chat/  mindmap/  custom-quiz/  kt/
 │
-├── app/                            # Next.js App Router pages
-│   ├── layout.tsx                  # Root layout — ThemeProvider, Header, Footer
-│   ├── globals.css                 # Design tokens + global utilities
-│   ├── page.tsx                    # Homepage (Server Component)
-│   │
-│   ├── quiz/page.tsx               # AZ-900 quiz
-│   ├── ab-900-quiz/page.tsx        # AB-900 quiz (40 questions)
-│   ├── az-102-quiz/page.tsx        # AZ-102 quiz
-│   ├── az-204-quiz/page.tsx        # AZ-204 quiz
-│   │
-│   ├── learn/page.tsx              # 4-tab cheatsheet page
-│   ├── custom-quiz/page.tsx        # Custom quiz generator (4-step flow)
-│   ├── search/page.tsx             # Search page (Suspense-wrapped)
-│   │
-│   └── results/
-│       ├── page.tsx                # Results dashboard
-│       └── [resultId]/page.tsx     # Per-result detail page
+├── components/                 # React UI, grouped by feature
+│   ├── layout/                 # header, footer, theme-provider (app chrome)
+│   ├── home/                   # TaglineHero, ContentRow, IntroSplash, home-data (HeroBillboard is unused)
+│   ├── quiz/QuizShell.tsx      # Shared quiz-taking UI (15 s sprint mode)
+│   ├── inspire/                # InspireFeed (snap feed + filters), InspireCard
+│   ├── shared/                 # DashboardShell (progress dashboard)
+│   ├── search/                 # GoogleAISearch
+│   ├── ai-chatbot/             # Floating AI tutor widget
+│   ├── auth/                   # LoginModal
+│   ├── skills/                 # SkillsWall
+│   └── ui/                     # Button, VendorLogos, HeroPosters
 │
-├── components/
-│   ├── layout/
-│   │   ├── header.tsx              # Sticky nav — dropdowns, search bar, theme toggle
-│   │   └── footer.tsx              # 4-column footer (Server Component)
-│   └── theme-provider.tsx          # Context: theme state + toggleTheme()
+├── hooks/                      # use-auth, use-question-timer, use-inspire-state, use-learn-modules, use-countdown (unused)
 │
-├── data/                           # Static JSON question banks (imported at build time)
-│   ├── az-900-questions.json       # 20 questions — certificationId: "az-900"
-│   ├── ab-900-questions.json       # 40 questions — certificationId: "ab-900"
-│   ├── az-102-questions.json       # 20 questions — certificationId: "az-102"
-│   └── az-204-questions.json       # 20 questions — certificationId: "az-204"
+├── lib/                        # Framework-agnostic logic
+│   ├── exam-registry.ts        # All 48 exams: metadata + question banks
+│   ├── quiz-logic.ts           # Scoring and answer helpers
+│   ├── storage.ts              # localStorage CRUD for quiz results
+│   ├── search.ts               # Search engine + MS Learn module matching
+│   ├── knowledge-base.ts       # KB articles for search
+│   ├── quiz-generator.ts       # Text → quiz generator
+│   ├── ai-agent-engine.ts      # AI tutor engine
+│   ├── auth-paywall.ts         # Auth state, guest limit, paywall rules
+│   ├── user-tracker.ts         # XP, levels, streaks, badges
+│   ├── ms-learn-client.ts      # MS Learn Catalog API client
+│   ├── cdn-assets.ts           # Logo / imagery URLs
+│   ├── utils.ts                # cn(), formatTime(), generateId(), shuffleArray()
+│   ├── db/                     # database.ts (local repository), databricks-client.ts
+│   └── __tests__/              # Vitest unit tests
 │
-├── lib/                            # Pure TypeScript modules
-│   ├── utils.ts                    # cn(), formatTime(), generateId(), shuffleArray()
-│   ├── storage.ts                  # localStorage CRUD for QuizResult[]
-│   ├── quiz-logic.ts               # calculateQuizResult(), areAllQuestionsAnswered()
-│   ├── knowledge-base.ts           # 35 KBEntry records + kbCerts const
-│   ├── search.ts                   # Keyword search engine (KB + questions)
-│   └── quiz-generator.ts           # Text → quiz generation engine
+├── data/                       # Question banks: data/{vendor}/{level}/{exam-id}
+│   ├── microsoft/  anthropic/  google/                    # *-questions.json
+│   └── databricks/  ibm/  salesforce/  sap/  servicenow/  # *.ts exports
+│       (each vendor has foundational/ and professional/)
 │
-├── types/
-│   ├── question.ts                 # Question, QuestionType, QuestionBank
-│   ├── quiz.ts                     # QuizSession, QuizResult, QuestionAnswer
-│   └── index.ts                    # Re-exports all types
-│
-├── public/                         # Static assets
-├── next.config.ts                  # Next.js config (minimal)
-├── tsconfig.json                   # TypeScript config (strict mode)
-├── eslint.config.mjs               # ESLint — next/core-web-vitals + typescript
-└── package.json
+├── types/                      # Question, QuizResult, etc.
+├── scripts/                    # generate-exam-data.js, reorganize-data-folders.js
+├── docs/                       # Planning notes (Optimization.md, mslearn-realtime-data-plan.md)
+├── public/                     # Static assets
+├── next.config.ts              # Image hosts + legacy URL redirects
+├── vitest.config.ts            # Test config (jsdom, "@" alias)
+└── eslint.config.mjs
 ```
+
+Path alias: `@/` maps to the project root (for example `@/hooks/use-auth`, `@/components/quiz/QuizShell`).
+
+---
+
+## 6. UI Overview
+
+Every page renders inside the root layout:
+
+```
+ThemeProvider
+ ├─ Header            sticky top bar
+ ├─ <main>{page}</main>
+ ├─ Footer
+ └─ AIChatbotWidget   floating button, bottom-right
+```
+
+### Header (`components/layout/header.tsx`)
+Black gradient bar with a red logo mark. Left to right: logo, then either the search form or the nav (Exams dropdown, Cheatsheets, AI Tutor, Skills Wall, Dev KT, search icon, Sign In / account). Links collapse at smaller breakpoints. Mounts the global `LoginModal`.
+
+### Homepage (`app/page.tsx`)
+`IntroSplash` (animated intro: first visit, and whenever the header logo is clicked) → `TaglineHero` ("Ace All Your Certifications." headline and CTAs) → `ContentRow` carousels (Trending Now, Quick Sessions, one per category) → AI search → `SkillsWall` → `DashboardShell`. The row definitions are the `ROWS` constant at the top of the file.
+
+### Quiz (`components/quiz/QuizShell.tsx`)
+1. Thin red progress bar under the header (answered / total)
+2. Billboard banner: artwork, exam badge, title, "Question n of N", draining 15 s timer bar (green, amber, red)
+3. Main grid: the question card on the left (scenario, question, options, reveal with explanation, Next / See Results) or the guest login wall; `SprintSidebar` (score, streak, result dots) on the right
+4. Global `LoginModal`
+
+Each question has 15 seconds (`QUESTION_SECONDS` in this file). Clicking an answer locks it; multiple-choice needs **Lock in**. When time runs out the question counts as wrong. A correct answer scores 100 + 5 per second left + a streak bonus (max 50). There is no going back. Keys A-Z / 1-9 pick an option.
+
+### Other screens
+- **Results / result detail:** summary cards, pass-rate bar, per-exam breakdown, attempt list; detail adds a score billboard, weak-topics panel and answer review.
+- **Profile:** banner plus four tabs (Overview, My Certifications, Skills Wall, Weak Topics) and an Edit Profile screen.
+- **Learn, Search, Chat, Mind map, Custom quiz, KT:** each file starts with a header comment describing its layout.
+
+Section-level comments in the JSX mark each visual block.
 
 ---
 
 ## 7. Data & State Model
 
-### Question JSON shape (`data/*.json`)
+### Question banks
+
+JSON banks (`microsoft/`, `anthropic/`, `google/`):
 
 ```json
 {
   "certificationId": "az-900",
+  "title": "Optional title",
   "questions": [
     {
       "id": "az900-001",
       "question": "What is Microsoft Azure?",
       "type": "single-choice",
-      "options": ["Option A", "Option B", "Option C", "Option D"],
+      "options": ["A", "B", "C", "D"],
       "correctAnswer": 0,
-      "explanation": "Detailed explanation here.",
-      "topic": "Azure Fundamentals"
+      "explanation": "Why this is correct.",
+      "topic": "Azure Fundamentals",
+      "source": "static"
     }
   ]
 }
 ```
 
-### TypeScript types
+TypeScript banks (`databricks/`, `ibm/`, `salesforce/`, `sap/`, `servicenow/`) export a `Question[]`. All banks are imported statically in `lib/exam-registry.ts`.
+
+### Types ([`types/`](types))
 
 ```typescript
-// types/question.ts
 interface Question {
   id: string;
   question: string;
   type: 'single-choice' | 'multiple-choice';
   options: string[];
-  correctAnswer: number;  // index into options[]
+  correctAnswer: number;          // single-choice: index of the correct option
+  correctAnswers?: number[];      // multiple-choice: sorted correct indices
   explanation: string;
   topic: string;
+  scenario?: string;              // optional case-study text
+  source?: 'static' | 'dump';
 }
 
-// types/quiz.ts
 interface QuizResult {
-  id: string;             // generateId() → "timestamp-randomhex"
+  id: string;
   certificationId: string;
-  score: number;          // 0–100 percentage
+  score: number;                  // percentage 0–100
   correctCount: number;
   totalQuestions: number;
-  timeTaken: number;      // seconds
-  completedAt: string;    // ISO 8601
-  answers: QuestionAnswer[];
-}
-
-interface QuestionAnswer {
-  questionId: string;
-  selectedAnswer: number;
-  correctAnswer: number;
-  isCorrect: boolean;
-  question: string;       // denormalised for display
-  explanation: string;    // denormalised for display
-  options: string[];      // denormalised for display
-  topic: string;          // denormalised for display
+  timeTaken: number;              // seconds
+  completedAt: string;            // ISO 8601
+  answers: QuestionAnswer[];      // denormalised so detail pages need no re-join
 }
 ```
 
-### localStorage schema
+### Exam registry
 
-Key: `"quiz-results"` → `JSON.stringify(QuizResult[])`
+`ExamMeta` (id, code, category, level, title, description, topics, duration, passing score, accent colour, `quizHref`, `learnHref`, `docUrl`, `questions`) is the single source of truth. Helpers: `ALL_EXAMS`, `getExamById()`, `getExamsByCategory()`.
 
-All reads/writes go through `lib/storage.ts`. Results are never deleted automatically — only via the "Clear history" button on the results dashboard.
+### localStorage keys
 
-### KBEntry shape (`lib/knowledge-base.ts`)
-
-```typescript
-interface KBEntry {
-  id: string;       // e.g. "az900-cloud-computing"
-  title: string;    // e.g. "What is Cloud Computing?"
-  cert: string;     // "AZ-900" | "AB-900" | "AZ-102" | "AZ-204"
-  topic: string;    // e.g. "Cloud Concepts"
-  summary: string;  // 1–2 sentence answer
-  detail: string;   // full explanation shown on expand
-  learnUrl: string; // canonical MS Learn URL
-  quizHref: string; // internal route e.g. "/quiz"
-  tags: string[];   // extra search keywords
-}
-```
+| Key | Owner | Content |
+|---|---|---|
+| `quiz-results` | `lib/storage.ts` | `QuizResult[]` |
+| `certquiz_user_profile` | `lib/db/database.ts` | Profile, XP, certification status |
+| `certquiz_bookmarks` | `lib/db/database.ts` | Bookmarked questions |
+| `certquiz_activity_log` | `lib/db/database.ts` | Activity events |
+| `theme` | `theme-provider.tsx` | `light` or `dark` |
 
 ---
 
-## 8. Architecture & KT
+## 8. Architecture
 
 ### Rendering model
 
-| Route | Mode | Why |
-|---|---|---|
-| `/` (homepage) | Server Component | Pure display, no client state |
-| `/quiz`, `/ab-900-quiz`, `/az-102-quiz`, `/az-204-quiz` | Client Component (`'use client'`) | Needs `useState` for answers/navigation |
-| `/learn` | Client Component | Tab state |
-| `/custom-quiz` | Client Component | Multi-step form + generator |
-| `/search` | Client Component (wrapped in `<Suspense>`) | `useSearchParams()` requires Suspense boundary |
-| `/results` | Client Component | Reads `localStorage` on mount |
-| `/results/[resultId]` | Client Component | Reads `localStorage` by dynamic ID |
-| `components/layout/header.tsx` | Client Component | Dropdown state, search bar state, `useRouter` |
-| `components/layout/footer.tsx` | **Server Component** | Pure markup, no interactivity |
-| `components/theme-provider.tsx` | Client Component | Theme context with `localStorage` |
+| Piece | Mode |
+|---|---|
+| `/` homepage, `footer.tsx` | Server Component |
+| Quiz, learn, search, results, profile, chat, mindmap, custom-quiz, kt | Client Components (`'use client'`) |
+| `/search` | Client Component inside `<Suspense>` (`useSearchParams`) |
+| `/api/ms-learn` | Route Handler (server) |
 
-### Data flow — taking a quiz
+### Taking a quiz
 
 ```
-User visits /quiz
-    │
-    ▼
-page.tsx mounts → useEffect reads questionsData (JSON import, static)
-    │
-    ▼
-User selects answers → Map<questionId, optionIndex> stored in useState
-    │
-    ▼
-User clicks Submit → calculateQuizResult() in lib/quiz-logic.ts
-    │                  builds QuizResult with denormalised QuestionAnswer[]
-    ▼
-saveQuizResult() in lib/storage.ts → appends to localStorage array
-    │
-    ▼
-router.push(`/results/${result.id}`)
-    │
-    ▼
-/results/[resultId]/page.tsx → useEffect reads localStorage by ID → renders
+/exam/[examId]  →  getExamById() → shuffleArray(questions)
+      │
+      ▼
+<QuizShell>  answers kept in useState (Map<questionId, index>)
+      │  last question -> See Results
+      ▼
+calculateQuizResult()        lib/quiz-logic.ts
+saveQuizResult()             lib/storage.ts
+db.updateCertStatus()        lib/db/database.ts
+syncUserStatsOnQuizCompletion()   lib/user-tracker.ts   (XP, streak, badges)
+      │
+      ▼
+router.push('/results/<id>')
 ```
 
-### Data flow — search
+`useLearnModules(certId)` fetches `/api/ms-learn?cert=` once per quiz and `findBestModule()` picks the "Learn more" link for the current topic. The quiz works without it.
 
-```
-User types in /search
-    │
-    ▼ (220ms debounce)
-search(query) in lib/search.ts
-    │
-    ├── scores each KBEntry (35 entries) against queryTokens
-    │     weightings: title×3, tags×2, topic×2, summary×1.5, detail×1
-    │
-    └── scores each Question (100 questions across 4 banks)
-          weightings: question×3, topic×2, explanation×1
-    │
-    ▼
-Returns SearchResult[] sorted by score desc, capped at 20
-    │
-    ▼
-Split into ArticleResult[] and QuestionResult[] for separate rendering
-```
+### Auth and guest limit
 
-### Data flow — custom quiz generation
+`hooks/use-auth.ts` wraps `lib/auth-paywall.ts`. Plans are `guest`, `free` and `lifetime`. Guests are limited to 5 questions per quiz (`QuizShell` shows the login wall). State is stored in the browser.
 
-```
-User pastes text + picks config
-    │
-    ▼
-generateQuiz(text, config) in lib/quiz-generator.ts
-    │
-    ├─ extractSentences() — null-byte split (no lookbehind, works all browsers)
-    │
-    ├─ detectTopics() — keyword density across 10 domain vocabularies
-    │
-    ├─ scoreSentence() — ranks by is/are pattern, length, proper nouns
-    │
-    ├─ deduplicate → select best N*3 candidates
-    │
-    └─ for each sentence:
-         parseSentence() → subject + predicate + hasDefinitionPattern
-         pickTemplate()  → 'definition' | 'fill-blank' | 'factual'
-         make*Question() → builds question + correct answer
-         buildDistractors() → 8 mutation strategies + generic fallback pool
-         makeOptions()   → shuffles all 4 options, tracks correctAnswer index
-    │
-    ▼
-GeneratorResult { questions[], detectedTopics[], wordCount }
-```
+### Search
 
-### Theme system
+`search(query)` in `lib/search.ts` scores knowledge-base articles and question banks, and `mergeLearnResults()` blends in live MS Learn modules. Results split into articles and questions for rendering.
 
-`ThemeProvider` wraps the entire app inside `<body>`. On mount it reads `localStorage.theme` or `window.matchMedia('prefers-color-scheme: dark')` and toggles the `.dark` class on `<html>`. All colours are CSS custom properties defined in `globals.css`:
+### Theme
 
-```
-:root             → light values
-.dark             → dark values (applied to <html>)
-@media prefers-dark + :root:not(.light) → system dark fallback
-```
-
-Components use `var(--background)`, `var(--surface)`, `var(--foreground)`, `var(--border)`, `var(--muted)`, `var(--accent)`, `var(--accent-alt)` inline — never hardcoded `dark:` Tailwind variants except in legacy parts of the results pages.
+`ThemeProvider` reads `localStorage.theme` (or the OS preference) and toggles the `dark` class on `<html>`. Colours are CSS variables in `app/globals.css`.
 
 ---
 
 ## 9. Design System
 
-### CSS custom properties
+Netflix black and red with a touch of IBM blue. The whole theme is defined in one block at the top of [`app/globals.css`](app/globals.css):
 
-| Variable | Light | Dark | Usage |
-|---|---|---|---|
-| `--background` | `#f8f9fc` | `#0d0f14` | Page background |
-| `--surface` | `#ffffff` | `#161a24` | Cards, panels |
-| `--foreground` | `#0f1117` | `#f1f3f9` | Primary text |
-| `--border` | `#e2e6ef` | `#1e2535` | Borders, dividers |
-| `--muted` | `#64748b` | `#8892a4` | Secondary text |
-| `--accent` | `#2563eb` | `#3b82f6` | Blue — AZ-900 / interactive |
-| `--accent-alt` | `#7c3aed` | `#8b5cf6` | Purple — AB-900 / custom quiz |
+- **Tokens** (`:root`): `--background`, `--surface`, `--border`, `--brand` (`#e50914`), `--ibm-blue` (`#0f62fe`) and so on.
+- **Tailwind names** (`@theme`): `bg-brand`, `text-ibm`, `bg-nf-surface`, `border-nf-line` and others.
+- **Palette remap**: Tailwind's `blue`, `sky`, `cyan` and `slate` ramps are redefined as IBM Carbon blues and neutral Netflix blacks, so every existing `bg-blue-600` or `text-slate-400` follows the theme.
 
-### Cert colour identity
+To re-skin the app, edit that block only; avoid hard-coded hex values in components. Each exam still carries its own `accentHex` in the registry.
 
-| Cert | Colour | Hex |
+| Variable | Dark value | Use |
 |---|---|---|
-| AZ-900 | Blue | `#3b82f6` |
-| AB-900 | Purple | `#8b5cf6` |
-| AZ-102 | Teal | `#14b8a6` |
-| AZ-204 | Orange | `#f97316` |
+| `--background` | `#050811` | Page background |
+| `--surface` | `#0a0f1d` | Cards, panels |
+| `--border` | `#1e293b` | Borders |
+| `--muted` | `#94a3b8` | Secondary text |
+| `--accent` | `#3b82f6` | Interactive accent |
+| `--accent-cyan` | `#38bdf8` | Highlights |
 
-### Utility classes (`globals.css`)
+Utilities and animations in `app/globals.css`: `.display-heading`, `.gradient-text`, `.glow-blue`, `.card-lift`, `.border-shimmer`, `.section-line`, `.no-scrollbar`, `.nf-card`, `.stack-card`, `.animate-ken-burns`, `.animate-fade-up`, `.animate-deal`, plus the `intro-*` keyframes for the splash. Reduced-motion users get the splash hidden and card animation disabled.
 
-| Class | Purpose |
-|---|---|
-| `.display-heading` | 900-weight, tight tracking — hero headings |
-| `.gradient-text` | Blue→Purple→Cyan linear gradient text fill |
-| `.hero-bg` | Radial gradient background for hero section |
-| `.card-lift` | `translateY(-4px)` on hover |
-| `.border-shimmer` | Gradient border via `::before` pseudo-element |
-| `.section-line` | Fade-in/out horizontal rule |
+Shared primitives: [`components/ui/Button.tsx`](components/ui/Button.tsx) (primary / secondary / outline / ghost / danger; sm / md / lg), [`VendorLogos.tsx`](components/ui/VendorLogos.tsx), [`HeroPosters.tsx`](components/ui/HeroPosters.tsx).
 
 ---
 
-## 10. Best Practices & Code Review
+## 10. Extending the Project
 
-### What the codebase does well
+### Add a new exam
 
-- **Strict TypeScript throughout** — `strict: true` in tsconfig, zero `any` (except one legacy cast in footer `(rest as any).external`)
-- **Zero hardcoded secrets** — no API keys, no env vars needed
-- **CSS custom properties over Tailwind dark variants** — most newer pages use `var(--*)` inline styles for dark mode, avoiding class explosion
-- **`Suspense` boundary on `useSearchParams`** — correctly follows Next.js 16 App Router requirement
-- **Denormalised `QuestionAnswer`** — stores `question`, `explanation`, `options`, `topic` directly in the result so the detail page never needs to re-join against question JSON
-- **`generateId()` is collision-resistant** — `Date.now() + random hex` is sufficient for localStorage keys
-- **Server Components where possible** — homepage and footer are Server Components, reducing client JS bundle
+1. **Create the question bank** in `data/{vendor}/{foundational|professional}/`:
+   - JSON: `xx-000-questions.json` with `{ "certificationId": "xx-000", "questions": [...] }`
+   - or TypeScript: export a `Question[]`
+2. **Register it** in `lib/exam-registry.ts`: import the bank and add an entry to `EXAMS_REGISTRY` (`quizHref: '/exam/xx-000'`). If it needs a new category, extend `ExamCategory` and `EXAM_CATEGORIES`.
+3. **Done for the quiz.** `/exam/[examId]` serves it automatically. Homepage rows pick it up by category; to add a new row, edit `ROWS` in `app/page.tsx`.
+4. Optional:
+   - Seconds per question: `QUESTION_SECONDS` in `components/quiz/QuizShell.tsx` (default 15)
+   - Inspire content: `lib/inspire-content.ts` (every entry needs a `source`)
+   - Header dropdown: `examsMenu` in `components/layout/header.tsx`
+   - Poster image: `components/home/home-data.ts`
+   - Cheatsheet: a tab in `app/learn/page.tsx`
+   - Search articles: entries in `lib/knowledge-base.ts`
 
-### Recommended improvements
+### Generating question banks
 
-#### 1. Fix the one `any` cast in `footer.tsx`
-```typescript
-// ❌ Current
-const isExternal = (rest as any).external;
+`node scripts/generate-exam-data.js` writes the Anthropic and Azure AI JSON banks into `data/{vendor}/{level}/`.
 
-// ✅ Better — extend the link type
-interface FooterLink {
-  label: string;
-  href: string;
-  external?: boolean;
-}
-```
+### Adding a backend
 
-#### 2. Extract the repeated `CERT_META` lookup into a shared constant
-`/results/page.tsx`, `/results/[resultId]/page.tsx`, `lib/search.ts`, and `components/layout/header.tsx` all define their own cert→colour/href mapping. Extract to `lib/cert-config.ts`:
-```typescript
-export const CERT_CONFIG = {
-  'az-900': { label: 'AZ-900', color: '#3b82f6', quizHref: '/quiz', learnHref: '/learn?tab=az-900' },
-  // ...
-} as const;
-```
+Persistence is isolated in `lib/storage.ts` and `lib/db/database.ts`. Replace their internals with API calls; callers stay unchanged. `lib/db/databricks-client.ts` contains a Databricks / Unity Catalog analytics client for streaming attempts to Delta Lake.
 
-#### 3. Add `suppressHydrationWarning` to `<html>`
-The `ThemeProvider` toggles the `.dark` class client-side. Without this, React warns about a hydration mismatch when system preference is dark:
-```tsx
-<html lang="en" suppressHydrationWarning className={`...`}>
-```
+---
 
-#### 4. Improve `layout.tsx` metadata
-```typescript
-// ❌ Current — stale from MVP
-title: "Microsoft Cert Quiz - Practice for Azure Certifications",
-description: "Practice quiz application for Microsoft Azure certifications including AZ-900",
+## 11. Testing & Validation
 
-// ✅ Better
-export const metadata: Metadata = {
-  title: { default: 'CertQuiz', template: '%s | CertQuiz' },
-  description: 'Free practice quizzes and cheatsheets for AZ-900, AB-900, AZ-102, and AZ-204 Microsoft certifications.',
-  keywords: ['AZ-900', 'Azure', 'Power Platform', 'Microsoft certification', 'practice quiz'],
-};
-```
-
-#### 5. Add per-page `metadata` exports
-Each quiz/learn page should export its own metadata for SEO:
-```typescript
-// app/ab-900-quiz/page.tsx
-export const metadata = { title: 'AB-900 Practice Quiz' };
-```
-
-#### 6. Hoist repeated inline-style objects
-Some components compute the same style object on every render:
-```typescript
-// ❌ New object every render
-style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}
-
-// ✅ Define once outside the component
-const CARD_STYLE = { borderColor: 'var(--border)', background: 'var(--surface)' } as const;
-```
-
-#### 7. `storage.ts` — guard against non-browser environments
-```typescript
-// ✅ Add SSR safety
-function isClient() { return typeof window !== 'undefined'; }
-
-export function getQuizResults(): QuizResult[] {
-  if (!isClient()) return [];
-  // ...
-}
-```
-
-#### 8. Quiz pages share ~95% identical code — consider a shared component
-`/quiz`, `/ab-900-quiz`, `/az-102-quiz`, `/az-204-quiz` are almost identical. A single `<QuizShell certId="az-900" questionsData={data} accentColor="blue" />` component would reduce ~800 lines to ~200.
-
-#### 9. `quiz-generator.ts` — deterministic ID generation
-`generateId()` uses `Date.now()` + random, which is fine. But inside a tight loop, two questions generated in the same millisecond could theoretically collide. Use a counter instead:
-```typescript
-let _seq = 0;
-function genQuestionId() { return `cq-${Date.now()}-${_seq++}`; }
-```
-
-#### 10. Add a `.env.example` and `next.config.ts` hardening
-Even with no secrets today, document the pattern for future contributors:
 ```bash
-# .env.example
-# No environment variables required for the base app.
-# Add future API keys here (never commit .env.local)
+npm test                # 4 test files, 59 tests (lib/__tests__)
+npx tsc --noEmit        # type-check
+npm run lint
 ```
 
----
-
-## 11. Extending the Project
-
-### Adding a new certification quiz
-
-1. **Create the question bank** — `data/xx-000-questions.json`:
-   ```json
-   { "certificationId": "xx-000", "questions": [ ... ] }
-   ```
-
-2. **Create the quiz page** — `app/xx-000-quiz/page.tsx`:
-   Copy any existing quiz page, change `certificationId`, accent colour, and data import.
-
-3. **Add the cheatsheet** — in `app/learn/page.tsx`, add:
-   - A new `ExamMeta` constant
-   - A `CheatsheetSection[]` array
-   - An entry in `tabConfig` and `TABS`
-
-4. **Add KB entries** — in `lib/knowledge-base.ts`, append `KBEntry` objects with `cert: 'XX-000'`
-
-5. **Wire navigation** — add to `quizzesMenu` and `learnMenu` in `components/layout/header.tsx`, and to `footerLinks` in `components/layout/footer.tsx`
-
-6. **Homepage card** — add an entry to the `certifications` array in `app/page.tsx`
-
-### Adding a timed exam mode
-
-Add `timerSeconds` to `QuizConfig`, use `useInterval` to decrement, auto-submit on zero, and surface `timeTaken` differently in results.
-
-### Adding question randomisation
-
-Wrap `setQuestions(questionsData.questions as Question[])` with `shuffleArray()` from `lib/utils.ts` — it already exists.
-
-### Adding a backend / user accounts
-
-The storage layer is fully isolated in `lib/storage.ts`. Replace its implementations with `fetch('/api/results', ...)` calls — the rest of the app needs no changes.
+Tests cover `quiz-logic`, `search`, `storage` and `utils`. Vitest picks up `**/__tests__/**/*.test.{ts,tsx}`.
 
 ---
 
 ## 12. Deployment
 
-### Vercel (recommended — zero config)
+### Vercel
 
 ```bash
-npx vercel
-# or for production
-npx vercel --prod
+npx vercel            # preview
+npx vercel --prod     # production
 ```
 
-### Static export (GitHub Pages / S3)
+### Self-hosted
 
-Add to `next.config.ts`:
-```typescript
-const nextConfig: NextConfig = { output: 'export' };
+```bash
+npm run build
+npm start
 ```
-Then `npm run build` → upload the `out/` directory.
-> Note: the dynamic route `/results/[resultId]` requires `generateStaticParams` or `output: 'export'` with `dynamicParams: false`.
 
-### Docker
-
-```dockerfile
-FROM node:20-alpine AS builder
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci
-COPY . .
-RUN npm run build
-
-FROM node:20-alpine AS runner
-WORKDIR /app
-COPY --from=builder /app/.next/standalone ./
-COPY --from=builder /app/.next/static ./.next/static
-EXPOSE 3000
-CMD ["node", "server.js"]
-```
+For a container, enable `output: 'standalone'` in `next.config.ts` and copy `.next/standalone` and `.next/static` into a Node 20 image. The app uses a Route Handler (`/api/ms-learn`), so `output: 'export'` (fully static) is not suitable unless that route is removed.
 
 ---
 
 ## 13. Known Limitations
 
-| Limitation | Impact | Suggested fix |
-|---|---|---|
-| `localStorage` only — no user accounts | Results are device-specific, lost on browser clear | Add optional backend / export-to-JSON button |
-| Questions not randomised by default | Same order every time, reduces practice value | Call `shuffleArray()` on load |
-| Custom quiz generator is heuristic, not LLM | Quality varies with text structure | Integrate OpenAI / Azure OpenAI API as optional enhancement |
-| No accessibility audit | Screen reader / keyboard navigation untested | Run `axe-core` or Lighthouse accessibility audit |
-| `CERT_META` duplicated in 4+ files | Maintenance burden when adding new certs | Extract to `lib/cert-config.ts` (see Best Practices §2) |
-| `app/layout.tsx` metadata is stale | Poor SEO — still says "AZ-900 only" | Update as described in Best Practices §4 |
-| No test suite | Regressions in generator/storage hard to catch | Add Vitest unit tests for `lib/` modules |
+| Limitation | Impact |
+|---|---|
+| Progress and auth live in `localStorage` | Data is per browser and is lost if storage is cleared; the sign-in and paywall are client-side only and are not real security |
+| Two result keys exist (`quiz-results` in `storage.ts`, `quiz_results` in `database.ts`) | Worth consolidating when a backend is added |
+| Some UI copy still says "38 certifications" while the registry holds 48 | Cosmetic; found in `app/exam/[examId]/page.tsx`, `lib/auth-paywall.ts`, `app/kt/page.tsx` |
+| Custom quiz generator is heuristic, not LLM-based | Quality depends on the input text structure |
+| Knowledge-base search articles cover only AZ-900, AB-900, AZ-102 and AZ-204 | Other vendors are searchable by question text only |
+| Test coverage limited to `lib/` | No component or end-to-end tests |
+| No accessibility audit | Keyboard and screen-reader behaviour untested |
 
 ---
 
 ## License
 
-Educational project for Microsoft certification preparation. Not affiliated with Microsoft Corporation.
+Educational project for certification preparation. Not affiliated with Microsoft, Anthropic, Databricks, SAP, Salesforce, ServiceNow or any other vendor named here.
 
-Questions are written for study purposes. Always verify content against the official [Microsoft Learn](https://learn.microsoft.com) documentation before your exam.
+Questions are written for study purposes. Always verify content against each vendor's official documentation before sitting an exam.

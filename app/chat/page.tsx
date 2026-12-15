@@ -1,5 +1,11 @@
 'use client';
 
+/**
+ * app/chat/page.tsx
+ *
+ * AI Tutor page (/chat). Full-page chat UI: page header, quick-starter prompt bar,
+ * scrolling message stream (with suggested-action chips) and a bottom input row.
+ */
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import {
@@ -116,7 +122,7 @@ export default function AIChatPage() {
           <div className="flex items-center gap-2">
             <button
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-[#090e1c] px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-slate-700 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-nf-surface px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-slate-700 hover:text-white transition-colors"
             >
               <RotateCcw className="h-3.5 w-3.5" /> Clear Chat
             </button>
@@ -135,7 +141,7 @@ export default function AIChatPage() {
             <button
               key={s.label}
               onClick={() => handleSend(s.query)}
-              className="rounded-lg border border-slate-800/80 bg-[#090e1c] px-2.5 py-1 text-xs text-slate-300 hover:border-blue-500/40 hover:text-blue-300 hover:bg-blue-950/20 transition-all"
+              className="rounded-lg border border-slate-800/80 bg-nf-surface px-2.5 py-1 text-xs text-slate-300 hover:border-blue-500/40 hover:text-blue-300 hover:bg-blue-950/20 transition-all"
             >
               {s.label}
             </button>
@@ -143,7 +149,7 @@ export default function AIChatPage() {
         </div>
 
         {/* ── Chat Container ── */}
-        <div className="flex flex-col h-[650px] rounded-2xl border border-blue-500/30 bg-[#070b16] shadow-2xl shadow-blue-950/30 overflow-hidden">
+        <div className="flex flex-col h-[650px] rounded-2xl border border-blue-500/30 bg-nf-bg shadow-2xl shadow-blue-950/30 overflow-hidden">
           {/* Messages Stream */}
           <div className="flex-1 overflow-y-auto p-5 space-y-4">
             {messages.map((msg) => (
@@ -157,7 +163,7 @@ export default function AIChatPage() {
                   className={`max-w-[85%] rounded-2xl px-4 py-3 leading-relaxed whitespace-pre-wrap text-sm ${
                     msg.sender === 'user'
                       ? 'bg-blue-600 text-white rounded-br-none shadow-md shadow-blue-600/30'
-                      : 'bg-[#0f172a] text-slate-200 border border-slate-800/80 rounded-bl-none shadow-sm'
+                      : 'bg-nf-surface text-slate-200 border border-slate-800/80 rounded-bl-none shadow-sm'
                   }`}
                 >
                   {msg.text}
@@ -190,8 +196,8 @@ export default function AIChatPage() {
           </div>
 
           {/* Input Row */}
-          <div className="p-3.5 border-t border-slate-800 bg-[#090e1c]">
-            <div className="flex items-center gap-2 rounded-xl border border-slate-700/80 bg-[#050811] px-4 py-2.5 focus-within:border-blue-500 transition-colors">
+          <div className="p-3.5 border-t border-slate-800 bg-nf-surface">
+            <div className="flex items-center gap-2 rounded-xl border border-slate-700/80 bg-nf-black px-4 py-2.5 focus-within:border-blue-500 transition-colors">
               <input
                 ref={inputRef}
                 type="text"

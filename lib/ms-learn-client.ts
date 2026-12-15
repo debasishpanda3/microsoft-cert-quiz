@@ -60,36 +60,36 @@ export const CERT_CONFIG: Record<string, CertConfig> = {
   'ab-900': {
     products: 'power-platform',
     certLabel: 'AB-900',
-    quizHref: '/ab-900-quiz',
+    quizHref: '/exam/ab-900',
   },
   'az-102': {
     products: 'azure',
     roles: 'administrator',
     certLabel: 'AZ-102',
-    quizHref: '/az-102-quiz',
+    quizHref: '/exam/az-102',
   },
   'az-204': {
     products: 'azure',
     roles: 'developer',
     certLabel: 'AZ-204',
-    quizHref: '/az-204-quiz',
+    quizHref: '/exam/az-204',
   },
   'gh-300': {
     products: 'github',
     roles: 'developer',
     certLabel: 'GH-300',
-    quizHref: '/gh-300-quiz',
+    quizHref: '/exam/gh-300',
   },
   'gh-600': {
     products: 'github',
     certLabel: 'GH-600',
-    quizHref: '/gh-600-quiz',
+    quizHref: '/exam/gh-600',
   },
   'gh-900': {
     products: 'github',
     roles: 'administrator',
     certLabel: 'GH-900',
-    quizHref: '/gh-900-quiz',
+    quizHref: '/exam/gh-900',
   },
 };
 

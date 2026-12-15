@@ -1,5 +1,13 @@
 'use client';
 
+/**
+ * app/custom-quiz/page.tsx
+ *
+ * Custom quiz generator (/custom-quiz). Multi-step flow with a step indicator:
+ *   1. Input   - paste text, choose question count + difficulty, Generate button, how-it-works guide
+ *   2. Quiz    - progress bar, question card, Previous/Next, question overview grid
+ *   3. Results - score ring, stat pills, topic accuracy bars, answer review, action buttons
+ */
 import { useState, useRef, useCallback } from 'react';
 import {
   Sparkles, FileText, ChevronLeft, ChevronRight, CheckCircle,

@@ -1,5 +1,12 @@
 'use client';
 
+/**
+ * components/search/GoogleAISearch.tsx
+ *
+ * AI search box (home page). Main search input, category pills and suggestion chips,
+ * then an AI Overview panel showing the answer, a matched question card, action chips
+ * and matched exams.
+ */
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import {
@@ -72,7 +79,7 @@ export function GoogleAISearch({ onOpenAIChat, compact = false }: GoogleAISearch
       <div className="relative group">
         <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-blue-600/40 via-sky-500/30 to-blue-700/40 opacity-75 blur-md group-hover:opacity-100 transition duration-300 pointer-events-none" />
 
-        <div className="relative flex items-center rounded-xl border border-blue-500/30 bg-[#090e1c] px-4 py-3 shadow-2xl shadow-blue-950/40">
+        <div className="relative flex items-center rounded-xl border border-blue-500/30 bg-nf-surface px-4 py-3 shadow-2xl shadow-blue-950/40">
           <div className="flex items-center gap-2 text-blue-400 mr-2 shrink-0">
             <Sparkles className="h-5 w-5 animate-pulse text-sky-400" />
           </div>
@@ -119,7 +126,7 @@ export function GoogleAISearch({ onOpenAIChat, compact = false }: GoogleAISearch
               className={`px-2.5 py-1 rounded-full font-medium transition-all ${
                 selectedCategory === cat
                   ? 'bg-blue-600/25 border border-blue-500/50 text-blue-300'
-                  : 'bg-[#0f172a]/60 border border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+                  : 'bg-nf-surface/60 border border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
               }`}
             >
               {cat === 'All' ? '🌐 All Tracks (38)' : cat}
@@ -156,7 +163,7 @@ export function GoogleAISearch({ onOpenAIChat, compact = false }: GoogleAISearch
 
       {/* ── AI Overview Results Panel (Google AI Search Style) ── */}
       {aiResponse && query.trim().length >= 2 && (
-        <div className="mt-5 rounded-2xl border border-blue-500/30 bg-[#080d1a] p-5 shadow-2xl shadow-blue-950/50 relative overflow-hidden animate-in fade-in duration-200">
+        <div className="mt-5 rounded-2xl border border-blue-500/30 bg-nf-surface p-5 shadow-2xl shadow-blue-950/50 relative overflow-hidden animate-in fade-in duration-200">
           {/* Header */}
           <div className="flex items-center justify-between pb-3 border-b border-slate-800/80">
             <div className="flex items-center gap-2">
@@ -184,7 +191,7 @@ export function GoogleAISearch({ onOpenAIChat, compact = false }: GoogleAISearch
 
           {/* Matched Question Card if available */}
           {aiResponse.reply.matchedQuestion && (
-            <div className="mt-4 rounded-xl border border-blue-900/40 bg-[#0b1326] p-4 text-xs">
+            <div className="mt-4 rounded-xl border border-blue-900/40 bg-nf-elevated p-4 text-xs">
               <div className="flex items-center justify-between mb-2">
                 <span className="font-bold text-blue-400 uppercase tracking-wider text-[11px]">
                   📌 Official Exam Source: {aiResponse.reply.matchedQuestion.certCode}
@@ -227,7 +234,7 @@ export function GoogleAISearch({ onOpenAIChat, compact = false }: GoogleAISearch
                 <button
                   key={act.action}
                   onClick={() => handleQuickQuery(act.action)}
-                  className="px-2.5 py-1 rounded-md border border-slate-800 bg-[#0f172a] text-xs text-slate-300 hover:border-blue-500/50 hover:text-blue-300 transition-colors"
+                  className="px-2.5 py-1 rounded-md border border-slate-800 bg-nf-surface text-xs text-slate-300 hover:border-blue-500/50 hover:text-blue-300 transition-colors"
                 >
                   {act.label}
                 </button>
@@ -244,7 +251,7 @@ export function GoogleAISearch({ onOpenAIChat, compact = false }: GoogleAISearch
                   <Link
                     key={exam.id}
                     href={exam.quizHref}
-                    className="flex items-center justify-between p-2.5 rounded-lg border border-slate-800 bg-[#090e1c] hover:border-blue-500/40 hover:bg-blue-950/20 transition-all group"
+                    className="flex items-center justify-between p-2.5 rounded-lg border border-slate-800 bg-nf-surface hover:border-blue-500/40 hover:bg-blue-950/20 transition-all group"
                   >
                     <div>
                       <div className="font-bold text-slate-200 text-xs group-hover:text-blue-400 transition-colors">

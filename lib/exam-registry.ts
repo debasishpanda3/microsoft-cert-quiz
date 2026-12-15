@@ -10,48 +10,48 @@
 import { Question } from '@/types';
 
 // Import all question banks
-import az900Data from '@/data/az-900-questions.json';
-import ab900Data from '@/data/ab-900-questions.json';
-import az102Data from '@/data/az-102-questions.json';
-import az204Data from '@/data/az-204-questions.json';
-import gh300Data from '@/data/gh-300-questions.json';
-import gh600Data from '@/data/gh-600-questions.json';
-import gh900Data from '@/data/gh-900-questions.json';
+import az900Data from '@/data/microsoft/foundational/az-900-questions.json';
+import ab900Data from '@/data/microsoft/foundational/ab-900-questions.json';
+import az102Data from '@/data/microsoft/professional/az-102-questions.json';
+import az204Data from '@/data/microsoft/professional/az-204-questions.json';
+import gh300Data from '@/data/microsoft/foundational/gh-300-questions.json';
+import gh600Data from '@/data/microsoft/professional/gh-600-questions.json';
+import gh900Data from '@/data/microsoft/professional/gh-900-questions.json';
 
 // Anthropic
-import antPeData from '@/data/anthropic-prompt-eng-questions.json';
-import antApiData from '@/data/anthropic-claude-api-questions.json';
-import antMcpData from '@/data/anthropic-mcp-spec-questions.json';
-import antSafeData from '@/data/anthropic-ai-safety-questions.json';
-import antAgentData from '@/data/anthropic-agentic-arch-questions.json';
-import antCodeData from '@/data/anthropic-claude-code-questions.json';
+import antPeData from '@/data/anthropic/foundational/anthropic-prompt-eng-questions.json';
+import antApiData from '@/data/anthropic/foundational/anthropic-claude-api-questions.json';
+import antMcpData from '@/data/anthropic/professional/anthropic-mcp-spec-questions.json';
+import antSafeData from '@/data/anthropic/professional/anthropic-ai-safety-questions.json';
+import antAgentData from '@/data/anthropic/professional/anthropic-agentic-arch-questions.json';
+import antCodeData from '@/data/anthropic/professional/anthropic-claude-code-questions.json';
 
 // Azure AI core & specialized
-import ai900Data from '@/data/ai-900-questions.json';
-import ai102Data from '@/data/ai-102-questions.json';
-import dp100Data from '@/data/dp-100-questions.json';
-import dp600Data from '@/data/dp-600-questions.json';
-import ai050Data from '@/data/ai-050-questions.json';
-import ai3002Data from '@/data/ai-3002-questions.json';
-import ai3003Data from '@/data/ai-3003-questions.json';
-import ai3004Data from '@/data/ai-3004-questions.json';
-import ai3016Data from '@/data/ai-3016-questions.json';
-import ai3017Data from '@/data/ai-3017-questions.json';
-import ai3018Data from '@/data/ai-3018-questions.json';
-import ai3019Data from '@/data/ai-3019-questions.json';
-import ai3020Data from '@/data/ai-3020-questions.json';
-import ai3021Data from '@/data/ai-3021-questions.json';
-import ai3022Data from '@/data/ai-3022-questions.json';
-import ai3023Data from '@/data/ai-3023-questions.json';
-import ai3024Data from '@/data/ai-3024-questions.json';
-import ai3025Data from '@/data/ai-3025-questions.json';
-import ai3026Data from '@/data/ai-3026-questions.json';
-import ai3027Data from '@/data/ai-3027-questions.json';
-import ai3028Data from '@/data/ai-3028-questions.json';
-import ai3029Data from '@/data/ai-3029-questions.json';
-import ai3030Data from '@/data/ai-3030-questions.json';
-import ai3031Data from '@/data/ai-3031-questions.json';
-import ai3032Data from '@/data/ai-3032-questions.json';
+import ai900Data from '@/data/microsoft/foundational/ai-900-questions.json';
+import ai102Data from '@/data/microsoft/professional/ai-102-questions.json';
+import dp100Data from '@/data/microsoft/professional/dp-100-questions.json';
+import dp600Data from '@/data/microsoft/professional/dp-600-questions.json';
+import ai050Data from '@/data/microsoft/professional/ai-050-questions.json';
+import ai3002Data from '@/data/microsoft/professional/ai-3002-questions.json';
+import ai3003Data from '@/data/microsoft/professional/ai-3003-questions.json';
+import ai3004Data from '@/data/microsoft/professional/ai-3004-questions.json';
+import ai3016Data from '@/data/microsoft/professional/ai-3016-questions.json';
+import ai3017Data from '@/data/microsoft/professional/ai-3017-questions.json';
+import ai3018Data from '@/data/microsoft/professional/ai-3018-questions.json';
+import ai3019Data from '@/data/microsoft/professional/ai-3019-questions.json';
+import ai3020Data from '@/data/microsoft/professional/ai-3020-questions.json';
+import ai3021Data from '@/data/microsoft/professional/ai-3021-questions.json';
+import ai3022Data from '@/data/microsoft/professional/ai-3022-questions.json';
+import ai3023Data from '@/data/microsoft/professional/ai-3023-questions.json';
+import ai3024Data from '@/data/microsoft/professional/ai-3024-questions.json';
+import ai3025Data from '@/data/microsoft/professional/ai-3025-questions.json';
+import ai3026Data from '@/data/microsoft/professional/ai-3026-questions.json';
+import ai3027Data from '@/data/microsoft/professional/ai-3027-questions.json';
+import ai3028Data from '@/data/microsoft/professional/ai-3028-questions.json';
+import ai3029Data from '@/data/microsoft/professional/ai-3029-questions.json';
+import ai3030Data from '@/data/microsoft/professional/ai-3030-questions.json';
+import ai3031Data from '@/data/microsoft/professional/ai-3031-questions.json';
+import ai3032Data from '@/data/microsoft/professional/ai-3032-questions.json';
 
 // Databricks
 import { databricksDataEngineerAssocQuestions } from '@/data/databricks/foundational/databricks-data-engineer-assoc';
@@ -840,7 +840,7 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     passingScore: 700,
     accentHex: '#0284c7',
     accentColor: 'blue',
-    quizHref: '/az-102-quiz',
+    quizHref: '/exam/az-102',
     learnHref: '/learn?tab=az-102',
     docUrl: 'https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/',
     questions: az102Data.questions as Question[],
@@ -857,7 +857,7 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     passingScore: 700,
     accentHex: '#2563eb',
     accentColor: 'blue',
-    quizHref: '/az-204-quiz',
+    quizHref: '/exam/az-204',
     learnHref: '/learn?tab=az-204',
     docUrl: 'https://learn.microsoft.com/en-us/credentials/certifications/azure-developer/',
     questions: az204Data.questions as Question[],
@@ -876,7 +876,7 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     passingScore: 700,
     accentHex: '#3b82f6',
     accentColor: 'blue',
-    quizHref: '/ab-900-quiz',
+    quizHref: '/exam/ab-900',
     learnHref: '/learn?tab=ab-900',
     docUrl: 'https://learn.microsoft.com/en-us/credentials/certifications/power-platform-fundamentals/',
     questions: ab900Data.questions as Question[],
@@ -895,7 +895,7 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     passingScore: 700,
     accentHex: '#60a5fa',
     accentColor: 'blue',
-    quizHref: '/gh-300-quiz',
+    quizHref: '/exam/gh-300',
     learnHref: '/learn?tab=gh-300',
     docUrl: 'https://learn.microsoft.com/en-us/training/modules/introduction-to-github-copilot/',
     questions: gh300Data.questions as Question[],
@@ -912,7 +912,7 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     passingScore: 700,
     accentHex: '#38bdf8',
     accentColor: 'blue',
-    quizHref: '/gh-600-quiz',
+    quizHref: '/exam/gh-600',
     learnHref: '/learn?tab=gh-600',
     docUrl: 'https://learn.microsoft.com/en-us/training/paths/github-advanced-security/',
     questions: gh600Data.questions as Question[],
@@ -929,7 +929,7 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     passingScore: 700,
     accentHex: '#0284c7',
     accentColor: 'blue',
-    quizHref: '/gh-900-quiz',
+    quizHref: '/exam/gh-900',
     learnHref: '/learn?tab=gh-900',
     docUrl: 'https://learn.microsoft.com/en-us/training/paths/github-administration/',
     questions: gh900Data.questions as Question[],
