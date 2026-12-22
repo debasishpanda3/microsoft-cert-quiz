@@ -5,7 +5,7 @@
  *
  * Sticky top navigation bar (Netflix-style black gradient + red logo mark).
  * Layout, left to right:
- *   Logo → [ search form  |  nav: Exams dropdown, Cheatsheets, AI Tutor, Skills Wall, Dev KT,
+ *   Logo → [ search form  |  nav: Home, Exams dropdown, Cheatsheets, AI Tutor, Skills Wall, Dev KT,
  *           search icon, Sign In / account link ]
  * The search form replaces the nav while open. Some links are hidden on small
  * screens (hidden sm:/md:/lg:block) to keep the bar uncluttered on mobile.
@@ -13,13 +13,12 @@
  */
 import Link from 'next/link';
 import { useState, useRef, useEffect, memo, useCallback } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import {
   ChevronDown, Search, Bot, User, Zap, Sparkles, BookOpen, Layers
 } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
 import { LoginModal } from '@/components/auth/LoginModal';
-import { replayIntro } from '@/components/home/IntroSplash';
 import { V1_URL } from '@/lib/site-config';
 
 interface NavItem {
@@ -111,6 +110,7 @@ const Dropdown = memo(function Dropdown({ group }: { group: DropdownGroup }) {
 
 export function Header() {
   const router = useRouter();
+  const pathname = usePathname();
   const { user, isLoggedIn, isLoginModalOpen, openLoginModal, closeLoginModal } = useAuth();
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -142,14 +142,13 @@ export function Header() {
       {/* z-40 keeps the bar above page content; backdrop blur shows through the gradient */}
       <header className="sticky top-0 z-40 w-full bg-gradient-to-b from-black via-black/90 to-black/60 backdrop-blur-md">
         <div className="flex h-14 items-center justify-between px-[4%]">
-          {/* Logo — also replays the cinematic intro on the homepage */}
+          {/* Logo */}
           <Link
             href="/"
+            title="CertQuiz.ai home"
+            aria-label="CertQuiz.ai home"
             className="flex items-center gap-2 shrink-0"
-            onClick={() => {
-              setSearchOpen(false);
-              replayIntro();
-            }}
+            onClick={() => setSearchOpen(false)}
           >
             <div className="flex h-7 w-7 items-center justify-center rounded bg-brand text-white">
               <Zap className="h-4 w-4" />
@@ -169,7 +168,7 @@ export function Header() {
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search 48+ certs, topics, keywords..."
+                  placeholder="Search 52+ certs, topics, keywords..."
                   className="w-full rounded-lg border border-blue-500/40 bg-nf-surface py-1.5 pl-9 pr-4 text-xs text-slate-100 placeholder:text-slate-500 outline-none"
                 />
               </div>
@@ -182,6 +181,7 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => setSearchOpen(false)}
+                title="Close search"
                 className="text-xs text-slate-400 hover:text-white"
               >
                 Cancel
@@ -189,11 +189,33 @@ export function Header() {
             </form>
           ) : (
             <nav className="flex items-center gap-4 sm:gap-6">
+              {/* Home — always visible; highlighted on the homepage */}
+              <Link
+                href="/"
+                title="Go to the home page"
+                aria-current={pathname === '/' ? 'page' : undefined}
+                className={`text-xs sm:text-sm font-medium transition-colors ${
+                  pathname === '/' ? 'text-white' : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                Home
+              </Link>
+
               <Dropdown group={examsMenu} />
+
+              {/* Vendor catalog — hidden below sm */}
+              <Link
+                href="/vendors"
+                title="Browse all certification vendors"
+                className="text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-colors hidden sm:block"
+              >
+                Vendors
+              </Link>
 
               {/* Cheatsheets — hidden below sm */}
               <Link
                 href="/learn"
+                title="Concept cheatsheets for every exam"
                 className="text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-colors hidden sm:block"
               >
                 Cheatsheets
@@ -202,6 +224,7 @@ export function Header() {
               {/* Inspire — founder quotes, IBM history and tech news feed */}
               <Link
                 href="/inspire"
+                title="Founder quotes, IBM history and tech news"
                 className="text-xs sm:text-sm font-semibold text-warn hover:text-amber-300 transition-colors"
               >
                 Inspire
@@ -210,6 +233,7 @@ export function Header() {
               {/* AI Tutor — always visible, highlighted in sky blue */}
               <Link
                 href="/chat"
+                title="Ask the AI tutor about any exam"
                 className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-sky-400 hover:text-sky-300 transition-colors"
               >
                 <Bot className="h-3.5 w-3.5" />
@@ -219,6 +243,7 @@ export function Header() {
               {/* Skills Wall — hidden below md */}
               <Link
                 href="/profile"
+                title="Your skills, XP and badges"
                 className="text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-colors hidden md:block"
               >
                 Skills Wall
@@ -227,6 +252,7 @@ export function Header() {
               {/* Developer knowledge-transfer docs — hidden below lg */}
               <Link
                 href="/kt"
+                title="Developer knowledge transfer and architecture notes"
                 className="text-xs sm:text-sm font-medium text-slate-400 hover:text-emerald-400 transition-colors hidden lg:block"
               >
                 Dev KT
@@ -248,6 +274,7 @@ export function Header() {
                 onClick={() => setSearchOpen(true)}
                 className="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-800 bg-nf-surface text-slate-400 hover:text-white hover:border-slate-700 transition-colors"
                 aria-label="Search"
+                title="Search exams, topics and questions"
               >
                 <Search className="h-3.5 w-3.5" />
               </button>
@@ -256,14 +283,16 @@ export function Header() {
               {isLoggedIn ? (
                 <Link
                   href="/profile"
-                  className="flex items-center gap-1.5 rounded-lg border border-blue-500/40 bg-blue-600/10 px-2.5 py-1 text-xs font-semibold text-blue-300 hover:bg-blue-600 hover:text-white transition-all"
+                  aria-label={user.name ? `Profile: ${user.name}` : 'Profile'}
+                  title={user.name || 'Profile'}
+                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-blue-500/40 bg-blue-600/10 text-blue-300 hover:bg-blue-600 hover:text-white transition-all"
                 >
                   <User className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">{user.name || 'Account'}</span>
                 </Link>
               ) : (
                 <button
                   onClick={openLoginModal}
+                  title="Sign in to save progress and remove the guest limit"
                   className="flex items-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 text-xs font-semibold transition-all shadow-md shadow-blue-600/30"
                 >
                   <User className="h-3.5 w-3.5" />

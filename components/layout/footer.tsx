@@ -27,19 +27,19 @@ export function Footer() {
 
           {/* Quick Links */}
           <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs">
-            <Link href="/" className="hover:text-white transition-colors">
+            <Link href="/" title="Browse all exams" className="hover:text-white transition-colors">
               Exams
             </Link>
-            <Link href="/learn" className="hover:text-white transition-colors">
+            <Link href="/learn" title="Concept cheatsheets for every exam" className="hover:text-white transition-colors">
               Cheatsheets
             </Link>
             <Link href="/chat" className="text-sky-400 hover:text-sky-300 transition-colors font-medium">
               AI Tutor
             </Link>
-            <Link href="/profile" className="hover:text-white transition-colors">
+            <Link href="/profile" title="Your skills, XP and badges" className="hover:text-white transition-colors">
               Skills Wall
             </Link>
-            <Link href="/kt" className="text-slate-400 hover:text-emerald-400 transition-colors">
+            <Link href="/kt" title="Developer knowledge transfer and architecture notes" className="text-slate-400 hover:text-emerald-400 transition-colors">
               Dev KT
             </Link>
             {/* Link to the frozen v1 deployment — only shown when NEXT_PUBLIC_V1_URL is set */}
@@ -56,6 +56,10 @@ export function Footer() {
           <span>© {new Date().getFullYear()} CertQuiz.ai • Free active recall practice exams.</span>
           <span>Not affiliated with Microsoft, Anthropic, Databricks, SAP, or Salesforce.</span>
         </div>
+
+        <p className="mt-4 border-t border-slate-800/60 pt-4 text-center text-xs text-slate-500">
+          Made with IBM Bob
+        </p>
       </div>
     </footer>
   );

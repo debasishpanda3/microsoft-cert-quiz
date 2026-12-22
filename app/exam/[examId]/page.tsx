@@ -14,7 +14,8 @@ import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Question } from '@/types';
 import QuizShell from '@/components/quiz/QuizShell';
-import { getExamById, ALL_EXAMS } from '@/lib/exam-registry';
+import { getExamById } from '@/lib/exam-registry';
+import { loadExamQuestions } from '@/lib/exam-question-loaders';
 import { shuffleArray } from '@/lib/utils';
 import { ArrowLeft, BookOpen, AlertCircle } from 'lucide-react';
 
@@ -28,11 +29,18 @@ export default function DynamicExamPage() {
 
   const exam = getExamById(examId);
 
+  // Each exam's question bank is its own chunk, fetched only when that quiz opens.
   useEffect(() => {
-    if (exam && exam.questions.length > 0) {
-      setQuestions(shuffleArray(exam.questions));
+    if (!exam) return;
+    let cancelled = false;
+    loadExamQuestions(exam.id).then((loaded) => {
+      if (cancelled || loaded.length === 0) return;
+      setQuestions(shuffleArray(loaded));
       setStartTime(Date.now());
-    }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [exam]);
 
   // State 1: unknown exam id → centred error message + CTA back to the home page
@@ -42,13 +50,13 @@ export default function DynamicExamPage() {
         <AlertCircle className="h-12 w-12 text-blue-400 mb-4" />
         <h1 className="text-2xl font-bold text-white mb-2">Exam Not Found</h1>
         <p className="text-sm text-slate-400 max-w-md mb-6">
-          We couldn&apos;t find an exam matching &ldquo;{examId}&rdquo;. Choose from our 38 available certifications.
+          We couldn&apos;t find an exam matching &ldquo;{examId}&rdquo;. Choose from our 52 available certifications.
         </p>
         <Link
           href="/"
           className="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 text-sm font-bold transition-all"
         >
-          <ArrowLeft className="h-4 w-4" /> Browse All 38 Exams
+          <ArrowLeft className="h-4 w-4" /> Browse All 52 Exams
         </Link>
       </div>
     );

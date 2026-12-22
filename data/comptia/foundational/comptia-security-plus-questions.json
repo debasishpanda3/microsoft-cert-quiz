@@ -1,0 +1,232 @@
+{
+  "certificationId": "comptia-security-plus",
+  "questions": [
+    {
+      "id": "secplus-001",
+      "question": "Which security principle ensures that users receive only the permissions required to perform their job functions?",
+      "type": "single-choice",
+      "options": [
+        "Separation of duties",
+        "Least privilege",
+        "Defense in depth",
+        "Non-repudiation"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Least privilege limits access rights to the minimum needed. Separation of duties splits critical tasks among people, and defense in depth layers multiple controls.",
+      "topic": "General Security Concepts",
+      "source": "static"
+    },
+    {
+      "id": "secplus-002",
+      "question": "An attacker sends emails impersonating the CEO to trick the finance team into wiring money. What type of attack is this?",
+      "type": "single-choice",
+      "options": [
+        "Whaling / business email compromise",
+        "SQL injection",
+        "Cross-site scripting",
+        "Buffer overflow"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Impersonating an executive to authorize fraudulent payments is business email compromise, a targeted form of phishing often called whaling. The other options are technical exploits against applications.",
+      "topic": "Threats, Vulnerabilities & Mitigations",
+      "source": "static"
+    },
+    {
+      "id": "secplus-003",
+      "question": "Which cryptographic approach uses a public key to encrypt data and a different, mathematically related private key to decrypt it?",
+      "type": "single-choice",
+      "options": [
+        "Symmetric encryption",
+        "Asymmetric encryption",
+        "Hashing",
+        "Steganography"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Asymmetric encryption uses a key pair. Symmetric encryption uses a single shared key, and hashing is a one-way function that cannot be decrypted.",
+      "topic": "General Security Concepts",
+      "source": "static"
+    },
+    {
+      "id": "secplus-004",
+      "question": "Which TWO controls help protect against credential stuffing attacks?",
+      "type": "multiple-choice",
+      "options": [
+        "Multi-factor authentication",
+        "Rate limiting and account lockout",
+        "Disabling logging",
+        "Reusing passwords across sites"
+      ],
+      "correctAnswer": 0,
+      "correctAnswers": [0, 1],
+      "explanation": "MFA makes stolen passwords insufficient, and rate limiting or lockout slows automated attempts. Reusing passwords is exactly what makes credential stuffing effective.",
+      "topic": "Security Operations",
+      "source": "static"
+    },
+    {
+      "id": "secplus-005",
+      "question": "A security analyst wants a network device that actively blocks malicious traffic inline rather than only alerting. Which should be deployed?",
+      "type": "single-choice",
+      "options": [
+        "IDS in passive mode",
+        "IPS placed inline",
+        "A network tap with no analysis",
+        "A honeypot"
+      ],
+      "correctAnswer": 1,
+      "explanation": "An intrusion prevention system sits inline and can drop or block malicious traffic. An IDS detects and alerts but does not block.",
+      "topic": "Security Architecture",
+      "source": "static"
+    },
+    {
+      "id": "secplus-006",
+      "question": "What is the PRIMARY purpose of a Security Information and Event Management (SIEM) system?",
+      "type": "single-choice",
+      "options": [
+        "Encrypt data at rest",
+        "Aggregate and correlate logs to detect security events",
+        "Provide VPN connectivity",
+        "Manage employee payroll"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A SIEM collects logs from many sources, correlates them, and raises alerts. Encryption and VPN are separate controls.",
+      "topic": "Security Operations",
+      "source": "static"
+    },
+    {
+      "id": "secplus-007",
+      "question": "Which backup concept describes keeping at least three copies of data on two different media types with one copy stored offsite?",
+      "type": "single-choice",
+      "options": [
+        "The 3-2-1 rule",
+        "The CIA triad",
+        "Zero trust",
+        "RAID 5"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The 3-2-1 backup rule calls for three copies, on two media types, with one offsite. RAID provides availability, not backup.",
+      "topic": "Security Program Management",
+      "source": "static"
+    },
+    {
+      "id": "secplus-008",
+      "question": "A developer wants to prevent SQL injection in a web application. What is the MOST effective control?",
+      "type": "single-choice",
+      "options": [
+        "Parameterized queries / prepared statements",
+        "Longer session timeouts",
+        "Hiding the server banner",
+        "Using HTTP instead of HTTPS"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Parameterized queries separate code from data so user input cannot alter SQL structure. Input validation helps too, but parameterization is the primary defense.",
+      "topic": "Threats, Vulnerabilities & Mitigations",
+      "source": "static"
+    },
+    {
+      "id": "secplus-009",
+      "question": "Which access control model assigns permissions to roles and then assigns users to those roles?",
+      "type": "single-choice",
+      "options": [
+        "Discretionary access control (DAC)",
+        "Mandatory access control (MAC)",
+        "Role-based access control (RBAC)",
+        "Rule-based ACLs only"
+      ],
+      "correctAnswer": 2,
+      "explanation": "RBAC ties permissions to job roles, simplifying administration. DAC lets owners decide access, and MAC uses labels set by a central authority.",
+      "topic": "Security Architecture",
+      "source": "static"
+    },
+    {
+      "id": "secplus-010",
+      "question": "During incident response, which phase comes IMMEDIATELY after containment?",
+      "type": "single-choice",
+      "options": [
+        "Preparation",
+        "Eradication",
+        "Identification",
+        "Lessons learned"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A common sequence is preparation, identification, containment, eradication, recovery, and lessons learned. After containing an incident you remove the root cause (eradication).",
+      "topic": "Security Operations",
+      "source": "static"
+    },
+    {
+      "id": "secplus-011",
+      "question": "Which TWO are examples of multifactor authentication factors from DIFFERENT categories?",
+      "type": "multiple-choice",
+      "options": [
+        "A password and a hardware token",
+        "A password and a PIN",
+        "A fingerprint and a smart card",
+        "A security question and a password"
+      ],
+      "correctAnswer": 0,
+      "correctAnswers": [0, 2],
+      "explanation": "Password (something you know) plus token (something you have), and fingerprint (something you are) plus smart card (something you have), combine different factor categories. A password with a PIN or security question are both 'something you know'.",
+      "topic": "Security Operations",
+      "source": "static"
+    },
+    {
+      "id": "secplus-012",
+      "question": "A company wants to ensure data sent between a remote employee and the corporate network cannot be read in transit. What should be implemented?",
+      "type": "single-choice",
+      "options": [
+        "A VPN using IPsec or TLS",
+        "A wireless guest network",
+        "A DMZ",
+        "Port mirroring"
+      ],
+      "correctAnswer": 0,
+      "explanation": "A VPN encrypts traffic between endpoints across untrusted networks. A DMZ segments public-facing services, and port mirroring copies traffic for analysis.",
+      "topic": "Security Architecture",
+      "source": "static"
+    },
+    {
+      "id": "secplus-013",
+      "question": "Which document specifies the maximum time a business process can be down before unacceptable consequences occur?",
+      "type": "single-choice",
+      "options": [
+        "Recovery time objective (RTO)",
+        "Recovery point objective (RPO)",
+        "Mean time between failures (MTBF)",
+        "Annualized loss expectancy (ALE)"
+      ],
+      "correctAnswer": 0,
+      "explanation": "RTO is the target time to restore service. RPO is the maximum acceptable data loss measured in time, MTBF measures reliability, and ALE quantifies expected yearly loss.",
+      "topic": "Security Program Management",
+      "source": "static"
+    },
+    {
+      "id": "secplus-014",
+      "question": "An employee finds a USB drive in the parking lot and plugs it into a work PC, which installs malware. Which control BEST reduces this risk?",
+      "type": "single-choice",
+      "options": [
+        "Disabling removable media via endpoint policy and user awareness training",
+        "Increasing monitor brightness",
+        "Adding more printers",
+        "Using longer Wi-Fi passwords"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Technical controls to block or scan removable media, combined with awareness training, address this baiting attack.",
+      "topic": "Threats, Vulnerabilities & Mitigations",
+      "source": "static"
+    },
+    {
+      "id": "secplus-015",
+      "question": "Which hashing property means that a tiny change to the input produces a drastically different output?",
+      "type": "single-choice",
+      "options": [
+        "Avalanche effect",
+        "Key stretching",
+        "Salting",
+        "Perfect forward secrecy"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The avalanche effect is a desirable property of hash functions. Salting adds random data before hashing, and key stretching slows brute force attacks.",
+      "topic": "General Security Concepts",
+      "source": "static"
+    }
+  ]
+}

@@ -15,6 +15,7 @@ import {
   ExternalLink, Bot
 } from 'lucide-react';
 import { ALL_EXAMS, ExamMeta, ExamCategory } from '@/lib/exam-registry';
+import { searchExams } from '@/lib/exam-search';
 import { processUserMessage } from '@/lib/ai-agent-engine';
 
 interface GoogleAISearchProps {
@@ -51,17 +52,7 @@ export function GoogleAISearch({ onOpenAIChat, compact = false }: GoogleAISearch
   }, [query]);
 
   // Keyword-matched exams
-  const matchedExams = useMemo(() => {
-    if (!query || query.trim().length < 2) return [];
-    const qLower = query.toLowerCase();
-    return ALL_EXAMS.filter(
-      (e) =>
-        e.code.toLowerCase().includes(qLower) ||
-        e.title.toLowerCase().includes(qLower) ||
-        e.description.toLowerCase().includes(qLower) ||
-        e.topics.some((t) => t.toLowerCase().includes(qLower))
-    ).slice(0, 4);
-  }, [query]);
+  const matchedExams = useMemo(() => searchExams(query, 4).map((r) => r.exam), [query]);
 
   function handleQuickQuery(q: string) {
     setQuery(q);
@@ -119,7 +110,7 @@ export function GoogleAISearch({ onOpenAIChat, compact = false }: GoogleAISearch
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
         {/* Category Pills */}
         <div className="flex flex-wrap items-center gap-1.5">
-          {['All', 'Anthropic Claude & MCP', 'Azure AI & GenAI', 'Azure Core & Developer', 'GitHub & Security'].map((cat) => (
+          {['All', 'Anthropic Claude & MCP', 'Azure AI & GenAI', 'Azure Core & Developer', 'GitHub & Security', 'AWS Cloud', 'Google Cloud', 'CompTIA & Security'].map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
@@ -129,7 +120,7 @@ export function GoogleAISearch({ onOpenAIChat, compact = false }: GoogleAISearch
                   : 'bg-nf-surface/60 border border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
               }`}
             >
-              {cat === 'All' ? '🌐 All Tracks (38)' : cat}
+              {cat === 'All' ? `🌐 All Tracks (${ALL_EXAMS.length})` : cat}
             </button>
           ))}
         </div>

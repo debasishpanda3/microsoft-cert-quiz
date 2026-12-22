@@ -1,0 +1,77 @@
+# Weekly question intake.
+#
+# Every Monday 06:00 UTC (or on demand) this merges any files in data/incoming/ into the exam banks
+# under data/<vendor>/<level>/, validates the whole dataset, runs the tests and opens a pull request
+# for review. It does nothing when data/incoming/ is empty.
+#
+# Add questions by committing data/incoming/<examId>.json (see data/incoming/README.md).
+#
+# One-time setup: repo -> Settings -> Actions -> General -> Workflow permissions ->
+#   "Read and write permissions" + tick "Allow GitHub Actions to create and approve pull requests".
+name: Weekly question intake
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: weekly-question-intake
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    name: Merge incoming questions
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Check for incoming questions
+        id: incoming
+        run: |
+          if compgen -G "data/incoming/*.json" > /dev/null; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "No files in data/incoming/ - nothing to do." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Install dependencies
+        if: steps.incoming.outputs.found == 'true'
+        run: npm ci
+
+      - name: Merge and validate
+        if: steps.incoming.outputs.found == 'true'
+        run: npm run dataset:ingest
+
+      - name: Run tests
+        if: steps.incoming.outputs.found == 'true'
+        run: npm test
+
+      - name: Open pull request
+        if: steps.incoming.outputs.found == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/weekly-questions
+          delete-branch: true
+          commit-message: 'data: weekly question intake'
+          title: 'data: weekly question intake'
+          body: |
+            Automated weekly merge of `data/incoming/*.json` into the exam question banks.
+
+            - Every question passed validation (`scripts/validate-question.mjs`).
+            - Duplicate questions were skipped.
+            - The full test suite passed.
+
+            Review the diff under `data/` before merging.
+          labels: dataset

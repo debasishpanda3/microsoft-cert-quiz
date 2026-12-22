@@ -6,7 +6,10 @@
  */
 
 import { EXAMS_REGISTRY, ALL_EXAMS, ExamMeta } from './exam-registry';
+import { QUESTION_BANKS } from './exam-question-banks';
 import { Question } from '@/types';
+
+const questionsOf = (exam: ExamMeta): Question[] => QUESTION_BANKS[exam.id] ?? [];
 
 export interface ChatMessage {
   id: string;
@@ -74,7 +77,7 @@ interface IndexedQuestion {
 
 const ALL_INDEXED_QUESTIONS: IndexedQuestion[] = [];
 for (const exam of ALL_EXAMS) {
-  for (const q of exam.questions) {
+  for (const q of questionsOf(exam)) {
     ALL_INDEXED_QUESTIONS.push({ certMeta: exam, question: q });
   }
 }
@@ -183,11 +186,11 @@ export function processUserMessage(
 
     // Default to a random exam if not specified
     if (!targetExam) {
-      const candidates = ALL_EXAMS.filter((e) => e.questions.length > 0);
+      const candidates = ALL_EXAMS.filter((e) => questionsOf(e).length > 0);
       targetExam = candidates[Math.floor(Math.random() * candidates.length)];
     }
 
-    const qList = targetExam.questions;
+    const qList = questionsOf(targetExam);
     const pickedQ = qList[Math.floor(Math.random() * qList.length)];
 
     const optionsFormatted = pickedQ.options
@@ -257,7 +260,7 @@ export function processUserMessage(
     const summaryText =
       `📖 **Cheatsheet Overview — [${targetExam.code}] ${targetExam.title}**\n\n` +
       `**Category:** ${targetExam.category} | **Level:** ${targetExam.level}\n` +
-      `**Exam Format:** ${targetExam.questions.length} Practice Questions | ~${targetExam.durationMinutes} min | Pass: ${targetExam.passingScore}/1000\n\n` +
+      `**Exam Format:** ${questionsOf(targetExam).length} Practice Questions | ~${targetExam.durationMinutes} min | Pass: ${targetExam.passingScore}/1000\n\n` +
       `**Core Domains Tested:**\n${topicsList}\n\n` +
       `**Overview:**\n${targetExam.description}\n\n` +
       `👉 [Start Full Quiz](${targetExam.quizHref}) | [Official Documentation](${targetExam.docUrl})`;

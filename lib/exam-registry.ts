@@ -1,75 +1,10 @@
 /**
  * lib/exam-registry.ts
  *
- * Centralized registry for all 38 certification exams:
- * - 6 Anthropic Exams
- * - 25 Azure AI Exams
- * - 7 Core Microsoft & GitHub Exams (AZ-900, AB-900, AZ-102, AZ-204, GH-300, GH-600, GH-900)
+ * Metadata for all 52 certification exams (no question data, so client bundles stay small).
+ * Questions live in lib/exam-question-banks.ts (server / AI engine) and are loaded lazily per exam by
+ * lib/exam-question-loaders.ts (client). Add new exams to all three.
  */
-
-import { Question } from '@/types';
-
-// Import all question banks
-import az900Data from '@/data/microsoft/foundational/az-900-questions.json';
-import ab900Data from '@/data/microsoft/foundational/ab-900-questions.json';
-import az102Data from '@/data/microsoft/professional/az-102-questions.json';
-import az204Data from '@/data/microsoft/professional/az-204-questions.json';
-import gh300Data from '@/data/microsoft/foundational/gh-300-questions.json';
-import gh600Data from '@/data/microsoft/professional/gh-600-questions.json';
-import gh900Data from '@/data/microsoft/professional/gh-900-questions.json';
-
-// Anthropic
-import antPeData from '@/data/anthropic/foundational/anthropic-prompt-eng-questions.json';
-import antApiData from '@/data/anthropic/foundational/anthropic-claude-api-questions.json';
-import antMcpData from '@/data/anthropic/professional/anthropic-mcp-spec-questions.json';
-import antSafeData from '@/data/anthropic/professional/anthropic-ai-safety-questions.json';
-import antAgentData from '@/data/anthropic/professional/anthropic-agentic-arch-questions.json';
-import antCodeData from '@/data/anthropic/professional/anthropic-claude-code-questions.json';
-
-// Azure AI core & specialized
-import ai900Data from '@/data/microsoft/foundational/ai-900-questions.json';
-import ai102Data from '@/data/microsoft/professional/ai-102-questions.json';
-import dp100Data from '@/data/microsoft/professional/dp-100-questions.json';
-import dp600Data from '@/data/microsoft/professional/dp-600-questions.json';
-import ai050Data from '@/data/microsoft/professional/ai-050-questions.json';
-import ai3002Data from '@/data/microsoft/professional/ai-3002-questions.json';
-import ai3003Data from '@/data/microsoft/professional/ai-3003-questions.json';
-import ai3004Data from '@/data/microsoft/professional/ai-3004-questions.json';
-import ai3016Data from '@/data/microsoft/professional/ai-3016-questions.json';
-import ai3017Data from '@/data/microsoft/professional/ai-3017-questions.json';
-import ai3018Data from '@/data/microsoft/professional/ai-3018-questions.json';
-import ai3019Data from '@/data/microsoft/professional/ai-3019-questions.json';
-import ai3020Data from '@/data/microsoft/professional/ai-3020-questions.json';
-import ai3021Data from '@/data/microsoft/professional/ai-3021-questions.json';
-import ai3022Data from '@/data/microsoft/professional/ai-3022-questions.json';
-import ai3023Data from '@/data/microsoft/professional/ai-3023-questions.json';
-import ai3024Data from '@/data/microsoft/professional/ai-3024-questions.json';
-import ai3025Data from '@/data/microsoft/professional/ai-3025-questions.json';
-import ai3026Data from '@/data/microsoft/professional/ai-3026-questions.json';
-import ai3027Data from '@/data/microsoft/professional/ai-3027-questions.json';
-import ai3028Data from '@/data/microsoft/professional/ai-3028-questions.json';
-import ai3029Data from '@/data/microsoft/professional/ai-3029-questions.json';
-import ai3030Data from '@/data/microsoft/professional/ai-3030-questions.json';
-import ai3031Data from '@/data/microsoft/professional/ai-3031-questions.json';
-import ai3032Data from '@/data/microsoft/professional/ai-3032-questions.json';
-
-// Databricks
-import { databricksDataEngineerAssocQuestions } from '@/data/databricks/foundational/databricks-data-engineer-assoc';
-import { databricksGenAiEngineerQuestions } from '@/data/databricks/professional/databricks-genai-engineer';
-
-// SAP
-import { sapS4HanaFundQuestions } from '@/data/sap/foundational/sap-s4hana-fund';
-import { sapBtpDevQuestions } from '@/data/sap/professional/sap-btp-dev';
-
-// Salesforce
-import { salesforceAiAssocQuestions } from '@/data/salesforce/foundational/salesforce-ai-assoc';
-import { salesforceAiSpecQuestions } from '@/data/salesforce/professional/salesforce-ai-spec';
-import { salesforceAdminQuestions } from '@/data/salesforce/foundational/salesforce-admin';
-
-// ServiceNow
-import { servicenowCsaQuestions } from '@/data/servicenow/foundational/servicenow-csa';
-import { servicenowCadQuestions } from '@/data/servicenow/professional/servicenow-cad';
-import { servicenowNowAssistQuestions } from '@/data/servicenow/professional/servicenow-now-assist';
 
 export type ExamCategory =
   | 'Anthropic Claude & MCP'
@@ -80,7 +15,10 @@ export type ExamCategory =
   | 'ServiceNow Cloud Platform'
   | 'Azure Core & Developer'
   | 'Power Platform'
-  | 'GitHub & Security';
+  | 'GitHub & Security'
+  | 'AWS Cloud'
+  | 'Google Cloud'
+  | 'CompTIA & Security';
 
 export interface ExamMeta {
   id: string;
@@ -97,7 +35,6 @@ export interface ExamMeta {
   quizHref: string;
   learnHref: string;
   docUrl: string;
-  questions: Question[];
 }
 
 export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
@@ -117,7 +54,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/anthropic-prompt-eng',
     learnHref: '/learn?tab=anthropic-prompt-eng',
     docUrl: 'https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview',
-    questions: antPeData.questions as Question[],
   },
   'anthropic-claude-api': {
     id: 'anthropic-claude-api',
@@ -134,7 +70,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/anthropic-claude-api',
     learnHref: '/learn?tab=anthropic-claude-api',
     docUrl: 'https://docs.anthropic.com/en/api/getting-started',
-    questions: antApiData.questions as Question[],
   },
   'anthropic-mcp-spec': {
     id: 'anthropic-mcp-spec',
@@ -151,7 +86,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/anthropic-mcp-spec',
     learnHref: '/learn?tab=anthropic-mcp-spec',
     docUrl: 'https://modelcontextprotocol.io/',
-    questions: antMcpData.questions as Question[],
   },
   'anthropic-ai-safety': {
     id: 'anthropic-ai-safety',
@@ -168,7 +102,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/anthropic-ai-safety',
     learnHref: '/learn?tab=anthropic-ai-safety',
     docUrl: 'https://www.anthropic.com/research',
-    questions: antSafeData.questions as Question[],
   },
   'anthropic-agentic-arch': {
     id: 'anthropic-agentic-arch',
@@ -185,7 +118,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/anthropic-agentic-arch',
     learnHref: '/learn?tab=anthropic-agentic-arch',
     docUrl: 'https://www.anthropic.com/research/building-effective-agents',
-    questions: antAgentData.questions as Question[],
   },
   'anthropic-claude-code': {
     id: 'anthropic-claude-code',
@@ -202,7 +134,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/anthropic-claude-code',
     learnHref: '/learn?tab=anthropic-claude-code',
     docUrl: 'https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview',
-    questions: antCodeData.questions as Question[],
   },
 
   // ─── AZURE AI EXAMS (25 EXAMS) ──────────────────────────────────────────────
@@ -221,7 +152,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ai-900',
     learnHref: '/learn?tab=ai-900',
     docUrl: 'https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/',
-    questions: ai900Data.questions as Question[],
   },
   'ai-102': {
     id: 'ai-102',
@@ -238,7 +168,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ai-102',
     learnHref: '/learn?tab=ai-102',
     docUrl: 'https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/',
-    questions: ai102Data.questions as Question[],
   },
   'dp-100': {
     id: 'dp-100',
@@ -255,7 +184,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/dp-100',
     learnHref: '/learn?tab=dp-100',
     docUrl: 'https://learn.microsoft.com/en-us/credentials/certifications/azure-data-scientist/',
-    questions: dp100Data.questions as Question[],
   },
   'dp-600': {
     id: 'dp-600',
@@ -272,7 +200,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/dp-600',
     learnHref: '/learn?tab=dp-600',
     docUrl: 'https://learn.microsoft.com/en-us/credentials/certifications/fabric-analytics-engineer-associate/',
-    questions: dp600Data.questions as Question[],
   },
   'ai-050': {
     id: 'ai-050',
@@ -289,7 +216,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ai-050',
     learnHref: '/learn?tab=ai-050',
     docUrl: 'https://learn.microsoft.com/en-us/training/courses/ai-050t00/',
-    questions: ai050Data.questions as Question[],
   },
   'ai-3002': {
     id: 'ai-3002',
@@ -306,7 +232,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ai-3002',
     learnHref: '/learn?tab=ai-3002',
     docUrl: 'https://learn.microsoft.com/en-us/training/paths/develop-language-solutions-azure-ai/',
-    questions: ai3002Data.questions as Question[],
   },
   'ai-3003': {
     id: 'ai-3003',
@@ -323,7 +248,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ai-3003',
     learnHref: '/learn?tab=ai-3003',
     docUrl: 'https://learn.microsoft.com/en-us/azure/ai-services/language-service/',
-    questions: ai3003Data.questions as Question[],
   },
   'ai-3004': {
     id: 'ai-3004',
@@ -340,7 +264,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ai-3004',
     learnHref: '/learn?tab=ai-3004',
     docUrl: 'https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/',
-    questions: ai3004Data.questions as Question[],
   },
   'ai-3016': {
     id: 'ai-3016',
@@ -357,7 +280,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ai-3016',
     learnHref: '/learn?tab=ai-3016',
     docUrl: 'https://ai.azure.com/',
-    questions: ai3016Data.questions as Question[],
   },
   'ai-3017': {
     id: 'ai-3017',
@@ -374,7 +296,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ai-3017',
     learnHref: '/learn?tab=ai-3017',
     docUrl: 'https://learn.microsoft.com/en-us/azure/ai-services/content-safety/',
-    questions: ai3017Data.questions as Question[],
   },
   'ai-3018': {
     id: 'ai-3018',
@@ -391,7 +312,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ai-3018',
     learnHref: '/learn?tab=ai-3018',
     docUrl: 'https://learn.microsoft.com/en-us/semantic-kernel/',
-    questions: ai3018Data.questions as Question[],
   },
   'ai-3019': {
     id: 'ai-3019',
@@ -408,7 +328,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ai-3019',
     learnHref: '/learn?tab=ai-3019',
     docUrl: 'https://learn.microsoft.com/en-us/azure/search/',
-    questions: ai3019Data.questions as Question[],
   },
   'ai-3020': {
     id: 'ai-3020',
@@ -425,7 +344,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ai-3020',
     learnHref: '/learn?tab=ai-3020',
     docUrl: 'https://learn.microsoft.com/en-us/azure/machine-learning/',
-    questions: ai3020Data.questions as Question[],
   },
   'ai-3021': {
     id: 'ai-3021',
@@ -442,7 +360,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ai-3021',
     learnHref: '/learn?tab=ai-3021',
     docUrl: 'https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/mlops-maturity-model',
-    questions: ai3021Data.questions as Question[],
   },
   'ai-3022': {
     id: 'ai-3022',
@@ -459,7 +376,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ai-3022',
     learnHref: '/learn?tab=ai-3022',
     docUrl: 'https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/',
-    questions: ai3022Data.questions as Question[],
   },
   'ai-3023': {
     id: 'ai-3023',
@@ -476,7 +392,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ai-3023',
     learnHref: '/learn?tab=ai-3023',
     docUrl: 'https://learn.microsoft.com/en-us/azure/ai-services/speech-service/',
-    questions: ai3023Data.questions as Question[],
   },
   'ai-3024': {
     id: 'ai-3024',
@@ -493,7 +408,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ai-3024',
     learnHref: '/learn?tab=ai-3024',
     docUrl: 'https://learn.microsoft.com/en-us/azure/bot-service/',
-    questions: ai3024Data.questions as Question[],
   },
   'ai-3025': {
     id: 'ai-3025',
@@ -510,7 +424,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ai-3025',
     learnHref: '/learn?tab=ai-3025',
     docUrl: 'https://learn.microsoft.com/en-us/azure/ai-services/content-safety/',
-    questions: ai3025Data.questions as Question[],
   },
   'ai-3026': {
     id: 'ai-3026',
@@ -527,7 +440,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ai-3026',
     learnHref: '/learn?tab=ai-3026',
     docUrl: 'https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/models#gpt-4o',
-    questions: ai3026Data.questions as Question[],
   },
   'ai-3027': {
     id: 'ai-3027',
@@ -544,7 +456,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ai-3027',
     learnHref: '/learn?tab=ai-3027',
     docUrl: 'https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/',
-    questions: ai3027Data.questions as Question[],
   },
   'ai-3028': {
     id: 'ai-3028',
@@ -561,7 +472,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ai-3028',
     learnHref: '/learn?tab=ai-3028',
     docUrl: 'https://learn.microsoft.com/en-us/azure/cosmos-db/vector-search',
-    questions: ai3028Data.questions as Question[],
   },
   'ai-3029': {
     id: 'ai-3029',
@@ -578,7 +488,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ai-3029',
     learnHref: '/learn?tab=ai-3029',
     docUrl: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/',
-    questions: ai3029Data.questions as Question[],
   },
   'ai-3030': {
     id: 'ai-3030',
@@ -595,7 +504,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ai-3030',
     learnHref: '/learn?tab=ai-3030',
     docUrl: 'https://learn.microsoft.com/en-us/azure/databricks/machine-learning/',
-    questions: ai3030Data.questions as Question[],
   },
   'ai-3031': {
     id: 'ai-3031',
@@ -612,7 +520,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ai-3031',
     learnHref: '/learn?tab=ai-3031',
     docUrl: 'https://learn.microsoft.com/en-us/azure/ai-studio/how-to/prompt-flow',
-    questions: ai3031Data.questions as Question[],
   },
   'ai-3032': {
     id: 'ai-3032',
@@ -629,7 +536,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ai-3032',
     learnHref: '/learn?tab=ai-3032',
     docUrl: 'https://learn.microsoft.com/en-us/azure/ai-studio/how-to/deploy-models-phi-3',
-    questions: ai3032Data.questions as Question[],
   },
 
   // ─── DATABRICKS EXAMS ───────────────────────────────────────────────────────
@@ -648,7 +554,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/databricks-data-engineer-assoc',
     learnHref: '/learn?tab=databricks-data-engineer-assoc',
     docUrl: 'https://www.databricks.com/learn/certification/data-engineer-associate',
-    questions: databricksDataEngineerAssocQuestions,
   },
   'databricks-genai-engineer': {
     id: 'databricks-genai-engineer',
@@ -665,7 +570,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/databricks-genai-engineer',
     learnHref: '/learn?tab=databricks-genai-engineer',
     docUrl: 'https://www.databricks.com/learn/certification/generative-ai-engineer-associate',
-    questions: databricksGenAiEngineerQuestions,
   },
 
   // ─── SAP EXAMS ──────────────────────────────────────────────────────────────
@@ -684,7 +588,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/sap-s4hana-fund',
     learnHref: '/learn?tab=sap-s4hana-fund',
     docUrl: 'https://learning.sap.com/certifications',
-    questions: sapS4HanaFundQuestions,
   },
   'sap-btp-dev': {
     id: 'sap-btp-dev',
@@ -701,7 +604,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/sap-btp-dev',
     learnHref: '/learn?tab=sap-btp-dev',
     docUrl: 'https://learning.sap.com/learning-journeys/discover-sap-business-technology-platform',
-    questions: sapBtpDevQuestions,
   },
 
   // ─── SALESFORCE EXAMS ───────────────────────────────────────────────────────
@@ -720,7 +622,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/salesforce-ai-assoc',
     learnHref: '/learn?tab=salesforce-ai-assoc',
     docUrl: 'https://trailhead.salesforce.com/credentials/ai-associate',
-    questions: salesforceAiAssocQuestions,
   },
   'salesforce-ai-spec': {
     id: 'salesforce-ai-spec',
@@ -737,7 +638,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/salesforce-ai-spec',
     learnHref: '/learn?tab=salesforce-ai-spec',
     docUrl: 'https://trailhead.salesforce.com/credentials/ai-specialist',
-    questions: salesforceAiSpecQuestions,
   },
   'salesforce-admin': {
     id: 'salesforce-admin',
@@ -754,7 +654,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/salesforce-admin',
     learnHref: '/learn?tab=salesforce-admin',
     docUrl: 'https://trailhead.salesforce.com/credentials/administrator',
-    questions: salesforceAdminQuestions,
   },
 
   // ─── SERVICENOW EXAMS ───────────────────────────────────────────────────────
@@ -773,7 +672,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/servicenow-csa',
     learnHref: '/learn?tab=servicenow-csa',
     docUrl: 'https://www.servicenow.com/services/training-and-certification.html',
-    questions: servicenowCsaQuestions,
   },
   'servicenow-cad': {
     id: 'servicenow-cad',
@@ -790,7 +688,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/servicenow-cad',
     learnHref: '/learn?tab=servicenow-cad',
     docUrl: 'https://www.servicenow.com/services/training-and-certification.html',
-    questions: servicenowCadQuestions,
   },
   'servicenow-now-assist': {
     id: 'servicenow-now-assist',
@@ -807,7 +704,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/servicenow-now-assist',
     learnHref: '/learn?tab=servicenow-now-assist',
     docUrl: 'https://www.servicenow.com/now-platform/generative-ai.html',
-    questions: servicenowNowAssistQuestions,
   },
 
   // ─── CORE MICROSOFT EXAMS ───────────────────────────────────────────────────
@@ -826,7 +722,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/quiz',
     learnHref: '/learn?tab=az-900',
     docUrl: 'https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/',
-    questions: az900Data.questions as Question[],
   },
   'az-102': {
     id: 'az-102',
@@ -843,7 +738,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/az-102',
     learnHref: '/learn?tab=az-102',
     docUrl: 'https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/',
-    questions: az102Data.questions as Question[],
   },
   'az-204': {
     id: 'az-204',
@@ -860,7 +754,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/az-204',
     learnHref: '/learn?tab=az-204',
     docUrl: 'https://learn.microsoft.com/en-us/credentials/certifications/azure-developer/',
-    questions: az204Data.questions as Question[],
   },
 
   // ─── POWER PLATFORM ─────────────────────────────────────────────────────────
@@ -879,7 +772,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/ab-900',
     learnHref: '/learn?tab=ab-900',
     docUrl: 'https://learn.microsoft.com/en-us/credentials/certifications/power-platform-fundamentals/',
-    questions: ab900Data.questions as Question[],
   },
 
   // ─── GITHUB & SECURITY ──────────────────────────────────────────────────────
@@ -898,7 +790,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/gh-300',
     learnHref: '/learn?tab=gh-300',
     docUrl: 'https://learn.microsoft.com/en-us/training/modules/introduction-to-github-copilot/',
-    questions: gh300Data.questions as Question[],
   },
   'gh-600': {
     id: 'gh-600',
@@ -915,7 +806,6 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/gh-600',
     learnHref: '/learn?tab=gh-600',
     docUrl: 'https://learn.microsoft.com/en-us/training/paths/github-advanced-security/',
-    questions: gh600Data.questions as Question[],
   },
   'gh-900': {
     id: 'gh-900',
@@ -932,7 +822,78 @@ export const EXAMS_REGISTRY: Record<string, ExamMeta> = {
     quizHref: '/exam/gh-900',
     learnHref: '/learn?tab=gh-900',
     docUrl: 'https://learn.microsoft.com/en-us/training/paths/github-administration/',
-    questions: gh900Data.questions as Question[],
+  },
+
+  // ─── AZURE ADMINISTRATOR ────────────────────────────────────────────────────
+  'az-104': {
+    id: 'az-104',
+    code: 'AZ-104',
+    category: 'Azure Core & Developer',
+    level: 'Associate',
+    title: 'Microsoft Azure Administrator',
+    description: 'Manage Azure identities and governance, storage, compute, virtual networking, monitoring and backup.',
+    topics: ['Identity & Governance', 'Storage', 'Compute', 'Networking', 'Monitoring & Backup'],
+    durationMinutes: 100,
+    passingScore: 700,
+    accentHex: '#0078d4',
+    accentColor: 'blue',
+    quizHref: '/exam/az-104',
+    learnHref: '/learn?tab=az-104',
+    docUrl: 'https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/',
+  },
+
+  // ─── AWS ────────────────────────────────────────────────────────────────────
+  'aws-saa-c03': {
+    id: 'aws-saa-c03',
+    code: 'AWS SAA-C03',
+    category: 'AWS Cloud',
+    level: 'Associate',
+    title: 'AWS Certified Solutions Architect – Associate',
+    description: 'Design resilient, high-performing, secure and cost-optimized architectures on AWS.',
+    topics: ['Storage', 'Networking', 'Compute', 'Security', 'Resilience', 'Databases', 'Cost Optimization'],
+    durationMinutes: 130,
+    passingScore: 720,
+    accentHex: '#ff9900',
+    accentColor: 'orange',
+    quizHref: '/exam/aws-saa-c03',
+    learnHref: '/learn?tab=aws-saa-c03',
+    docUrl: 'https://aws.amazon.com/certification/certified-solutions-architect-associate/',
+  },
+
+  // ─── GOOGLE CLOUD ───────────────────────────────────────────────────────────
+  'google-ace': {
+    id: 'google-ace',
+    code: 'Google ACE',
+    category: 'Google Cloud',
+    level: 'Associate',
+    title: 'Google Cloud Associate Cloud Engineer',
+    description: 'Deploy applications, monitor operations and manage enterprise solutions on Google Cloud.',
+    topics: ['Resource Hierarchy & IAM', 'Compute', 'Storage', 'Networking', 'Data & Analytics'],
+    durationMinutes: 120,
+    passingScore: 700,
+    accentHex: '#4285f4',
+    accentColor: 'blue',
+    quizHref: '/exam/google-ace',
+    learnHref: '/learn?tab=google-ace',
+    docUrl: 'https://cloud.google.com/learn/certification/cloud-engineer',
+  },
+
+  // ─── COMPTIA ────────────────────────────────────────────────────────────────
+  'comptia-security-plus': {
+    id: 'comptia-security-plus',
+    code: 'CompTIA Security+',
+    category: 'CompTIA & Security',
+    level: 'Foundational',
+    title: 'CompTIA Security+ (SY0-701)',
+    description: 'Core cybersecurity skills: threats, architecture, operations, and security program management.',
+    topics: ['General Security Concepts', 'Threats, Vulnerabilities & Mitigations', 'Security Architecture', 'Security Operations', 'Security Program Management'],
+    durationMinutes: 90,
+    passingScore: 750,
+    accentHex: '#c8202f',
+    accentColor: 'red',
+    quizHref: '/exam/comptia-security-plus',
+    learnHref: '/learn?tab=comptia-security-plus',
+    docUrl: 'https://www.comptia.org/certifications/security',
   },
 };
 
@@ -952,4 +913,7 @@ export const EXAM_CATEGORIES: ExamCategory[] = [
   'Azure Core & Developer',
   'Power Platform',
   'GitHub & Security',
+  'AWS Cloud',
+  'Google Cloud',
+  'CompTIA & Security',
 ];

@@ -245,6 +245,7 @@ const SprintSidebar = memo(function SprintSidebar({
       <div className="mt-4 border-t border-white/10 pt-4">
         <button
           onClick={onFinish}
+          title="End this quiz now and see your results"
           className="flex w-full items-center justify-center gap-2 rounded bg-white py-2.5 text-sm font-bold text-black transition hover:bg-white/75"
         >
           Finish &amp; see results
@@ -529,6 +530,7 @@ export default function QuizShell({
               </div>
               <button
                 onClick={startQuiz}
+                title="Start the quiz — each question has a 15-second timer"
                 className="inline-flex items-center gap-2 rounded bg-brand px-8 py-3 text-base font-bold text-white transition hover:bg-brand-hover"
               >
                 Start <ChevronRight className="h-5 w-5" />
@@ -548,12 +550,14 @@ export default function QuizShell({
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <button
                   onClick={openLoginModal}
+                  title="Guests can answer 5 questions; sign in to unlock the rest"
                   className="inline-flex items-center gap-2 rounded bg-brand px-6 py-2.5 text-sm font-bold text-white transition hover:bg-brand-hover"
                 >
                   <User className="h-4 w-4" /> Sign In Free to Continue
                 </button>
                 <button
                   onClick={handleSubmit}
+                  title="Stop here and score the questions you have answered"
                   className="inline-flex items-center gap-2 rounded bg-slate-500/40 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-slate-500/25"
                 >
                   Finish with my answers
@@ -658,6 +662,7 @@ export default function QuizShell({
                   <button
                     ref={nextRef}
                     onClick={handleNext}
+                    title={currentIndex === questions.length - 1 ? 'Finish the quiz and see results' : 'Go to the next question'}
                     className={`inline-flex items-center gap-1.5 rounded px-6 py-2 text-sm font-bold transition ${
                       currentIndex === questions.length - 1
                         ? 'bg-brand text-white hover:bg-brand-hover'
@@ -673,6 +678,7 @@ export default function QuizShell({
                 ) : isMultiQuestion ? (
                   <button
                     onClick={handleLockIn}
+                    title="Submit your selected answers"
                     disabled={selectedMulti.length === 0}
                     className="inline-flex items-center gap-1.5 rounded bg-brand px-6 py-2 text-sm font-bold text-white transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-40"
                   >

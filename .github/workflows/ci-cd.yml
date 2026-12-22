@@ -1,14 +1,14 @@
 # CI/CD: verify every change, then deploy to Vercel.
 #
 #   push to any branch (incl. PR branches) → CI → PREVIEW deploy (unique URL)
-#   push to master                     → CI → PRODUCTION deploy (microsoft-cert-quiz.vercel.app)
+#   push to master                     → CI → PRODUCTION deploy
 #   manual run (Actions tab)           → choose preview or production
 #
 # Deploys use the Vercel CLI (prebuilt), so no Vercel↔GitHub app link is needed.
 # One-time setup (repo → Settings → Secrets and variables → Actions):
 #   VERCEL_TOKEN        https://vercel.com/account/tokens
-#   VERCEL_ORG_ID       team_YhEUFijXXFhSiOOO5cJfP8AU          (from .vercel/project.json)
-#   VERCEL_PROJECT_ID   prj_shOMlqQ8QEFMa0EIJNHt2fR8V8n6       (from .vercel/project.json)
+#   VERCEL_ORG_ID       value of "orgId" in your local .vercel/project.json
+#   VERCEL_PROJECT_ID   value of "projectId" in your local .vercel/project.json
 # Optional gate: Settings → Environments → "production" → Required reviewers,
 # so a human approves each production deploy.
 name: CI/CD
@@ -127,7 +127,6 @@ jobs:
     timeout-minutes: 15
     environment:
       name: production
-      url: https://microsoft-cert-quiz.vercel.app
     steps:
       - uses: actions/checkout@v4
 

@@ -1,0 +1,231 @@
+{
+  "certificationId": "google-ace",
+  "questions": [
+    {
+      "id": "gace-001",
+      "question": "What is the correct order of the Google Cloud resource hierarchy from top to bottom?",
+      "type": "single-choice",
+      "options": [
+        "Organization, Folders, Projects, Resources",
+        "Projects, Folders, Organization, Resources",
+        "Resources, Projects, Folders, Organization",
+        "Folders, Organization, Resources, Projects"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The hierarchy is Organization at the top, then Folders, then Projects, and finally the resources inside projects. IAM policies are inherited downward.",
+      "topic": "Resource Hierarchy & IAM",
+      "source": "static"
+    },
+    {
+      "id": "gace-002",
+      "question": "You want to give a service running on Compute Engine access to Cloud Storage following best practice. What should you do?",
+      "type": "single-choice",
+      "options": [
+        "Attach a dedicated service account with only the required roles to the VM",
+        "Download a service account key and store it on the VM disk",
+        "Use the default Compute Engine service account with the Editor role",
+        "Share your personal user credentials"
+      ],
+      "correctAnswer": 0,
+      "explanation": "A dedicated, least-privilege service account attached to the VM provides automatically rotated credentials without exported keys. The Editor role is overly broad.",
+      "topic": "Resource Hierarchy & IAM",
+      "source": "static"
+    },
+    {
+      "id": "gace-003",
+      "question": "Which command-line tool is used to manage Cloud Storage buckets and objects, and is part of the Google Cloud CLI?",
+      "type": "single-choice",
+      "options": [
+        "gcloud storage (or gsutil)",
+        "kubectl",
+        "bq",
+        "terraform"
+      ],
+      "correctAnswer": 0,
+      "explanation": "gcloud storage (and the older gsutil) manage Cloud Storage. kubectl manages Kubernetes clusters, bq is for BigQuery, and Terraform is a separate IaC tool.",
+      "topic": "Tools & Operations",
+      "source": "static"
+    },
+    {
+      "id": "gace-004",
+      "question": "Which storage class is BEST for data accessed less than once per year that must be retained for compliance?",
+      "type": "single-choice",
+      "options": [
+        "Standard",
+        "Nearline",
+        "Coldline",
+        "Archive"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Archive is the lowest-cost class for data accessed less than once a year. Nearline suits roughly monthly access and Coldline roughly quarterly access.",
+      "topic": "Storage",
+      "source": "static"
+    },
+    {
+      "id": "gace-005",
+      "question": "You need a fully managed relational database compatible with MySQL, PostgreSQL, or SQL Server. Which service should you use?",
+      "type": "single-choice",
+      "options": [
+        "Cloud SQL",
+        "Cloud Bigtable",
+        "Firestore",
+        "Memorystore"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Cloud SQL is the managed service for MySQL, PostgreSQL, and SQL Server. Bigtable and Firestore are NoSQL, and Memorystore is an in-memory cache.",
+      "topic": "Databases",
+      "source": "static"
+    },
+    {
+      "id": "gace-006",
+      "question": "A stateless containerized web service must scale to zero when idle and you want no cluster management. Which service fits BEST?",
+      "type": "single-choice",
+      "options": [
+        "Cloud Run",
+        "Google Kubernetes Engine Standard",
+        "Compute Engine managed instance group",
+        "Bare Metal Solution"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Cloud Run runs stateless containers serverlessly, autoscales on request, and can scale to zero. GKE Standard and MIGs require capacity management.",
+      "topic": "Compute",
+      "source": "static"
+    },
+    {
+      "id": "gace-007",
+      "question": "Which TWO are valid ways to control spending on a Google Cloud project?",
+      "type": "multiple-choice",
+      "options": [
+        "Set a budget with alerts on the billing account",
+        "Use committed use discounts for steady workloads",
+        "Disable Cloud Billing reports",
+        "Delete the organization"
+      ],
+      "correctAnswer": 0,
+      "correctAnswers": [0, 1],
+      "explanation": "Budgets and alerts provide visibility and notifications, and committed use discounts lower the price of predictable usage. Disabling reports reduces visibility rather than cost.",
+      "topic": "Billing & Cost",
+      "source": "static"
+    },
+    {
+      "id": "gace-008",
+      "question": "Which VPC feature lets VM instances without external IP addresses reach Google APIs such as Cloud Storage privately?",
+      "type": "single-choice",
+      "options": [
+        "Private Google Access",
+        "Cloud Interconnect",
+        "VPC Network Peering",
+        "Cloud CDN"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Private Google Access, enabled per subnet, allows VMs with only internal IPs to reach Google APIs and services.",
+      "topic": "Networking",
+      "source": "static"
+    },
+    {
+      "id": "gace-009",
+      "question": "You need to analyze terabytes of data with standard SQL without managing infrastructure. Which service should you choose?",
+      "type": "single-choice",
+      "options": [
+        "BigQuery",
+        "Cloud SQL",
+        "Cloud Spanner",
+        "Datastore emulator"
+      ],
+      "correctAnswer": 0,
+      "explanation": "BigQuery is a serverless, petabyte-scale data warehouse queried with SQL. Cloud SQL is for transactional workloads and does not scale analytics like BigQuery.",
+      "topic": "Data & Analytics",
+      "source": "static"
+    },
+    {
+      "id": "gace-010",
+      "question": "What does a Compute Engine managed instance group provide that a single VM does NOT?",
+      "type": "single-choice",
+      "options": [
+        "Autoscaling and autohealing across identical instances",
+        "A guaranteed free tier",
+        "Built-in object storage",
+        "Automatic billing exports"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Managed instance groups create identical VMs from an instance template and support autoscaling, autohealing, and rolling updates.",
+      "topic": "Compute",
+      "source": "static"
+    },
+    {
+      "id": "gace-011",
+      "question": "Which service do you use to view logs from your Google Cloud resources and create log-based metrics?",
+      "type": "single-choice",
+      "options": [
+        "Cloud Logging",
+        "Cloud Build",
+        "Artifact Registry",
+        "Cloud Scheduler"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Cloud Logging stores and queries logs and supports log-based metrics and sinks. Cloud Build is CI/CD, and Artifact Registry stores build artifacts.",
+      "topic": "Tools & Operations",
+      "source": "static"
+    },
+    {
+      "id": "gace-012",
+      "question": "You need to give a team read-only access to all resources in a project. Which role is the MOST appropriate predefined basic role?",
+      "type": "single-choice",
+      "options": [
+        "Viewer",
+        "Editor",
+        "Owner",
+        "Billing Account Administrator"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The Viewer basic role grants read-only access. Editor can modify resources and Owner also manages IAM and billing. Predefined or custom roles are preferred in production for finer granularity.",
+      "topic": "Resource Hierarchy & IAM",
+      "source": "static"
+    },
+    {
+      "id": "gace-013",
+      "question": "Which firewall behavior is true for VPC firewall rules in Google Cloud by default?",
+      "type": "single-choice",
+      "options": [
+        "Implied rules deny all ingress and allow all egress",
+        "Implied rules allow all ingress and deny all egress",
+        "All traffic is denied in both directions",
+        "All traffic is allowed in both directions"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Every VPC has implied rules: deny all ingress and allow all egress. You add explicit rules with higher priority to allow specific ingress traffic.",
+      "topic": "Networking",
+      "source": "static"
+    },
+    {
+      "id": "gace-014",
+      "question": "Which command sets the active project for the gcloud CLI?",
+      "type": "single-choice",
+      "options": [
+        "gcloud config set project PROJECT_ID",
+        "gcloud auth revoke",
+        "gcloud projects delete",
+        "gcloud compute ssh"
+      ],
+      "correctAnswer": 0,
+      "explanation": "gcloud config set project PROJECT_ID stores the default project in the active configuration so later commands target it.",
+      "topic": "Tools & Operations",
+      "source": "static"
+    },
+    {
+      "id": "gace-015",
+      "question": "Which service lets you publish events from one system and have multiple independent subscribers receive them asynchronously?",
+      "type": "single-choice",
+      "options": [
+        "Pub/Sub",
+        "Cloud DNS",
+        "Cloud NAT",
+        "Cloud Armor"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Pub/Sub is a managed asynchronous messaging service that decouples publishers from subscribers. The other options are networking and security services.",
+      "topic": "Data & Analytics",
+      "source": "static"
+    }
+  ]
+}

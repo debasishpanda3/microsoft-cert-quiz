@@ -17,7 +17,7 @@ export interface ExamCardData {
   learnHref: string;
 }
 
-export function toCardData(exam: ExamMeta): ExamCardData {
+export function toCardData(exam: ExamMeta, questionCount: number): ExamCardData {
   return {
     id: exam.id,
     code: exam.code,
@@ -27,7 +27,7 @@ export function toCardData(exam: ExamMeta): ExamCardData {
     level: exam.level,
     topics: exam.topics,
     durationMinutes: exam.durationMinutes,
-    questionCount: exam.questions.length,
+    questionCount,
     accentHex: exam.accentHex,
     quizHref: exam.quizHref,
     learnHref: exam.learnHref,

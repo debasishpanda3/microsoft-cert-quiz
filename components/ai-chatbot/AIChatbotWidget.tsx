@@ -13,7 +13,7 @@ import {
   BookOpen, RotateCcw, ChevronDown, CheckCircle,
   Maximize2, HelpCircle, Layers, ArrowUpRight
 } from 'lucide-react';
-import { processUserMessage, ChatMessage, ChatSessionState } from '@/lib/ai-agent-engine';
+import type { ChatMessage, ChatSessionState } from '@/lib/ai-agent-engine';
 
 export function AIChatbotWidget() {
   const [isOpen, setIsOpen] = useState(false);
@@ -60,13 +60,14 @@ export function AIChatbotWidget() {
     setInputText('');
     setIsTyping(true);
 
-    // Simulate short intelligent delay
-    setTimeout(() => {
+    // The engine pulls in every question bank, so load it on first use instead of in every page's bundle.
+    const delay = new Promise((resolve) => setTimeout(resolve, 350));
+    Promise.all([import('@/lib/ai-agent-engine'), delay]).then(([{ processUserMessage }]) => {
       const { reply, updatedState } = processUserMessage(text, sessionState);
       setSessionState(updatedState);
       setMessages((prev) => [...prev, reply]);
       setIsTyping(false);
-    }, 350);
+    });
   }
 
   function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {

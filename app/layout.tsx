@@ -15,6 +15,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { AIChatbotWidget } from "@/components/ai-chatbot/AIChatbotWidget";
+import { SITE_NAME, SITE_URL, jsonLdString, websiteJsonLd } from "@/lib/seo";
 
 // ─── Fonts ────────────────────────────────────────────────────────────────────
 // Exposed as CSS variables (--font-*) and consumed through Tailwind font utilities.
@@ -38,9 +39,31 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const DESCRIPTION =
+  'Free practice questions, study plans and an AI tutor for 50+ Microsoft Azure, AWS, Google Cloud, CompTIA, Anthropic, Databricks, SAP, Salesforce and ServiceNow certifications.';
+
+// Per-route layouts set `title`; the template appends the site name. See lib/seo.ts.
 export const metadata: Metadata = {
-  title: 'CertQuiz.ai — Cloud & AI Certification Practice',
-  description: 'Concise practice questions and AI tutor for Anthropic, Azure AI, Databricks, SAP, Salesforce, and ServiceNow certifications.',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'CertQuiz.ai — Cloud & AI Certification Practice',
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: ['certification practice test', 'exam questions', 'Azure', 'AWS', 'Google Cloud', 'AI certification', 'study plan'],
+  openGraph: {
+    type: 'website',
+    siteName: SITE_NAME,
+    title: 'CertQuiz.ai — Cloud & AI Certification Practice',
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: 'summary',
+    title: 'CertQuiz.ai — Cloud & AI Certification Practice',
+    description: DESCRIPTION,
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
@@ -56,6 +79,7 @@ export default function RootLayout({
     >
       {/* Dark navy page background; flex column keeps the footer pinned to the bottom */}
       <body className="min-h-full flex flex-col bg-nf-black text-slate-100 font-sans selection:bg-blue-600 selection:text-white">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(websiteJsonLd()) }} />
         <ThemeProvider>
           <Header />
           {/* flex-1 lets the page content fill the space between header and footer */}

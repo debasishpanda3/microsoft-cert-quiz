@@ -10,7 +10,7 @@ import type { Metadata } from 'next';
 import { InspireFeed } from '@/components/inspire/InspireFeed';
 
 export const metadata: Metadata = {
-  title: 'Inspire | CertQuiz.ai',
+  title: 'Inspire',
   description: 'Quotes from tech founders, IBM history and the latest AI news — a quick daily dose of motivation.',
 };
 

@@ -1,0 +1,232 @@
+{
+  "certificationId": "aws-saa-c03",
+  "questions": [
+    {
+      "id": "saac03-001",
+      "question": "A company stores infrequently accessed compliance reports that must be retrievable within milliseconds when requested, and must survive the loss of an entire Availability Zone. Which S3 storage class is the MOST cost-effective?",
+      "type": "single-choice",
+      "options": [
+        "S3 One Zone-IA",
+        "S3 Standard-IA",
+        "S3 Glacier Deep Archive",
+        "S3 Glacier Flexible Retrieval"
+      ],
+      "correctAnswer": 1,
+      "explanation": "S3 Standard-IA stores data across at least three AZs with millisecond access and a lower storage price than Standard. One Zone-IA lives in a single AZ, so it does not survive an AZ loss. Both Glacier classes need minutes to hours to retrieve.",
+      "topic": "Storage",
+      "source": "static"
+    },
+    {
+      "id": "saac03-002",
+      "question": "An application on EC2 instances in private subnets must download OS patches from the internet, but the instances must not be reachable from the internet. What should a solutions architect deploy?",
+      "type": "single-choice",
+      "options": [
+        "An internet gateway attached to the private subnet route table",
+        "A NAT gateway in a public subnet, with the private route table pointing 0.0.0.0/0 to it",
+        "A VPC peering connection to the default VPC",
+        "A security group that allows all inbound traffic"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A NAT gateway in a public subnet allows outbound-initiated traffic from private instances while blocking unsolicited inbound connections. Routing private subnets directly to an internet gateway would make the instances publicly reachable if they had public IPs.",
+      "topic": "Networking",
+      "source": "static"
+    },
+    {
+      "id": "saac03-003",
+      "question": "A relational database must tolerate an Availability Zone failure with automatic failover and no application changes to the endpoint. Which configuration meets this requirement?",
+      "type": "single-choice",
+      "options": [
+        "RDS Read Replica in another AZ",
+        "RDS Multi-AZ deployment",
+        "RDS snapshot copied to another Region",
+        "RDS in a single AZ with Enhanced Monitoring"
+      ],
+      "correctAnswer": 1,
+      "explanation": "RDS Multi-AZ keeps a synchronous standby in another AZ and fails over automatically by updating the DNS endpoint. Read replicas are asynchronous and are primarily for read scaling; promotion is not automatic in the standard case.",
+      "topic": "Resilience",
+      "source": "static"
+    },
+    {
+      "id": "saac03-004",
+      "question": "Which TWO actions improve the security of an S3 bucket that holds sensitive customer data?",
+      "type": "multiple-choice",
+      "options": [
+        "Enable S3 Block Public Access on the bucket and account",
+        "Make the bucket public and rely on obscure object names",
+        "Enable default encryption with SSE-KMS",
+        "Disable CloudTrail data events to reduce noise"
+      ],
+      "correctAnswer": 0,
+      "correctAnswers": [0, 2],
+      "explanation": "Block Public Access prevents accidental public exposure, and default SSE-KMS encrypts objects at rest with auditable key usage. Obscure names are not a security control, and disabling logging reduces visibility.",
+      "topic": "Security",
+      "source": "static"
+    },
+    {
+      "id": "saac03-005",
+      "question": "A web tier must scale out automatically based on average CPU utilization across instances. Which feature should be used?",
+      "type": "single-choice",
+      "options": [
+        "EC2 Auto Scaling with a target tracking scaling policy",
+        "An Elastic IP address on each instance",
+        "AWS Backup",
+        "Amazon Route 53 health checks only"
+      ],
+      "correctAnswer": 0,
+      "explanation": "A target tracking policy on an Auto Scaling group adjusts capacity to keep a metric such as average CPU near a target value. The other options do not change fleet size.",
+      "topic": "Compute",
+      "source": "static"
+    },
+    {
+      "id": "saac03-006",
+      "question": "An order-processing system must decouple the web tier from workers so that spikes in traffic do not lose messages and workers can process at their own pace. Which service is the BEST fit?",
+      "type": "single-choice",
+      "options": [
+        "Amazon SQS",
+        "Amazon CloudFront",
+        "AWS Direct Connect",
+        "Amazon Athena"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Amazon SQS is a durable message queue that buffers requests so consumers can pull work at their own rate. CloudFront is a CDN, Direct Connect is dedicated networking, and Athena is a query service.",
+      "topic": "Decoupling",
+      "source": "static"
+    },
+    {
+      "id": "saac03-007",
+      "question": "A global audience downloads static website assets from an S3 bucket in us-east-1 and experiences high latency. What is the simplest way to reduce latency?",
+      "type": "single-choice",
+      "options": [
+        "Place an Amazon CloudFront distribution in front of the bucket",
+        "Move the bucket to a larger instance type",
+        "Enable S3 Versioning",
+        "Add a second NAT gateway"
+      ],
+      "correctAnswer": 0,
+      "explanation": "CloudFront caches content at edge locations close to users, reducing latency and origin load. Versioning and NAT gateways do not affect delivery latency, and S3 buckets have no instance types.",
+      "topic": "Performance",
+      "source": "static"
+    },
+    {
+      "id": "saac03-008",
+      "question": "An EC2 application needs to read objects from a specific S3 bucket. What is the MOST secure way to grant access?",
+      "type": "single-choice",
+      "options": [
+        "Store IAM user access keys in the application configuration file",
+        "Attach an IAM role with a least-privilege policy to the instance profile",
+        "Embed the root account credentials in the AMI",
+        "Make the bucket public"
+      ],
+      "correctAnswer": 1,
+      "explanation": "IAM roles for EC2 supply short-lived, automatically rotated credentials and avoid long-term keys on disk. Root credentials should never be used by applications.",
+      "topic": "Security",
+      "source": "static"
+    },
+    {
+      "id": "saac03-009",
+      "question": "A workload runs a predictable, steady-state baseline on EC2 for the next three years. Which purchasing option gives the GREATEST discount while keeping flexibility across instance families?",
+      "type": "single-choice",
+      "options": [
+        "On-Demand Instances",
+        "Spot Instances",
+        "Compute Savings Plan (3-year commitment)",
+        "Dedicated Hosts on demand"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Compute Savings Plans offer large discounts for a committed spend and apply across instance families, sizes, and Regions. Spot can be interrupted and is unsuitable for a steady baseline that must not be interrupted.",
+      "topic": "Cost Optimization",
+      "source": "static"
+    },
+    {
+      "id": "saac03-010",
+      "question": "A key-value workload needs single-digit millisecond latency at any scale with no server management. Which database should be chosen?",
+      "type": "single-choice",
+      "options": [
+        "Amazon DynamoDB",
+        "Amazon Redshift",
+        "Amazon RDS for Oracle",
+        "Amazon Neptune"
+      ],
+      "correctAnswer": 0,
+      "explanation": "DynamoDB is a serverless NoSQL key-value and document database with consistent single-digit millisecond performance. Redshift is a data warehouse, RDS for Oracle is a managed relational engine, and Neptune is a graph database.",
+      "topic": "Databases",
+      "source": "static"
+    },
+    {
+      "id": "saac03-011",
+      "question": "Which TWO services can be used to distribute incoming application traffic across multiple targets in different Availability Zones?",
+      "type": "multiple-choice",
+      "options": [
+        "Application Load Balancer",
+        "Network Load Balancer",
+        "AWS Artifact",
+        "AWS Config"
+      ],
+      "correctAnswer": 0,
+      "correctAnswers": [0, 1],
+      "explanation": "Application and Network Load Balancers distribute traffic across targets in multiple AZs. AWS Artifact provides compliance reports and AWS Config records resource configuration.",
+      "topic": "Networking",
+      "source": "static"
+    },
+    {
+      "id": "saac03-012",
+      "question": "A company must keep database backups for seven years at the lowest cost, and retrieval within 12 hours is acceptable. Which S3 storage class fits?",
+      "type": "single-choice",
+      "options": [
+        "S3 Standard",
+        "S3 Intelligent-Tiering",
+        "S3 Glacier Deep Archive",
+        "S3 Express One Zone"
+      ],
+      "correctAnswer": 2,
+      "explanation": "S3 Glacier Deep Archive is the lowest-cost class for long-term retention, with standard retrieval within about 12 hours. The other classes cost more and are designed for more frequent access.",
+      "topic": "Storage",
+      "source": "static"
+    },
+    {
+      "id": "saac03-013",
+      "question": "Several VPCs in the same Region and many on-premises networks must be interconnected through a central hub with transitive routing. Which service simplifies this?",
+      "type": "single-choice",
+      "options": [
+        "VPC peering mesh",
+        "AWS Transit Gateway",
+        "Internet gateway",
+        "VPC endpoint"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Transit Gateway acts as a regional hub that connects VPCs and on-premises networks with transitive routing. VPC peering is non-transitive and becomes hard to manage at scale.",
+      "topic": "Networking",
+      "source": "static"
+    },
+    {
+      "id": "saac03-014",
+      "question": "A Lambda function in a VPC must call Amazon S3 without traffic traversing the public internet and without a NAT gateway. What should be used?",
+      "type": "single-choice",
+      "options": [
+        "A gateway VPC endpoint for S3",
+        "A second internet gateway",
+        "An AWS Site-to-Site VPN",
+        "Amazon Route 53 Resolver"
+      ],
+      "correctAnswer": 0,
+      "explanation": "A gateway VPC endpoint for S3 adds a route-table target that keeps traffic on the AWS network at no additional charge. A VPN or second internet gateway would not solve the requirement.",
+      "topic": "Networking",
+      "source": "static"
+    },
+    {
+      "id": "saac03-015",
+      "question": "A disaster recovery plan needs a minimal always-on core in a second Region that can be scaled up quickly during a failover. Which strategy is this?",
+      "type": "single-choice",
+      "options": [
+        "Backup and restore",
+        "Pilot light",
+        "Multi-site active-active",
+        "Cold standby with no resources"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Pilot light keeps the critical core (such as replicated data) running in the recovery Region and scales out the rest during failover. Active-active runs full capacity in both Regions, and backup and restore has the longest recovery time.",
+      "topic": "Resilience",
+      "source": "static"
+    }
+  ]
+}

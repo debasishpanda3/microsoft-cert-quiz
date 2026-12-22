@@ -1,0 +1,232 @@
+{
+  "certificationId": "az-104",
+  "questions": [
+    {
+      "id": "az104-001",
+      "question": "You need to grant a user the ability to manage virtual machines in a single resource group only. What is the BEST approach?",
+      "type": "single-choice",
+      "options": [
+        "Assign the Virtual Machine Contributor role at the resource group scope",
+        "Assign the Owner role at the subscription scope",
+        "Assign the Global Administrator role in Microsoft Entra ID",
+        "Assign the Reader role at the management group scope"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Azure RBAC follows least privilege: Virtual Machine Contributor at resource group scope limits permissions to VM management in that group. Owner at subscription scope is far too broad, Global Administrator is an Entra role, and Reader cannot manage resources.",
+      "topic": "Identity & Governance",
+      "source": "static"
+    },
+    {
+      "id": "az104-002",
+      "question": "You want to prevent accidental deletion of a critical storage account without affecting read or write access. What should you apply?",
+      "type": "single-choice",
+      "options": [
+        "A ReadOnly resource lock",
+        "A CanNotDelete resource lock",
+        "An Azure Policy deny effect on Microsoft.Storage",
+        "A network security group"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A CanNotDelete lock blocks deletion while still allowing authorized users to read and modify the resource. A ReadOnly lock would also block changes and can break write operations.",
+      "topic": "Identity & Governance",
+      "source": "static"
+    },
+    {
+      "id": "az104-003",
+      "question": "Which storage redundancy option keeps data in three zones within a single region and protects against a datacenter-level failure?",
+      "type": "single-choice",
+      "options": [
+        "Locally redundant storage (LRS)",
+        "Zone-redundant storage (ZRS)",
+        "Geo-redundant storage (GRS) only",
+        "None of these"
+      ],
+      "correctAnswer": 1,
+      "explanation": "ZRS replicates synchronously across three availability zones in one region. LRS keeps three copies within a single datacenter, so it does not protect against a zone failure.",
+      "topic": "Storage",
+      "source": "static"
+    },
+    {
+      "id": "az104-004",
+      "question": "You need to give a partner temporary, time-limited access to a single blob container without sharing account keys. What should you use?",
+      "type": "single-choice",
+      "options": [
+        "The storage account access key",
+        "A shared access signature (SAS)",
+        "A reader role on the subscription",
+        "A public container with anonymous access"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A SAS grants scoped, time-limited delegated access to storage resources without exposing account keys. A user delegation SAS backed by Entra credentials is the most secure variant.",
+      "topic": "Storage",
+      "source": "static"
+    },
+    {
+      "id": "az104-005",
+      "question": "A VM must stay available during planned host maintenance and a single rack failure inside one datacenter. Which feature addresses this?",
+      "type": "single-choice",
+      "options": [
+        "An availability set",
+        "A proximity placement group",
+        "Azure Backup only",
+        "A dedicated host with one VM"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Availability sets spread VMs across fault domains and update domains to protect against rack failures and planned maintenance within a datacenter. Availability zones protect against whole-datacenter failures.",
+      "topic": "Compute",
+      "source": "static"
+    },
+    {
+      "id": "az104-006",
+      "question": "Which TWO of the following can be used to deploy Azure resources declaratively and repeatably?",
+      "type": "multiple-choice",
+      "options": [
+        "ARM templates",
+        "Bicep files",
+        "The Azure portal clipboard",
+        "Manual CLI commands typed ad hoc"
+      ],
+      "correctAnswer": 0,
+      "correctAnswers": [0, 1],
+      "explanation": "ARM templates (JSON) and Bicep (a higher-level language that compiles to ARM) are declarative infrastructure-as-code options. Ad hoc commands and portal actions are imperative and not inherently repeatable.",
+      "topic": "Compute",
+      "source": "static"
+    },
+    {
+      "id": "az104-007",
+      "question": "You need to allow inbound HTTPS traffic to a subnet from the internet but block everything else inbound. Where do you configure this?",
+      "type": "single-choice",
+      "options": [
+        "A network security group associated with the subnet",
+        "A route table",
+        "A private DNS zone",
+        "A virtual network peering"
+      ],
+      "correctAnswer": 0,
+      "explanation": "NSGs contain allow and deny rules for inbound and outbound traffic and can be associated with subnets or NICs. Route tables control next hops, not filtering.",
+      "topic": "Networking",
+      "source": "static"
+    },
+    {
+      "id": "az104-008",
+      "question": "Two virtual networks in different regions must communicate over the Microsoft backbone using private IP addresses. What should you configure?",
+      "type": "single-choice",
+      "options": [
+        "Global virtual network peering",
+        "A public IP address on each VM",
+        "A NAT gateway",
+        "Azure DNS public zones"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Global VNet peering connects VNets across regions with private IP connectivity over the Microsoft backbone. Address spaces must not overlap.",
+      "topic": "Networking",
+      "source": "static"
+    },
+    {
+      "id": "az104-009",
+      "question": "You need to distribute web traffic across VMs in multiple zones at Layer 7 with URL path-based routing. Which service should you choose?",
+      "type": "single-choice",
+      "options": [
+        "Azure Load Balancer",
+        "Azure Application Gateway",
+        "Azure Traffic Manager only",
+        "Azure VPN Gateway"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Application Gateway is a Layer 7 load balancer that supports URL path-based routing, TLS termination, and WAF. Azure Load Balancer works at Layer 4.",
+      "topic": "Networking",
+      "source": "static"
+    },
+    {
+      "id": "az104-010",
+      "question": "Which Azure service provides centralized backup for VMs, Azure Files shares, and SQL in VMs, with retention policies?",
+      "type": "single-choice",
+      "options": [
+        "Azure Backup with a Recovery Services vault",
+        "Azure Monitor action groups",
+        "Azure Advisor",
+        "Azure Service Health"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Azure Backup stores recovery points in a Recovery Services vault (or Backup vault for some workloads) and applies retention policies. The other services do not perform backups.",
+      "topic": "Monitoring & Backup",
+      "source": "static"
+    },
+    {
+      "id": "az104-011",
+      "question": "You want an alert when average CPU on a VM exceeds 85% for 10 minutes and to email the operations team. Which TWO components do you need?",
+      "type": "multiple-choice",
+      "options": [
+        "A metric alert rule",
+        "An action group",
+        "A resource lock",
+        "A management group"
+      ],
+      "correctAnswer": 0,
+      "correctAnswers": [0, 1],
+      "explanation": "A metric alert rule defines the condition, and an action group defines the notification (email, SMS, webhook). Locks and management groups are unrelated to alerting.",
+      "topic": "Monitoring & Backup",
+      "source": "static"
+    },
+    {
+      "id": "az104-012",
+      "question": "You need to enforce that every new resource in a subscription has a 'CostCenter' tag. What should you use?",
+      "type": "single-choice",
+      "options": [
+        "Azure Policy with a deny or modify effect",
+        "Azure Monitor workbooks",
+        "A network security group",
+        "Microsoft Defender for Cloud secure score"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Azure Policy can require tags (deny) or add them automatically (modify). Secure score only reports posture and does not enforce tagging.",
+      "topic": "Identity & Governance",
+      "source": "static"
+    },
+    {
+      "id": "az104-013",
+      "question": "A web app needs to scale out automatically based on CPU load. Which Azure App Service feature enables this?",
+      "type": "single-choice",
+      "options": [
+        "Autoscale rules on the App Service plan",
+        "Deployment slots",
+        "Custom domains",
+        "Hybrid connections"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Autoscale is configured on the App Service plan and can scale instances based on metrics or schedules (Standard tier and above). Deployment slots are for staged deployments.",
+      "topic": "Compute",
+      "source": "static"
+    },
+    {
+      "id": "az104-014",
+      "question": "You need to let Azure VMs resolve names of other VMs in a virtual network without managing DNS servers. Which option is simplest?",
+      "type": "single-choice",
+      "options": [
+        "Azure-provided DNS within the virtual network",
+        "A custom DNS server on-premises only",
+        "A hosts file on every VM",
+        "Azure Front Door"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Azure-provided DNS resolves VM names within the same virtual network automatically. For custom domains or cross-VNet resolution you would use Azure Private DNS zones.",
+      "topic": "Networking",
+      "source": "static"
+    },
+    {
+      "id": "az104-015",
+      "question": "Which identity feature lets a VM access Azure Key Vault without storing credentials in code?",
+      "type": "single-choice",
+      "options": [
+        "A managed identity",
+        "A guest user account",
+        "A shared access signature",
+        "A storage account key"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Managed identities provide an automatically managed Entra ID identity for Azure resources, which can be granted access to Key Vault and other services without secrets in code.",
+      "topic": "Identity & Governance",
+      "source": "static"
+    }
+  ]
+}
